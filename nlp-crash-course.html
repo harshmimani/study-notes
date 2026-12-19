@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADS 6703 NLP · End-term crash course</title>
+<meta name="claude:search" content="An offline exam study guide for an MBA natural language processing course. It has a one-page exam crux, a formula sheet, a fully solved sample paper with step-by-step reveals, notes for nine workshops, flashcards, quick quizzes and a question bank. Clean green-accented reading layout with a sticky section bar and dark mode; similar to a revision workbook or cheat sheet.">
+<style>
+:root{
+  --g:#29BA74; --gd:#197A56; --gdd:#03522D;
+  --bg:#F7F8F7; --card:#FFFFFF; --ink:#1B1F1D; --muted:#55605A; --line:#DDE3DF;
+  --tint:#EAF7F0; --tint2:#F2FAF6; --warn:#FFF4E5; --warnb:#E8A33D; --tip:#EEF4FF; --tipb:#4C7BD9;
+  --code:#F1F3F2; --ans:#E3F6EC;
+}
+html.dark{
+  --bg:#0E1A14; --card:#13241B; --ink:#E4EEE8; --muted:#A4B8AC; --line:#24412F;
+  --tint:#173526; --tint2:#142C20; --warn:#3A2D14; --warnb:#E0A33E; --tip:#182638; --tipb:#7FA6F0;
+  --code:#1B3326; --ans:#1A3D2A; --g:#3DD68C; --gd:#29BA74; --gdd:#9BE7C0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+/* ---------- top bar ---------- */
+#topbar{position:sticky;top:0;z-index:50;background:var(--gdd);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+html.dark #topbar{background:#06261A}
+#topbar .row{display:flex;align-items:center;gap:10px;max-width:1200px;margin:0 auto;padding:6px 12px}
+#topbar .brand{font-weight:700;white-space:nowrap;font-size:15px;letter-spacing:.2px}
+#topbar nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+#topbar nav::-webkit-scrollbar{display:none}
+#topbar nav a{color:#D7F3E5;text-decoration:none;font-size:14px;padding:5px 9px;border-radius:6px;white-space:nowrap}
+#topbar nav a:hover{background:rgba(255,255,255,.12)}
+#topbar nav a.active{background:var(--g);color:#fff;font-weight:600}
+#topbar .tools{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:13px}
+#meter{display:flex;align-items:center;gap:6px}
+#meter .bar{width:70px;height:8px;background:rgba(255,255,255,.25);border-radius:5px;overflow:hidden}
+#meter .bar i{display:block;height:100%;width:0;background:#7BE3AE}
+#darkbtn{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:13px}
+#progress{height:4px;background:rgba(255,255,255,.15)}
+#progress i{display:block;height:100%;width:0;background:var(--g)}
+/* ---------- layout ---------- */
+main{max-width:860px;margin:0 auto;padding:24px 18px 80px}
+section.top{padding-top:10px;margin-top:30px;border-top:3px solid var(--g)}
+h1{font-size:34px;line-height:1.2;margin:.4em 0 .2em;color:var(--gdd)}
+html.dark h1{color:var(--gdd)}
+h2{font-size:27px;line-height:1.25;color:var(--gdd);margin:1.2em 0 .4em}
+h3{font-size:21px;color:var(--gd);margin:1.6em 0 .4em}
+h4{font-size:18px;margin:1.3em 0 .3em}
+p,li{max-width:76ch}
+a{color:var(--gd)}
+.sub{color:var(--muted);font-size:15px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:20px;background:var(--tint);color:var(--gd);margin-right:6px;vertical-align:middle}
+.pill.low{background:var(--code);color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:16px 0}
+.qcard{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--g);border-radius:12px;padding:16px 20px;margin:26px 0}
+.qhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.qhead h3{margin:0}
+.marks{font-size:13px;color:var(--muted);white-space:nowrap}
+.question{background:var(--tint2);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:16px}
+.label{font-weight:700;color:var(--gd);text-transform:uppercase;font-size:12.5px;letter-spacing:.7px;margin-top:14px;display:block}
+/* ---------- callouts ---------- */
+.callout{border-radius:10px;padding:10px 14px 10px 14px;margin:14px 0;border-left:5px solid}
+.callout>b:first-child{display:block;margin-bottom:2px}
+.intuition{background:var(--tint);border-color:var(--g)}
+.trap{background:var(--warn);border-color:var(--warnb)}
+.tip{background:var(--tip);border-color:var(--tipb)}
+.write{background:var(--card);border:1px dashed var(--gd);border-left:5px solid var(--gd)}
+.write p,.write li{font-family:Georgia,"Times New Roman",serif;font-size:16.5px}
+/* ---------- tables ---------- */
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:var(--tint);color:var(--gdd);font-weight:600}
+html.dark th{color:var(--gdd)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+table.steps td:first-child{width:42px;text-align:center;font-weight:700;color:var(--gd)}
+/* ---------- formulas ---------- */
+.f{font-family:"Cambria Math","STIX Two Math",Cambria,Georgia,serif;font-size:1.06em;white-space:nowrap}
+.fb{display:block;text-align:center;font-family:"Cambria Math","STIX Two Math",Cambria,Georgia,serif;font-size:1.15em;margin:12px 0;padding:10px;line-height:2.1;background:var(--tint2);border-radius:8px;overflow-x:auto;white-space:nowrap}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}
+.frac>span{padding:0 4px;line-height:1.3}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.sqrt{white-space:nowrap}
+.sqrt::before{content:"√";font-size:1.05em}
+.sqrt>span{border-top:1.5px solid currentColor;padding:0 2px}
+.big{font-size:1.5em;vertical-align:middle;line-height:1}
+.ops{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1}
+.ops small{font-size:.6em}
+code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em}
+pre{background:var(--code);padding:10px 14px;border-radius:8px;overflow-x:auto;font-size:14px}
+.answer{background:var(--ans);border:2px solid var(--g);border-radius:10px;padding:10px 16px;margin:14px 0;font-weight:600}
+.answer .f{font-weight:700}
+/* ---------- formula sheet ---------- */
+.fs{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.fs .fitem,.crux-grid .card{min-width:0}
+.fs .fitem{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.fs .fitem .when{color:var(--muted);font-size:14.5px}
+/* ---------- interactive ---------- */
+details.reveal{margin:12px 0;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+details.reveal>summary{cursor:pointer;padding:9px 14px;font-weight:600;color:var(--gd);list-style:none;user-select:none}
+details.reveal>summary::-webkit-details-marker{display:none}
+details.reveal>summary::before{content:"▶ ";font-size:.8em}
+details.reveal[open]>summary::before{content:"▼ "}
+details.reveal[open]>summary{border-bottom:1px solid var(--line)}
+details.reveal>.in{padding:6px 16px 12px}
+details.try>summary{color:var(--gdd)}
+.stepper .st{display:none}
+.stepper .st.on{display:table-row}
+.stepper.alldone .st{display:table-row}
+.btn{background:var(--g);color:#fff;border:0;border-radius:7px;padding:6px 13px;font-size:14px;cursor:pointer;margin:4px 6px 4px 0;font-weight:600}
+.btn.ghost{background:transparent;color:var(--gd);border:1.5px solid var(--g)}
+.btn:disabled{opacity:.45;cursor:default}
+.master{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--gd);background:var(--tint);padding:4px 10px;border-radius:20px;cursor:pointer;user-select:none}
+.master input{accent-color:var(--g);width:16px;height:16px}
+/* flashcards */
+.flash{margin:14px 0}
+.fc{perspective:1000px;height:190px;cursor:pointer}
+.fc .inner{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.fc.flip .inner{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px 20px;font-size:17px;overflow:auto}
+.fc .front{background:var(--gdd);color:#fff;font-weight:600}
+html.dark .fc .front{background:#0B3A25}
+.fc .back{background:var(--card);border:2px solid var(--g);transform:rotateY(180deg)}
+.fcbar{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:14px;color:var(--muted)}
+/* quiz */
+.quiz .qq{margin:12px 0;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.quiz .qq p{margin:.2em 0 .5em;font-weight:600}
+.quiz label{display:block;padding:5px 9px;border-radius:6px;cursor:pointer;margin:2px 0}
+.quiz label:hover{background:var(--tint2)}
+.quiz label.right{background:var(--ans);outline:1.5px solid var(--g)}
+.quiz label.wrong{background:var(--warn);outline:1.5px solid var(--warnb)}
+.quiz .why{display:none;font-size:14.5px;color:var(--muted);margin-top:6px}
+.quiz .qq.done .why{display:block}
+.quiz .score{font-weight:700;color:var(--gd)}
+.toc{columns:2;column-gap:28px}
+.toc li{break-inside:avoid}
+.crux-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.crux-grid .card{margin:0}
+hr.soft{border:0;border-top:1px dashed var(--line);margin:22px 0}
+.kbd-hint{font-size:13px;color:var(--muted)}
+@media (max-width:760px){
+  body{font-size:16px}
+  h1{font-size:27px} h2{font-size:23px} h3{font-size:19px}
+  .toc{columns:1}
+  .crux-grid{grid-template-columns:minmax(0,1fr)}
+  #topbar .brand{display:none}
+  #meter .bar{width:44px}
+  main{padding:16px 12px 70px}
+  .fc{height:230px}
+}
+/* ---------- print ---------- */
+@media print{
+  #topbar,#progress,.btn,.master,.flash,.quiz,.fcbar,.noprint{display:none !important}
+  body{background:#fff;color:#000;font-size:11.5pt}
+  main{max-width:none;padding:0}
+  section.top{page-break-before:always;border-top:2px solid #197A56}
+  section#crux{page-break-before:auto}
+  .callout,.card,.qcard,.answer,table{page-break-inside:avoid}
+  details.reveal{border:0}
+  details.reveal>summary{display:none}
+  .stepper .st{display:table-row !important}
+  a{color:#000;text-decoration:none}
+  .fb{background:#f3f3f3}
+}
+</style>
+</head>
+<body>
+<div id="topbar">
+  <div class="row">
+    <span class="brand">ADS 6703 · NLP</span>
+    <nav id="nav">
+      <a href="#crux">Crux</a>
+      <a href="#formulas">Formulas</a>
+      <a href="#traps">Traps</a>
+      <a href="#sample">Sample Paper</a>
+      <a href="#w1">W1</a><a href="#w2">W2</a><a href="#w3">W3</a><a href="#w4">W4</a><a href="#w5">W5</a>
+      <a href="#w6">W6</a><a href="#w7">W7</a><a href="#w8">W8</a><a href="#w9">W9</a>
+      <a href="#bank">Question Bank</a>
+      <a href="#plan">Plan</a>
+      <a href="#gaps">Gaps</a>
+    </nav>
+    <div class="tools">
+      <span id="meter" title="Topics marked as mastered"><span class="bar"><i></i></span><span id="mtext">0/19</span></span>
+      <button id="darkbtn" type="button" aria-label="Toggle dark mode">◐ Dark</button>
+    </div>
+  </div>
+  <div id="progress"><i></i></div>
+</div>
+<main>
+
+<header>
+  <span class="pill">MBA AI &amp; DS · Term 5</span><span class="pill">Prof. Shripada Hebbar</span>
+  <h1>NLP End-Term Crash Course</h1>
+  <p class="sub">ADS 6703 Natural Language Processing · closed book · 120 minutes · 50 marks · CO2 (Naïve Bayes, TF-IDF, word2vec) and CO3 (recommenders, transformers). Built from your course outline, the sample paper, the course site, the W1–W9 workshop pages, slides and practice sets. Notation follows the professor's slides.</p>
+  <p class="kbd-hint noprint">How to use: attempt every question before you press <b>Reveal</b>. Use <b>Next step</b> to uncover a solution one line at a time. Tick <b>Mark as mastered</b> when you can do a topic cold; the meter in the top bar tracks it (saved in this browser).</p>
+</header>
+
+<!-- ======================= CRUX ======================= -->
+<section id="crux" class="top">
+<h2>1 · Exam crux: if you read nothing else</h2>
+
+<div class="callout tip"><b>🎯 What the paper looks like</b>
+Two questions, ten parts, <b>5 marks each</b>. Q1 (CO2, 20 marks): Naïve Bayes numerical, Naïve Bayes "why it fails", TF-IDF cosine numerical, word2vec "analyse". Q2 (CO3, 30 marks): user–user CF numerical, content vs collaborative "evaluate", attention numerical, temperature numerical + analysis, which-transformer table, API-vs-fine-tune cost "evaluate". So: <b>5 numericals + 5 reasoning answers</b>. Budget about <b>11 minutes per part</b>, and keep 10 minutes to check arithmetic.</div>
+
+<div class="callout trap"><b>⚠️ What's actually examined</b>
+The course site says the end-term covers <b>CO2 and CO3 only</b>, so W4–W9 are the core. W1–W3 (regex, search, n-grams) were CO1 and were tested in the lab test. They are still in this guide, but study them last. (The course site lists the end-term at 50%; your outline PDF says 40%. Either way it's the biggest component.)</div>
+
+<h3>The ten ideas that earn the marks</h3>
+<div class="crux-grid">
+<div class="card"><b>1. Naïve Bayes (W4)</b><br>
+Prior = docs in class ÷ all docs. Word likelihood, add-one:
+<span class="fb"><span class="frac"><span>count(w in class) + 1</span><span>words in class + V</span></span></span>
+Score = prior × product of word likelihoods. Skip unseen words. P(pos) = pos ÷ (pos + neg).</div>
+<div class="card"><b>2. Why NB fails</b><br>The "naïve" assumption: every word is a separate, independent clue, and word order is ignored. So <i>not clean</i> counts as <i>clean</i>. Fix: bigrams such as <code>not_clean</code>, negation marking, or a model that reads context (BERT).</div>
+<div class="card"><b>3. TF-IDF (W5)</b><br>
+tf = 1 + log₁₀(count), 0 if absent. idf = log₁₀(N ÷ df). Weight = tf × idf. Then cosine:
+<span class="fb">cos = <span class="frac"><span>q · d</span><span>|q| × |d|</span></span></span>
+A word in every doc gets idf 0.</div>
+<div class="card"><b>4. word2vec (W6)</b><br>A word is known by its neighbours. Words used in the same places get similar vectors, so <i>purse ≈ wallet</i>, <i>cold ≈ iced</i>. TF-IDF matches only exact spellings. Weakness: opposites like hot/cold also get close vectors; bias; one vector per word.</div>
+<div class="card"><b>5. User–user CF (W7)</b><br>Blank = 0 for cosine. Then
+<span class="fb">pred = <span class="frac"><span>Σ sim × rating</span><span>Σ sim</span></span></span>
+Centring = subtract each customer's own average (over rated items only), so dislikes become negative.</div>
+<div class="card"><b>6. Content vs collaborative</b><br>Content-based needs <b>good item descriptions</b> and works on day one (no cold start), but only finds more of the same. CF needs <b>many ratings or orders</b>, finds surprises and companions, but fails on new items or users (cold start) and sparse data.</div>
+<div class="card"><b>7. Attention (W8)</b><br>Score = dot product (÷√d in the q·k version) → softmax → weighted sum of vectors. Each word scores <b>itself</b> too. The result is a contextual vector: <i>apple</i> next to <i>phone</i> moves towards "company".</div>
+<div class="card"><b>8. Temperature (W9)</b><br>Divide every score by T, then softmax. Low T makes the top word more likely (safe, repeatable: extraction). High T flattens the chances (varied, creative: brainstorming). T = 0 means greedy.</div>
+<div class="card"><b>9. Which transformer</b><br>Decide by the <b>shape of the answer</b>. One label, or a label per word → encoder (BERT). New text → decoder (GPT). A new version of the input (summary, translation) → encoder–decoder (T5).</div>
+<div class="card"><b>10. API LLM vs fine-tuned BERT</b><br>Cost = tokens ÷ 1,000,000 × price, done separately for input and output, × days, × ₹/$. LLM: no labels needed, adapts to new categories instantly, pay per token, data leaves the firm. BERT: needs ~1,000+ labels and retraining when labels change, cheap and fast at scale, data stays in-house.</div>
+</div>
+
+<h3>Every definition in one line</h3>
+<div class="tw"><table>
+<tr><th>Term</th><th>One-line definition (prof's wording where possible)</th></tr>
+<tr><td>Prior / likelihood / evidence / posterior</td><td>Belief before the clue P(A) / how often the clue appears when A is true P(B|A) / how often the clue appears at all P(B) / belief after the clue P(A|B)</td></tr>
+<tr><td>Naïve assumption</td><td>Treat every word as a separate clue, independent of the others and of word order, so we can just multiply</td></tr>
+<tr><td>Add-one (Laplace) smoothing</td><td>Pretend every word was seen once more than it was, so no probability is 0</td></tr>
+<tr><td>Vocabulary V</td><td>The different words in the training text (both classes together)</td></tr>
+<tr><td>tf / df / idf</td><td>How often the word is in this text (log-shrunk) / how many documents contain it / log₁₀(N ÷ df): rare words weigh more</td></tr>
+<tr><td>Cosine similarity</td><td>Dot product ÷ (length × length): 1 = same direction, 0 = nothing shared</td></tr>
+<tr><td>Word vector / embedding</td><td>A short list of numbers for a word, learned so that words used alike get similar lists</td></tr>
+<tr><td>word2vec (skip-gram, negative sampling)</td><td>Learns vectors by a guessing game: real neighbour pair or fake pair? guess = σ(w·c), then nudge both vectors</td></tr>
+<tr><td>Utility matrix</td><td>The ratings table: one row per customer, one column per item, blanks for "not rated"</td></tr>
+<tr><td>Content-based / collaborative filtering</td><td>Recommend items like the ones you liked (from descriptions) / recommend what similar customers liked (from ratings)</td></tr>
+<tr><td>Cold start</td><td>A new item or customer has no ratings yet, so collaborative filtering can't use it</td></tr>
+<tr><td>Centring</td><td>Subtract each customer's own average rating: above usual becomes +, below becomes −</td></tr>
+<tr><td>Attention / self-attention</td><td>Mix each word's vector with the others, weighted by relatedness / the words of one sentence attending to each other</td></tr>
+<tr><td>Query, key, value</td><td>What a word looks for / what a word offers / what a word hands over when mixed</td></tr>
+<tr><td>Multi-head, positional encoding</td><td>Attention run several times in parallel, each head finding a different relation / numbers for each word's position added to its vector, so word order counts</td></tr>
+<tr><td>BERT</td><td>Encoder transformer that reads both ways, pre-trained by guessing hidden [MASK] words; its [CLS] vector + a small top layer gives a label after fine-tuning</td></tr>
+<tr><td>GPT</td><td>Decoder transformer that writes by guessing the next token again and again; causal mask: each word sees only earlier words</td></tr>
+<tr><td>T5</td><td>Encoder–decoder; every job is text in, text out ("summarize: …")</td></tr>
+<tr><td>Temperature / top-p / top-k / greedy</td><td>Divide scores by T before softmax / keep the fewest top words whose chances reach p / keep the k most likely words / always take the top word</td></tr>
+<tr><td>Token, BPE / WordPiece</td><td>A word or a piece of a word; rare words are split into known pieces, so no word is ever unknown</td></tr>
+<tr><td>Hallucination</td><td>Writing something that sounds likely but isn't true; fix by giving the facts and saying "use only these facts"</td></tr>
+<tr><td>Fine-tuning vs pre-training</td><td>Short extra training on our own labelled data / the long first training on unlabelled text</td></tr>
+<tr><td>Perplexity (W3)</td><td>On average, how many words the model is choosing between; lower is better</td></tr>
+</table></div>
+
+<h3>Likely question types and the move for each</h3>
+<div class="tw"><table>
+<tr><th>If the question says…</th><th>Do this</th></tr>
+<tr><td>"classify the review… probability it is positive" (L3)</td><td>Priors → count words per class → V → add-one fractions → two scores → bigger wins → pos ÷ (pos + neg)</td></tr>
+<tr><td>"model is 94% sure… analyse why" (L4)</td><td>Name the naïve assumption → show which words drive the error → suggest a feature fix (bigrams / negation) → mention BERT</td></tr>
+<tr><td>"TF-IDF… cosine… which page first" (L3)</td><td>df table → idf → weight vectors → dot → two lengths → cosine → rank</td></tr>
+<tr><td>"why TF-IDF fails… how word2vec helps… how it could still go wrong" (L4)</td><td>No shared words → cosine 0 → word2vec puts synonyms close → average word vectors → failure: opposites, topic mix-ups, rare words, bias</td></tr>
+<tr><td>"compute cosine… predict rating… weighted average" (L3)</td><td>Blank = 0 → dot → lengths → cos → Σ sim × r ÷ Σ sim</td></tr>
+<tr><td>"evaluate content-based vs collaborative for X and Y" (L5)</td><td>For each business, ask: is there rich item data? are there many interactions? Then give a verdict per firm, plus a hybrid or next step</td></tr>
+<tr><td>"new vector after attention" (L3)</td><td>Dot scores (include self) → e^score → shares → weighted sum → interpret which dimension rose</td></tr>
+<tr><td>"temperature T = 1 and T = 0.5" (L4)</td><td>Divide scores by T → e^ → shares → low T for accuracy, high T for creativity</td></tr>
+<tr><td>"encoder, decoder or encoder–decoder" (L4)</td><td>Write the shape of the answer first, then the kind, then a one-line reason</td></tr>
+<tr><td>"API cost per month… evaluate… recommend" (L5)</td><td>Tokens/day → per month → ÷ 10⁶ × price → $ → ₹ → compare year-1 cost → non-cost factors (labels, change, privacy, latency) → verdict</td></tr>
+</table></div>
+
+<div class="flash noprint" data-deck="all"></div>
+</section>
+
+<!-- ======================= FORMULA SHEET ======================= -->
+<section id="formulas" class="top">
+<h2>Formula sheet (grouped by topic)</h2>
+<p class="sub">Print this page. Each box says what the symbols mean and when to reach for it.</p>
+
+<h3>Probability and Naïve Bayes (W4)</h3>
+<div class="fs">
+<div class="fitem"><span class="fb">P(A | B) = <span class="frac"><span>P(B | A) · P(A)</span><span>P(B)</span></span>&nbsp;&nbsp;&nbsp; P(B) = P(B|A)P(A) + P(B|¬A)P(¬A)</span>
+<div class="when">Bayes' theorem. P(A) prior, P(B|A) likelihood, P(B) evidence, P(A|B) posterior. Use for "an alarm fires, how likely is it real?". Or simply count 1,000 cases.</div></div>
+<div class="fitem"><span class="fb">P(c) = <span class="frac"><span>number of training docs in class c</span><span>total training docs</span></span></span>
+<div class="when">Prior. Counts <b>documents</b> (reviews), not words.</div></div>
+<div class="fitem"><span class="fb">P(w | c) = <span class="frac"><span>count(w, c) + 1</span><span>(total words in class c) + V</span></span></span>
+<div class="when">Add-one likelihood. count(w, c) = times w appears in all class-c reviews. Total words = every token in the class pile (repeats counted). V = distinct words across <b>all</b> training reviews.</div></div>
+<div class="fitem"><span class="fb">score(c) = P(c) × P(w₁|c) × P(w₂|c) × …&nbsp;&nbsp;&nbsp;&nbsp; P(pos | review) = <span class="frac"><span>score(pos)</span><span>score(pos) + score(neg)</span></span></span>
+<div class="when">Classify: bigger score wins. Skip words not in the training vocabulary. Repeated word in the review → multiply its probability again.</div></div>
+<div class="fitem"><span class="fb">log score(c) = log P(c) + Σ log P(wᵢ | c)</span>
+<div class="when">Logs avoid underflow: many tiny numbers multiplied become 0 on a computer. Logs turn × into +. The <b>larger (less negative)</b> log score wins. To get a probability back, undo the log first.</div></div>
+</div>
+
+<h3>Vectors, cosine and TF-IDF (W5)</h3>
+<div class="fs">
+<div class="fitem"><span class="fb">a · b = a₁b₁ + a₂b₂ + … &nbsp;&nbsp;&nbsp; |a| = <span class="sqrt"><span>a₁² + a₂² + …</span></span> &nbsp;&nbsp;&nbsp; cos(a, b) = <span class="frac"><span>a · b</span><span>|a| × |b|</span></span></span>
+<div class="when">Any "how similar" question: documents, words, customers, items. Lengths use <b>every</b> number in the vector, not just the shared ones.</div></div>
+<div class="fitem"><span class="fb">tf = 1 + log₁₀(count) if count &gt; 0, else 0 &nbsp;&nbsp;&nbsp; idf = log₁₀ <span class="frac"><span>N</span><span>df</span></span> &nbsp;&nbsp;&nbsp; weight = tf × idf</span>
+<div class="when">N = number of documents. df = documents containing the word (the query is not counted). Course uses <b>log base 10</b> and the <b>log-scaled tf</b> (SLP eq. 11.4). Count 1 → tf 1; count 2 → 1.30; count 10 → 2.</div></div>
+</div>
+
+<h3>Word vectors (W6)</h3>
+<div class="fs">
+<div class="fitem"><span class="fb">guess = σ(w · c) = <span class="frac"><span>1</span><span>1 + e<sup>−w·c</sup></span></span> &nbsp;&nbsp; error = target − guess<br>w<sub>new</sub> = w + rate × error × c &nbsp;&nbsp; c<sub>new</sub> = c + rate × error × w<sub>old</sub></span>
+<div class="when">word2vec's guessing game. Target 1 for a real neighbour pair, 0 for a fake pair. Both updates use the <b>old</b> vectors. σ(0) = 0.50, σ(1) = 0.73, σ(2) = 0.88, σ(−1) = 0.27.</div></div>
+<div class="fitem"><span class="fb">king − man + woman ≈ queen</span>
+<div class="when">Analogy: vector differences encode relations. Find the closest vector to the result, leaving out the three input words.</div></div>
+</div>
+
+<h3>Recommenders (W7)</h3>
+<div class="fs">
+<div class="fitem"><span class="fb">prediction = <span class="frac"><span>sim₁ × r₁ + sim₂ × r₂ + …</span><span>sim₁ + sim₂ + …</span></span></span>
+<div class="when">User–user: sim = cosine of you with each neighbour; r = <b>their</b> rating of the target item. Item–item: sim = cosine of the target item with each item you rated; r = <b>your</b> rating of that item. Blanks count as 0 in cosine.</div></div>
+<div class="fitem"><span class="fb">centred rating = rating − (customer's average over items they rated)</span>
+<div class="when">Fixes generous vs harsh raters, and makes dislikes negative. Blanks stay 0 after centring. Cosine on centred rows = Pearson correlation (for users who rated the same items).</div></div>
+</div>
+
+<h3>Attention and transformers (W8, W9)</h3>
+<div class="fs">
+<div class="fitem"><span class="fb">softmax: share<sub>i</sub> = <span class="frac"><span>e<sup>score<sub>i</sub></sup></span><span>Σ<sub>j</sub> e<sup>score<sub>j</sub></sup></span></span></span>
+<div class="when">Turns any scores into positive shares that add to 1. Used in attention, in the [CLS] → label layer, and for next-word chances.</div></div>
+<div class="fitem"><span class="fb">weight<sub>j</sub> = softmax<span class="big">(</span><span class="frac"><span>q<sub>i</sub> · k<sub>j</sub></span><span><span class="sqrt"><span>d</span></span></span></span><span class="big">)</span><br>new vector<sub>i</sub> = Σ<sub>j</sub> weight<sub>j</sub> × v<sub>j</sub> &nbsp;&nbsp;&nbsp; (all words: softmax(QKᵀ/√d)V)</span>
+<div class="when">Scaled dot-product attention. q = query of the word being updated, k and v = key and value of every word j (including itself), d = number of numbers per vector. √d stops scores getting huge for long vectors. If the question says "dot-product scores and softmax" with plain word vectors, use q = k = v = the word vector and no √d (as in the sample paper).</div></div>
+<div class="fitem"><span class="fb">P<sub>T</sub>(word<sub>i</sub>) = <span class="frac"><span>e<sup>score<sub>i</sub> / T</sup></span><span>Σ<sub>j</sub> e<sup>score<sub>j</sub> / T</sup></span></span></span>
+<div class="when">Temperature sampling. T &lt; 1 sharpens, T &gt; 1 flattens, T → 0 is greedy.</div></div>
+<div class="fitem"><span class="fb">cost = <span class="frac"><span>input tokens</span><span>1,000,000</span></span> × price<sub>in</sub> + <span class="frac"><span>output tokens</span><span>1,000,000</span></span> × price<sub>out</sub></span>
+<div class="when">LLM API cost. Prices are per million tokens. Multiply by requests per day and days per month. English: 100 words ≈ 120 tokens. Convert to ₹ at the end.</div></div>
+</div>
+
+<h3>CO1 formulas (W1–W3, lower priority)</h3>
+<div class="fs">
+<div class="fitem"><span class="fb">Precision = <span class="frac"><span>TP</span><span>TP + FP</span></span> &nbsp;&nbsp; Recall = <span class="frac"><span>TP</span><span>TP + FN</span></span> &nbsp;&nbsp; F1 = <span class="frac"><span>2PR</span><span>P + R</span></span></span>
+<div class="when">Scoring a regex or any classifier. Stricter pattern → precision up. Looser → recall up.</div></div>
+<div class="fitem"><span class="fb">P(next | word) = <span class="frac"><span>count(word next)</span><span>count(word)</span></span> &nbsp;&nbsp; add-one: <span class="frac"><span>count(word next) + 1</span><span>count(word) + V</span></span> &nbsp;&nbsp; add-k: <span class="frac"><span>count + k</span><span>count(word) + kV</span></span></span>
+<div class="when">Bigram language model. Pad each sentence with &lt;s&gt; … &lt;/s&gt;. V = number of possible next words (includes &lt;/s&gt;, not &lt;s&gt;).</div></div>
+<div class="fitem"><span class="fb">Perplexity = <sup style="font-size:.65em;margin-right:-3px">N</sup><span class="sqrt"><span><span class="frac"><span>1</span><span>p₁ × p₂ × … × p<sub>N</sub></span></span></span></span> &nbsp;=&nbsp; (1 / product)<sup>1/N</sup></span>
+<div class="when">N = number of predicted words, counting &lt;/s&gt;. Lower is better.</div></div>
+</div>
+</section>
+
+<!-- ======================= TRAPS ======================= -->
+<section id="traps" class="top">
+<h2>Top 16 traps and mistakes</h2>
+<ol>
+<li><b>Bigrams without &lt;s&gt; and &lt;/s&gt;.</b> Pad every sentence. P(first word) is P(w | &lt;s&gt;), and the last step P(&lt;/s&gt; | last word) is part of the sentence probability and of N in perplexity.</li>
+<li><b>Laplace without V in the denominator.</b> Add 1 on top <b>and V</b> at the bottom (k·V for add-k). V is the distinct words across <b>all</b> training text, both classes together, not one class.</li>
+<li><b>NB denominator = number of reviews.</b> Wrong. Priors count reviews; likelihoods divide by the number of <b>words</b> in that class pile.</li>
+<li><b>Dropping a word that is known in only one class.</b> Skip only words that never appear in training. A word seen only in negative still gets (0 + 1) in positive.</li>
+<li><b>Calling the score a probability.</b> Scores are tiny and don't add to 1. Normalise: pos ÷ (pos + neg).</li>
+<li><b>Misusing logs.</b> With logs you <b>add</b>, you don't multiply. The less negative total wins. You can't do log-pos ÷ (log-pos + log-neg); exponentiate first. Use one log base throughout.</li>
+<li><b>Rounding early.</b> Keep fractions or 4+ significant figures until the end; round only the final answer to 2 d.p. (the paper says so).</li>
+<li><b>df counts occurrences.</b> df counts <b>documents</b> containing the word, and the query is not one of them. A word in every document has idf 0.</li>
+<li><b>Lengths over shared words only.</b> |d| uses every weight in the document, including words not in the query. This is the most common cosine error.</li>
+<li><b>CF blanks.</b> Course rule: a blank counts as 0 in the dot product and length. But when you <b>centre</b>, the customer's average is over the items they rated only, and blanks stay 0.</li>
+<li><b>Not mean-centring when the question hints at "generous/harsh" raters or "opposite tastes".</b> Raw cosine makes a 1-star dislike add to similarity.</li>
+<li><b>Weighted average divided by the number of neighbours.</b> Divide by the <b>sum of the similarities</b>. And use the neighbours' ratings for the <b>target item</b>, not their averages.</li>
+<li><b>Attention: forgetting the self-score, or the √d.</b> The word scores itself (bank·bank). The softmax total includes <b>every</b> word. In the q·k formula divide by √d before softmax; skip it only when the question gives plain dot-product scores.</li>
+<li><b>Temperature on the wrong thing.</b> Divide the <b>scores</b> by T, then softmax. Don't divide the probabilities. Lower T → top word up.</li>
+<li><b>Cost slips.</b> Prices are per <b>million</b> tokens, input and output priced separately, × requests per day × 30 days, then × ₹90. Show units on every line.</li>
+<li><b>Thin L4/L5 answers.</b> "Analyse" and "evaluate" need a mechanism, a business consequence and a <b>verdict</b>. For each business in a comparison, give a separate recommendation with reasons.</li>
+</ol>
+</section>
+
+<!-- ======================= SAMPLE PAPER ======================= -->
+<section id="sample" class="top">
+<h2>2 · Sample paper, fully solved</h2>
+<p>Every part is worth 5 marks. For each one: <b>what it's really asking → concept → formula → steps → boxed answer → how to write it</b>, then a <b>Try it yourself</b> variant. All numbers were computed twice: once by hand with the rounded values the paper gives, and once exactly. Where the two differ in the last digit, both are shown.</p>
+<div class="callout tip"><b>🎯 Time plan for the real paper</b> 120 min ÷ 10 parts ≈ 12 min each. Do the five numericals first (Q1a, Q1c, Q2a, Q2c, Q2d + cost in Q2f): they are the surest marks. Write each L4/L5 answer as 4–6 short, labelled points ending in a verdict.</div>
+
+<!-- ---------- Q1(a) ---------- -->
+<div class="qcard" id="q1a">
+<div class="qhead"><h3>Q1(a) · Naïve Bayes: classify "late but polite driver"</h3><span class="marks">5 marks · CO2 · L3 Apply</span></div>
+<label class="master noprint"><input type="checkbox" data-master="s1a"> Mark as mastered</label>
+<div class="question">Positive: <i>clean bus · polite driver · clean and quiet</i>. Negative: <i>late again · rude driver · dirty bus · late and dirty · broken seat</i>. Using add-one smoothing, classify "late but polite driver" and give the probability that it is positive. Skip words not in training. Keep fractions until the last step.</div>
+<span class="label">What it's really asking</span>
+<p>Build a tiny Naïve Bayes model from 8 reviews, score the new review under each label, pick the bigger, and turn the two scores into a probability.</p>
+<span class="label">Concept tested</span>
+<p>Priors, add-one likelihoods, vocabulary size V, skipping unknown words, normalising two scores (W4).</p>
+<span class="label">Formula</span>
+<span class="fb">P(w | c) = <span class="frac"><span>count(w, c) + 1</span><span>words in c + V</span></span> &nbsp;&nbsp;&nbsp; score(c) = P(c) × Π P(w | c) &nbsp;&nbsp;&nbsp; P(pos) = <span class="frac"><span>score(pos)</span><span>score(pos) + score(neg)</span></span></span>
+<span class="label">Step by step</span>
+<div class="stepper"><div class="tw"><table class="steps">
+<tr><th>#</th><th>Working</th><th>Result</th></tr>
+<tr class="st"><td>1</td><td>Count reviews: 3 positive, 5 negative, 8 in all</td><td>P(pos) = 3/8, P(neg) = 5/8</td></tr>
+<tr class="st"><td>2</td><td>Positive pile: clean, bus, polite, driver, clean, and, quiet</td><td>7 words</td></tr>
+<tr class="st"><td>3</td><td>Negative pile: late, again, rude, driver, dirty, bus, late, and, dirty, broken, seat</td><td>11 words</td></tr>
+<tr class="st"><td>4</td><td>Distinct words across both piles: clean, bus, polite, driver, and, quiet, late, again, rude, dirty, broken, seat</td><td>V = 12</td></tr>
+<tr class="st"><td>5</td><td>Denominators: positive 7 + 12; negative 11 + 12</td><td>19 and 23</td></tr>
+<tr class="st"><td>6</td><td>Review words: late, <s>but</s>, polite, driver. "but" never appears in training</td><td>skip "but"</td></tr>
+<tr class="st"><td>7</td><td><b>late</b>: pos count 0 → (0+1)/19; neg count 2 → (2+1)/23</td><td>1/19 ; 3/23</td></tr>
+<tr class="st"><td>8</td><td><b>polite</b>: pos 1 → (1+1)/19; neg 0 → (0+1)/23</td><td>2/19 ; 1/23</td></tr>
+<tr class="st"><td>9</td><td><b>driver</b>: pos 1 → (1+1)/19; neg 1 → (1+1)/23</td><td>2/19 ; 2/23</td></tr>
+<tr class="st"><td>10</td><td>score(pos) = 3/8 × 1/19 × 2/19 × 2/19 = 12 / (8 × 6,859) = 12/54,872</td><td>= 3/13,718 ≈ 0.0002187</td></tr>
+<tr class="st"><td>11</td><td>score(neg) = 5/8 × 3/23 × 1/23 × 2/23 = 30 / (8 × 12,167) = 30/97,336</td><td>= 15/48,668 ≈ 0.0003082</td></tr>
+<tr class="st"><td>12</td><td>Compare: 0.0003082 &gt; 0.0002187</td><td><b>Negative</b></td></tr>
+<tr class="st"><td>13</td><td>P(pos) = 0.0002187 ÷ (0.0002187 + 0.0003082) = 0.0002187 ÷ 0.0005269</td><td>0.4150 → <b>0.42</b></td></tr>
+<tr class="st"><td>14</td><td>Check: neg ÷ pos = (15/48,668) ÷ (3/13,718) = 1.409, so P(pos) = 1 ÷ (1 + 1.409) = 0.415 ✓. Log check: log₁₀ pos = −3.660, log₁₀ neg = −3.511; −3.511 is larger, so negative ✓</td><td>✓</td></tr>
+</table></div>
+<button class="btn" data-act="next">Next step</button><button class="btn ghost" data-act="all">Show all</button><button class="btn ghost" data-act="reset">Hide</button></div>
+<div class="answer">Final answer: the review is classified <b>negative</b>. P(positive | "late but polite driver") = 0.42 (so P(negative) = 0.58).</div>
+<div class="callout intuition"><b>💡 Why it came out negative</b> "late" is the swing word: 3/23 in negative vs 1/19 in positive, about 2.5 times more likely in complaints. Add the 5-to-3 negative prior, and "polite" (which favours positive) can't pull it back.</div>
+<div class="callout write"><b>✍️ Write it like this (5 marks)</b>
+<p>Priors: P(pos) = 3/8, P(neg) = 5/8. Words: positive pile 7, negative pile 11; V = 12. Add-one denominators: 7 + 12 = 19 and 11 + 12 = 23. "but" is not in the training reviews, so it is skipped.</p>
+<div class="tw"><table><tr><th>Word</th><th>pos count</th><th>neg count</th><th>P(w|pos)</th><th>P(w|neg)</th></tr>
+<tr><td>late</td><td>0</td><td>2</td><td>1/19</td><td>3/23</td></tr><tr><td>polite</td><td>1</td><td>0</td><td>2/19</td><td>1/23</td></tr><tr><td>driver</td><td>1</td><td>1</td><td>2/19</td><td>2/23</td></tr></table></div>
+<p>Score(pos) = 3/8 × 1/19 × 2/19 × 2/19 = 12/54,872 ≈ 0.000219.<br>Score(neg) = 5/8 × 3/23 × 1/23 × 2/23 = 30/97,336 ≈ 0.000308.<br>Score(neg) &gt; Score(pos), so the review is <b>negative</b>.<br>P(pos) = 0.000219 / (0.000219 + 0.000308) = <b>0.42</b>.</p>
+</div>
+<details class="reveal try"><summary>Try it yourself: food-delivery reviews</summary><div class="in">
+<p>Positive: <i>fast delivery · fresh food · fast and fresh</i>. Negative: <i>cold food · late delivery · late and cold · rude rider</i>. Classify "fresh but late food" with add-one smoothing and give P(positive).</p>
+<details class="reveal"><summary>Reveal answer</summary><div class="in">
+<p>Priors 3/7, 4/7. Positive pile 7 words, negative pile 9 words. V = 9 (fast, delivery, fresh, food, and, cold, late, rude, rider). Denominators 16 and 18. Skip "but".</p>
+<p>fresh: 3/16 vs 1/18 · late: 1/16 vs 3/18 · food: 2/16 vs 2/18.</p>
+<p>Pos = 3/7 × 3/16 × 1/16 × 2/16 = 18/28,672 ≈ 0.000628. Neg = 4/7 × 1/18 × 3/18 × 2/18 = 24/40,824 ≈ 0.000588.</p>
+<div class="answer">Positive, just. P(pos) = 0.000628 ÷ (0.000628 + 0.000588) = 0.52.</div>
+<p>Notice how close it is: "fresh" (twice in positive) only just beats "late" plus the negative prior.</p>
+</div></details></div></details>
+</div>
+
+<!-- ---------- Q1(b) ---------- -->
+<div class="qcard" id="q1b">
+<div class="qhead"><h3>Q1(b) · Why Naïve Bayes is 94% sure a complaint is positive</h3><span class="marks">5 marks · CO2 · L4 Analyse</span></div>
+<label class="master noprint"><input type="checkbox" data-master="s1b"> Mark as mastered</label>
+<div class="question">Trained on 3,000 reviews, the classifier is 94% sure that "The seats were not clean, not comfortable, and the bus was never on time" is positive. Analyse why, linking it to the "naïve" assumption, and suggest one change to how the review is turned into features.</div>
+<span class="label">What it's really asking</span><p>Explain the mechanism of the error (independent word clues, no word order), point to the specific words, and propose a feature fix. Three components: <b>why</b>, <b>link to naïve</b>, <b>one fix</b>.</p>
+<span class="label">Concept tested</span><p>The naïve (conditional independence) assumption and the bag-of-words representation (W4, revisited in W8's "not bad at all" example).</p>
+<span class="label">Step by step reasoning</span>
+<div class="stepper"><div class="tw"><table class="steps">
+<tr><th>#</th><th>Point</th><th>Detail</th></tr>
+<tr class="st"><td>1</td><td>How NB sees the review</td><td>As a bag of words: seats, clean, comfortable, bus, on, time, not, not, never… Order and grouping are thrown away.</td></tr>
+<tr class="st"><td>2</td><td>Which words push positive</td><td><i>clean</i>, <i>comfortable</i>, <i>on time</i> appear far more often in happy reviews ("clean bus, comfortable seats, on time"), so P(word|pos) ≫ P(word|neg) for each.</td></tr>
+<tr class="st"><td>3</td><td>Why negations don't rescue it</td><td><i>not</i> and <i>never</i> are counted as separate, weak clues. <i>not</i> also appears in positive reviews ("not bad", "not late"), so its ratio is mild. It can't flip the meaning of the next word.</td></tr>
+<tr class="st"><td>4</td><td>Link to "naïve"</td><td>NB assumes each word is an independent clue given the label: P(review|pos) = Π P(wᵢ|pos). That's what lets it multiply, but it means <i>not</i> and <i>clean</i> are never read together. Three strong "positive" words multiply into high confidence (94%).</td></tr>
+<tr class="st"><td>5</td><td>Why so confident</td><td>Multiplying many independent-looking clues compounds evidence, so NB is often over-confident even when wrong. The 94% isn't a trustworthy probability.</td></tr>
+<tr class="st"><td>6</td><td>Fix (feature change)</td><td>Use <b>bigrams</b> as features (<i>not clean</i>, <i>not comfortable</i>, <i>never on</i>) or <b>negation marking</b>: prefix every word after not/never up to the next punctuation, giving NOT_clean, NOT_comfortable. These new tokens appear mostly in negative reviews and flip the score.</td></tr>
+<tr class="st"><td>7</td><td>Bigger fix (mention)</td><td>A contextual model such as fine-tuned BERT reads each word with its neighbours (prof's W8 test: 87.7% NB → 92.4% DistilBERT).</td></tr>
+</table></div>
+<button class="btn" data-act="next">Next step</button><button class="btn ghost" data-act="all">Show all</button><button class="btn ghost" data-act="reset">Hide</button></div>
+<div class="answer">Cause: the naïve independence / bag-of-words assumption. "clean", "comfortable", "on time" are strong positive clues counted on their own; "not"/"never" can't attach to them. Fix: add bigram features or negation-marked tokens (NOT_clean).</div>
+<div class="callout write"><b>✍️ Write it like this (5 marks)</b>
+<ol><li><b>What NB sees:</b> a bag of words. Word order is lost, so "not clean" is just "not" + "clean".</li>
+<li><b>Why positive:</b> clean, comfortable, on, time are common in positive reviews, so each P(w|pos) is much larger than P(w|neg). Multiplied together they give a very high positive score.</li>
+<li><b>Link to "naïve":</b> NB assumes words are independent clues given the class, P(d|c) = Π P(wᵢ|c). So "not" cannot modify "clean"; it's only a weak separate clue (it appears in positive reviews too, e.g. "not bad").</li>
+<li><b>Over-confidence:</b> because correlated clues are multiplied as if independent, NB's probabilities are extreme. 94% is confident and wrong.</li>
+<li><b>Fix:</b> change features to <b>bigrams</b> or <b>negation marking</b> (NOT_clean, NOT_comfortable until the next punctuation). These tokens are learned as negative clues. Longer term, a context-aware model (fine-tuned BERT) handles this.</li></ol></div>
+<details class="reveal try"><summary>Try it yourself</summary><div class="in">
+<p>A Naïve Bayes model says "I expected to hate it, but it was not bad at all" is negative with 97% confidence. Give two reasons and one fix.</p>
+<details class="reveal"><summary>Reveal answer</summary><div class="in"><p>(1) <i>bad</i>, <i>not</i> and <i>hate</i> are each more common in negative reviews (in the prof's data, bad is 5.5× and not 3.8× more common in negatives). (2) The naïve assumption treats them as separate clues, so "not bad" can't cancel. Swapping word order ("good, not bad" vs "bad, not good") gives the identical score. Fix: bigram/negation features (NOT_bad), or fine-tuned BERT, which said positive 99.6% in the prof's slide.</p></div></details>
+</div></details>
+</div>
+
+<!-- ---------- Q1(c) ---------- -->
+<div class="qcard" id="q1c">
+<div class="qhead"><h3>Q1(c) · TF-IDF search: "lost card" vs pages A and C</h3><span class="marks">5 marks · CO2 · L3 Apply</span></div>
+<label class="master noprint"><input type="checkbox" data-master="s1c"> Mark as mastered</label>
+<div class="question">Pages: A lost debit card · B new debit card · C lost cheque book · D card payment failed · E update home address. Query "lost card". tf = 1; idf = log₁₀(N ÷ df), N = 5. Cosine with A and with C; which first? Use log₁₀5 = 0.70, log₁₀2.5 = 0.40, log₁₀1.67 = 0.22.</div>
+<span class="label">What it's really asking</span><p>Turn the query and two pages into TF-IDF vectors, compute two cosines, and rank.</p>
+<span class="label">Concept tested</span><p>Document frequency, idf, TF-IDF weights, cosine similarity with lengths over the whole document (W5).</p>
+<span class="label">Formula</span>
+<span class="fb">idf = log₁₀ <span class="frac"><span>N</span><span>df</span></span> &nbsp;&nbsp; weight = tf × idf = idf (since tf = 1) &nbsp;&nbsp; cos(q, d) = <span class="frac"><span>q · d</span><span>|q| × |d|</span></span></span>
+<div class="stepper"><div class="tw"><table class="steps">
+<tr><th>#</th><th>Working</th><th>Result</th></tr>
+<tr class="st"><td>1</td><td>df of each word we need: <b>lost</b> in A, C → 2; <b>card</b> in A, B, D → 3; <b>debit</b> in A, B → 2; <b>cheque</b>, <b>book</b> only in C → 1</td><td>2, 3, 2, 1, 1</td></tr>
+<tr class="st"><td>2</td><td>idf(lost) = log₁₀(5/2) = log₁₀ 2.5; idf(debit) same</td><td>0.40</td></tr>
+<tr class="st"><td>3</td><td>idf(card) = log₁₀(5/3) = log₁₀ 1.67</td><td>0.22</td></tr>
+<tr class="st"><td>4</td><td>idf(cheque) = idf(book) = log₁₀(5/1) = log₁₀ 5</td><td>0.70</td></tr>
+<tr class="st"><td>5</td><td>Vectors (tf = 1, so weight = idf). q: lost 0.40, card 0.22 · A: lost 0.40, debit 0.40, card 0.22 · C: lost 0.40, cheque 0.70, book 0.70</td><td>—</td></tr>
+<tr class="st"><td>6</td><td>|q| = √(0.40² + 0.22²) = √(0.16 + 0.0484) = √0.2084</td><td>0.4565</td></tr>
+<tr class="st"><td>7</td><td>q · A = 0.40×0.40 (lost) + 0.22×0.22 (card) = 0.16 + 0.0484</td><td>0.2084</td></tr>
+<tr class="st"><td>8</td><td>|A| = √(0.40² + 0.40² + 0.22²) = √(0.16 + 0.16 + 0.0484) = √0.3684</td><td>0.6070</td></tr>
+<tr class="st"><td>9</td><td>cos(q, A) = 0.2084 ÷ (0.4565 × 0.6070) = 0.2084 ÷ 0.2771</td><td><b>0.75</b></td></tr>
+<tr class="st"><td>10</td><td>q · C = 0.40×0.40 (only "lost" shared)</td><td>0.16</td></tr>
+<tr class="st"><td>11</td><td>|C| = √(0.40² + 0.70² + 0.70²) = √(0.16 + 0.49 + 0.49) = √1.14</td><td>1.0677</td></tr>
+<tr class="st"><td>12</td><td>cos(q, C) = 0.16 ÷ (0.4565 × 1.0677) = 0.16 ÷ 0.4874</td><td><b>0.33</b></td></tr>
+<tr class="st"><td>13</td><td>Rank: 0.75 &gt; 0.33</td><td>A first</td></tr>
+</table></div>
+<button class="btn" data-act="next">Next step</button><button class="btn ghost" data-act="all">Show all</button><button class="btn ghost" data-act="reset">Hide</button></div>
+<div class="answer">cos(query, A) = 0.75 · cos(query, C) = 0.33 → show <b>Page A (lost debit card)</b> first.</div>
+<div class="callout tip"><b>🎯 Precision note</b> With exact logs (0.3979, 0.2218, 0.6990) you get 0.7532 and 0.3262. Both still round to 0.75 and 0.33, so either is correct. Always use the log values the paper gives.</div>
+<div class="callout intuition"><b>💡 Why it makes sense</b> A shares both query words. C shares only "lost", and its rare words (cheque, book, weight 0.70 each) make it long, which pulls its cosine down. "card" weighs less than "lost" because it is on more pages (df 3 vs 2).</div>
+<div class="callout write"><b>✍️ Write it like this</b>
+<p>df: lost 2, card 3, debit 2, cheque 1, book 1. idf: lost = log₁₀(5/2) = 0.40; card = log₁₀(5/3) = 0.22; debit = 0.40; cheque = book = log₁₀ 5 = 0.70. With tf = 1, weights = idf.</p>
+<p>q = (lost 0.40, card 0.22), |q| = √0.2084 = 0.457.<br>A = (lost 0.40, debit 0.40, card 0.22), |A| = √0.3684 = 0.607; q·A = 0.16 + 0.0484 = 0.2084; cos = 0.2084 / (0.457 × 0.607) = <b>0.75</b>.<br>C = (lost 0.40, cheque 0.70, book 0.70), |C| = √1.14 = 1.068; q·C = 0.16; cos = 0.16 / (0.457 × 1.068) = <b>0.33</b>.<br>Page A ranks first: it matches both query words, and "card", though common, still adds to the match.</p></div>
+<details class="reveal try"><summary>Try it yourself: a bank login help centre</summary><div class="in">
+<p>Pages: A reset login password · B change login email · C reset card pin · D card limit increase · E close savings account. Query "reset login". tf = 1, N = 5, use log₁₀ 2.5 = 0.40, log₁₀ 5 = 0.70. Cosine with A and with C. Which ranks first?</p>
+<details class="reveal"><summary>Reveal answer</summary><div class="in">
+<p>df: reset 2, login 2, card 2, password/pin 1 → idf 0.40, 0.40, 0.40, 0.70. q = (0.40, 0.40), |q| = √0.32 = 0.566.</p>
+<p>A = reset 0.40, login 0.40, password 0.70: |A| = √0.81 = 0.90; q·A = 0.32; cos = 0.32 ÷ (0.566 × 0.90) = <b>0.63</b>.</p>
+<p>C = reset 0.40, card 0.40, pin 0.70: |C| = 0.90; q·C = 0.16; cos = 0.16 ÷ 0.509 = <b>0.31</b>.</p>
+<div class="answer">A (0.63) ranks above C (0.31).</div></div></details></div></details>
+</div>
+
+<!-- ---------- Q1(d) ---------- -->
+<div class="qcard" id="q1d">
+<div class="qhead"><h3>Q1(d) · "my purse was stolen yesterday": TF-IDF vs word2vec</h3><span class="marks">5 marks · CO2 · L4 Analyse</span></div>
+<label class="master noprint"><input type="checkbox" data-master="s1d"> Mark as mastered</label>
+<div class="question">TF-IDF finds no useful page. The bank plans to compare queries and titles with word2vec vectors trained on thousands of customer messages. Analyse why TF-IDF fails, how word2vec could help, and one way word2vec could still send the customer to the wrong page.</div>
+<span class="label">What it's really asking</span><p>Three parts: (1) the vocabulary-mismatch problem, (2) the distributional idea behind word2vec and how a query would be matched, (3) one realistic failure mode.</p>
+<span class="label">Concept tested</span><p>TF-IDF only sees exact shared words (W5 "what TF-IDF cannot see"); word2vec: "a word is known by its neighbours" (W6); limits of word vectors.</p>
+<div class="stepper"><div class="tw"><table class="steps">
+<tr><th>#</th><th>Point</th><th>Detail</th></tr>
+<tr class="st"><td>1</td><td>Why TF-IDF fails</td><td>The query shares no word with any title (my, purse, was, stolen, yesterday vs lost, debit, card, cheque…). Every dot product is 0, so every cosine is 0. TF-IDF matches spellings, not meanings: it can't know <i>stolen ≈ lost</i> or <i>purse ≈ wallet/cards</i>.</td></tr>
+<tr class="st"><td>2</td><td>Word2vec's idea</td><td>Words used in the same places get similar vectors. In customer messages, <i>stolen</i> and <i>lost</i> appear before the same words ("my card was lost/stolen, please block it"), so their vectors end up close. Same for <i>purse</i>, <i>wallet</i>, <i>card</i>.</td></tr>
+<tr class="st"><td>3</td><td>How the search works</td><td>Represent query and each title by the average of their word vectors; rank titles by cosine. "lost debit card" now scores high for "purse stolen", so page A (block a lost card) is found.</td></tr>
+<tr class="st"><td>4</td><td>Why training on the bank's own messages helps</td><td>It learns the bank's vocabulary, Indian English and typos (like the prof's "frig", "kuerig" examples).</td></tr>
+<tr class="st"><td>5</td><td>Failure 1: related ≠ same</td><td>Word vectors put words that appear in the same places close, even opposites or different things: <i>lost</i> vs <i>found</i>, <i>stolen</i> vs <i>blocked</i>. Purse might sit near "cheque book" (both things kept in a bag), so the customer could land on <i>lost cheque book</i> (C) instead of blocking their card.</td></tr>
+<tr class="st"><td>6</td><td>Other failures (any one is enough)</td><td>Averaging dilutes meaning (<i>my, was, yesterday</i> add noise); one vector per word ignores context; a word not in training (rare slang) has no vector; bias learned from the messages.</td></tr>
+</table></div>
+<button class="btn" data-act="next">Next step</button><button class="btn ghost" data-act="all">Show all</button><button class="btn ghost" data-act="reset">Hide</button></div>
+<div class="answer">TF-IDF: zero word overlap → all cosines 0. Word2vec: synonyms such as stolen/lost, purse/wallet get close vectors, so averaged vectors match "lost debit card". Risk: similarity ≠ same meaning (e.g. it may rank "lost cheque book" first, or confuse lost/found), so the urgent card block is missed.</div>
+<div class="callout write"><b>✍️ Write it like this</b>
+<p><b>Why TF-IDF fails.</b> TF-IDF scores a page only through words it shares with the query. "my purse was stolen yesterday" shares no word with any title, so q·d = 0 and cosine = 0 for every page. It can't see that stolen means lost here.</p>
+<p><b>How word2vec helps.</b> Word2vec learns a short vector per word from its neighbours in thousands of customer messages. Since "stolen" and "lost" (and "purse", "wallet", "card") occur in similar contexts ("my ___ was …, please block"), their vectors are close. Average the word vectors of the query and of each title and rank by cosine: "lost debit card" now scores high.</p>
+<p><b>How it can still go wrong.</b> Word vectors capture "used in similar places", not "means the same". "purse" may be closest to "cheque book" or "cash", so the search may send the customer to <i>lost cheque book</i> when they need to block a card. Opposites (lost/found) also sit close, and averaging lets filler words dilute the query. Safeguard: show the top 3 pages, add a "block my card" synonym rule, or use a context-aware model (BERT).</p></div>
+<details class="reveal try"><summary>Try it yourself</summary><div class="in"><p>An e-commerce search for "fridge not cooling" returns nothing, although there is a page "refrigerator repair". Analyse TF-IDF's failure and whether word2vec fixes it fully.</p>
+<details class="reveal"><summary>Reveal answer</summary><div class="in"><p>No shared words → cosine 0. Word2vec trained on reviews puts fridge ≈ refrigerator (prof's slide: cosine 0.95), so averaged vectors match. But "not" carries the meaning and word vectors treat "not cooling" ≈ "cooling", and "cooling" may sit close to "heating" (opposites share contexts), so it may also rank "heater repair". Fix: keep the negation, use phrase vectors or BERT.</p></div></details></div></details>
+</div>
+
+<!-- ---------- Q2(a) ---------- -->
+<div class="qcard" id="q2a">
+<div class="qhead"><h3>Q2(a) · User–user CF: Meera's rating for Drishyam</h3><span class="marks">5 marks · CO3 · L3 Apply</span></div>
+<label class="master noprint"><input type="checkbox" data-master="s2a"> Mark as mastered</label>
+<div class="question"><div class="tw"><table><tr><th></th><th>Dangal</th><th>Lagaan</th><th>Kantara</th><th>RRR</th><th>Drishyam</th></tr>
+<tr><td>Meera</td><td>3</td><td>5</td><td>4</td><td>1</td><td>•</td></tr><tr><td>Rohan</td><td>2</td><td>4</td><td>5</td><td>1</td><td>4</td></tr><tr><td>Sana</td><td>5</td><td>2</td><td>1</td><td>4</td><td>2</td></tr></table></div>
+Blank = 0. Compute cos(Meera, Rohan). cos(Meera, Sana) = 0.65. Predict Meera's Drishyam rating as a similarity-weighted average of both neighbours.</div>
+<span class="label">What it's really asking</span><p>One cosine on rating rows, then a weighted average of the two neighbours' Drishyam ratings.</p>
+<span class="label">Concept tested</span><p>Utility matrix, cosine between users, user–user prediction (W7).</p>
+<span class="label">Formula</span>
+<span class="fb">cos(M, R) = <span class="frac"><span>M · R</span><span>|M| × |R|</span></span> &nbsp;&nbsp;&nbsp; r̂ = <span class="frac"><span>sim(M,R) × r<sub>R</sub> + sim(M,S) × r<sub>S</sub></span><span>sim(M,R) + sim(M,S)</span></span></span>
+<div class="stepper"><div class="tw"><table class="steps">
+<tr><th>#</th><th>Working</th><th>Result</th></tr>
+<tr class="st"><td>1</td><td>Meera = (3, 5, 4, 1, 0) · Rohan = (2, 4, 5, 1, 4)</td><td>blank → 0</td></tr>
+<tr class="st"><td>2</td><td>M · R = 3×2 + 5×4 + 4×5 + 1×1 + 0×4 = 6 + 20 + 20 + 1 + 0</td><td>47</td></tr>
+<tr class="st"><td>3</td><td>|M| = √(9 + 25 + 16 + 1 + 0) = √51</td><td>7.1414</td></tr>
+<tr class="st"><td>4</td><td>|R| = √(4 + 16 + 25 + 1 + 16) = √62</td><td>7.8740</td></tr>
+<tr class="st"><td>5</td><td>cos = 47 ÷ (7.1414 × 7.8740) = 47 ÷ 56.231</td><td>0.8358 → <b>0.84</b></td></tr>
+<tr class="st"><td>6</td><td>Neighbours' Drishyam ratings: Rohan 4, Sana 2</td><td>—</td></tr>
+<tr class="st"><td>7</td><td>Top: 0.84 × 4 + 0.65 × 2 = 3.36 + 1.30</td><td>4.66</td></tr>
+<tr class="st"><td>8</td><td>Bottom: 0.84 + 0.65</td><td>1.49</td></tr>
+<tr class="st"><td>9</td><td>Prediction = 4.66 ÷ 1.49</td><td>3.1275 → <b>3.13</b></td></tr>
+<tr class="st"><td>10</td><td>Check with unrounded 0.8358: (3.3433 + 1.30) ÷ 1.4858 = 3.125. Check Sana: M·S = 15+10+4+4 = 33; |S| = √50 = 7.071; 33 ÷ 50.50 = 0.65 ✓</td><td>3.13 ✓</td></tr>
+</table></div>
+<button class="btn" data-act="next">Next step</button><button class="btn ghost" data-act="all">Show all</button><button class="btn ghost" data-act="reset">Hide</button></div>
+<div class="answer">cos(Meera, Rohan) = 0.84. Predicted Meera rating for Drishyam = 4.66 ÷ 1.49 = <b>3.13</b> (about 3).</div>
+<div class="callout trap"><b>⚠️ Spot the hidden issue (bonus line for L4 thinking)</b> Sana looks like Meera's opposite (Lagaan 5 vs 2, RRR 1 vs 4), yet her raw cosine is +0.65, because all ratings are positive numbers. After centring (Meera's average 3.25, Sana's 2.8), cos(Meera, Sana) becomes <b>−0.62</b> while cos(Meera, Rohan) stays positive (0.82). That's why the course teaches centring. But the question says "treating a blank as 0" with raw cosine, so answer 3.13.</div>
+<div class="callout write"><b>✍️ Write it like this</b>
+<p>Meera = (3, 5, 4, 1, 0), Rohan = (2, 4, 5, 1, 4).<br>Dot = 6 + 20 + 20 + 1 + 0 = 47. |Meera| = √51 = 7.14; |Rohan| = √62 = 7.87.<br>cos(M, R) = 47 / (7.14 × 7.87) = 47 / 56.23 = <b>0.84</b>.</p>
+<p>Prediction = (0.84 × 4 + 0.65 × 2) / (0.84 + 0.65) = (3.36 + 1.30) / 1.49 = 4.66 / 1.49 = <b>3.13</b>.<br>Meera is closer to Rohan (who rated Drishyam 4) than to Sana (2), so the prediction leans towards 4.</p></div>
+<details class="reveal try"><summary>Try it yourself</summary><div class="in">
+<p>Items P, Q, R, S, T. Asha (5, 3, •, 1, 4), Ben (4, 2, 5, 1, 5), Chitra (1, 5, 2, 4, 1). Blank = 0. Compute cos(Asha, Ben). cos(Asha, Chitra) = 0.57. Predict Asha's rating for R.</p>
+<details class="reveal"><summary>Reveal answer</summary><div class="in">
+<p>Dot = 20 + 6 + 0 + 1 + 20 = 47. |Asha| = √51 = 7.141; |Ben| = √71 = 8.426. cos = 47 ÷ 60.17 = <b>0.78</b>.</p>
+<p>Prediction = (0.78 × 5 + 0.57 × 2) ÷ (0.78 + 0.57) = (3.90 + 1.14) ÷ 1.35 = 5.04 ÷ 1.35 = <b>3.73</b>.</p></div></details></div></details>
+</div>
+
+<!-- ---------- Q2(b) ---------- -->
+<div class="qcard" id="q2b">
+<div class="qhead"><h3>Q2(b) · KiranaKart vs GyaanPath: which recommender?</h3><span class="marks">5 marks · CO3 · L5 Evaluate</span></div>
+<label class="master noprint"><input type="checkbox" data-master="s2b"> Mark as mastered</label>
+<div class="question">KiranaKart: 8-year-old grocery app, millions of past orders, products listed with only a name and a price. GyaanPath: 3-month-old learning site, 200 courses with detailed descriptions (subject, level, skills, language), very few learners. Evaluate content-based and collaborative filtering for each; recommend an approach for each, with reasons.</div>
+<span class="label">What it's really asking</span><p>Match each method's <b>data requirement</b> to what each firm actually has. Content-based needs rich item descriptions; collaborative needs lots of user–item interactions. Then give a <b>verdict for each firm</b>.</p>
+<span class="label">Concept tested</span><p>Content-based vs collaborative filtering, cold start, sparsity, "more of the same", hybrids (W7).</p>
+<div class="tw"><table>
+<tr><th>Criterion</th><th>KiranaKart (grocery)</th><th>GyaanPath (courses)</th></tr>
+<tr><td>Item descriptions (needed for content-based)</td><td>Poor: name + price only → weak item profiles</td><td>Rich: subject, level, skills, language → strong profiles</td></tr>
+<tr><td>Interaction data (needed for CF)</td><td>Huge: millions of orders, 8 years</td><td>Tiny: few learners → near-empty utility matrix</td></tr>
+<tr><td>Cold start</td><td>New products only (fall back to popularity / category)</td><td>Whole platform is in cold start</td></tr>
+<tr><td>What customers want</td><td>Companions and repeats: "bought together", "buy again"</td><td>Next relevant course: similar subject, next level</td></tr>
+<tr><td><b>Verdict</b></td><td><b>Collaborative filtering</b> (item–item / baskets)</td><td><b>Content-based</b> now, add CF later (hybrid)</td></tr>
+</table></div>
+<div class="answer">KiranaKart → collaborative filtering (item–item from order history; content-based is weak with name + price). GyaanPath → content-based filtering on course descriptions (CF suffers cold start); move to a hybrid as learners grow.</div>
+<div class="callout write"><b>✍️ Write it like this</b>
+<p><b>The two methods.</b> Content-based recommends items whose description is like the items a customer liked; it needs good item descriptions, works for new items on day one, but gives "more of the same". Collaborative filtering recommends what similar customers liked, from the utility matrix; it needs many ratings/orders and can find surprising companions, but fails for new items/users (cold start) and sparse data.</p>
+<p><b>KiranaKart.</b> Descriptions are only a name and price, so item profiles would be almost empty and content-based filtering would barely work. But 8 years of millions of orders gives a dense user–item matrix. <b>Recommend item–item collaborative filtering</b> ("customers who bought atta also bought ghee", "buy again"); it captures companions that descriptions never would. For brand-new SKUs, use category/popularity until orders come in.</p>
+<p><b>GyaanPath.</b> Very few learners, so the ratings table is nearly empty and CF has nothing to compare: classic cold start. But each of the 200 courses has a rich profile. <b>Recommend content-based filtering</b>: build a profile vector per course (subject, level, skills, language) and recommend courses with the highest cosine to what a learner enrolled in or chose at sign-up. Limitation: more of the same, so add level progression (beginner → intermediate).</p>
+<p><b>Overall.</b> Each firm should use the method its data supports today, and move towards a hybrid as GyaanPath collects enrolments and KiranaKart enriches product data.</p></div>
+<details class="reveal try"><summary>Try it yourself</summary><div class="in"><p>A new indie music app (5,000 songs with rich audio tags, 300 users) vs a 15-year-old book retailer (10 million purchases, sparse metadata). Evaluate and recommend.</p>
+<details class="reveal"><summary>Reveal answer</summary><div class="in"><p>Music app: content-based on tags (genre, tempo, mood, language); CF would suffer cold start with only 300 users; add CF later. Book retailer: collaborative filtering (item–item on purchases) since interactions are plentiful and metadata is weak; handle new releases with content/popularity. Both: hybrid over time.</p></div></details></div></details>
+</div>
+
+<!-- ---------- Q2(c) ---------- -->
+<div class="qcard" id="q2c">
+<div class="qhead"><h3>Q2(c) · Attention: the new vector of "apple"</h3><span class="marks">5 marks · CO3 · L3 Apply</span></div>
+<label class="master noprint"><input type="checkbox" data-master="s2c"> Mark as mastered</label>
+<div class="question">Each word has (fruit, company): apple (1, 1), phone (0, 3). In "Apple launched a new phone" keep apple and phone. Using dot-product scores and softmax, compute the new vector of apple after attention over apple and phone, and state what the change means. e² = 7.39, e³ = 20.09.</div>
+<span class="label">What it's really asking</span><p>The professor's three-step attention (the "bank" example in W8): score → softmax → mix. No √d, because the question says plain dot-product scores.</p>
+<span class="label">Formula</span>
+<span class="fb">score<sub>j</sub> = apple · word<sub>j</sub> &nbsp;&nbsp; share<sub>j</sub> = <span class="frac"><span>e<sup>score<sub>j</sub></sup></span><span>Σ e<sup>score</sup></span></span> &nbsp;&nbsp; new apple = Σ share<sub>j</sub> × word<sub>j</sub></span>
+<div class="stepper"><div class="tw"><table class="steps">
+<tr><th>#</th><th>Working</th><th>Result</th></tr>
+<tr class="st"><td>1</td><td>Score apple with itself: 1×1 + 1×1</td><td>2</td></tr>
+<tr class="st"><td>2</td><td>Score apple with phone: 1×0 + 1×3</td><td>3</td></tr>
+<tr class="st"><td>3</td><td>e² = 7.39, e³ = 20.09; total = 7.39 + 20.09</td><td>27.48</td></tr>
+<tr class="st"><td>4</td><td>Share for apple = 7.39 ÷ 27.48</td><td>0.27</td></tr>
+<tr class="st"><td>5</td><td>Share for phone = 20.09 ÷ 27.48</td><td>0.73 (shares add to 1 ✓)</td></tr>
+<tr class="st"><td>6</td><td>0.27 × apple (1, 1) = (0.27, 0.27)</td><td>(0.27, 0.27)</td></tr>
+<tr class="st"><td>7</td><td>0.73 × phone (0, 3) = (0, 2.19)</td><td>(0, 2.19)</td></tr>
+<tr class="st"><td>8</td><td>Add: (0.27 + 0, 0.27 + 2.19)</td><td><b>(0.27, 2.46)</b></td></tr>
+<tr class="st"><td>9</td><td>Exact check: shares 0.2689 / 0.7311 → (0.2689, 2.4622)</td><td>✓</td></tr>
+</table></div>
+<button class="btn" data-act="next">Next step</button><button class="btn ghost" data-act="all">Show all</button><button class="btn ghost" data-act="reset">Hide</button></div>
+<div class="answer">Shares: apple 0.27, phone 0.73. New apple = <b>(fruit 0.27, company 2.46)</b>. The company number rose from 1 to 2.46 and the fruit number fell from 1 to 0.27: in this sentence "apple" now means Apple the company.</div>
+<div class="callout write"><b>✍️ Write it like this</b>
+<div class="tw"><table><tr><th>Pair</th><th>Score</th><th>e^score</th><th>Share</th></tr>
+<tr><td>apple·apple = 1×1 + 1×1</td><td>2</td><td>7.39</td><td>7.39/27.48 = 0.27</td></tr>
+<tr><td>apple·phone = 1×0 + 1×3</td><td>3</td><td>20.09</td><td>20.09/27.48 = 0.73</td></tr>
+<tr><td>Total</td><td></td><td>27.48</td><td>1.00</td></tr></table></div>
+<p>New apple = 0.27 × (1, 1) + 0.73 × (0, 3) = (0.27, 0.27) + (0, 2.19) = <b>(0.27, 2.46)</b>.</p>
+<p><b>Meaning:</b> attention mixed in mostly "phone", which is a company/tech word, so apple's company number rose 1 → 2.46 while fruit fell to 0.27. The same word now has a <b>contextual vector</b>: in "apple pie" it would move towards fruit. A fixed word2vec vector (1, 1) can't do this.</p></div>
+<details class="reveal try"><summary>Try it yourself</summary><div class="in"><p>Toy vectors (animal, computer): mouse (2, 1), click (0, 3). In "click the mouse", find mouse's new vector with dot-product attention over mouse and click. e⁵ = 148.41, e³ = 20.09.</p>
+<details class="reveal"><summary>Reveal answer</summary><div class="in"><p>Scores: mouse·mouse = 4 + 1 = 5; mouse·click = 0 + 3 = 3. Total = 148.41 + 20.09 = 168.50. Shares 0.88, 0.12.</p>
+<p>New mouse = 0.88 × (2, 1) + 0.12 × (0, 3) = (1.76, 0.88 + 0.36) = <b>(1.76, 1.24)</b>. Computer number rose 1 → 1.24, animal fell 2 → 1.76: it shifts towards the computer mouse. Smaller shift than apple, because mouse scores itself highly (5).</p></div></details></div></details>
+</div>
+
+<!-- ---------- Q2(d) ---------- -->
+<div class="qcard" id="q2d">
+<div class="qhead"><h3>Q2(d) · Temperature: "The film last night was…"</h3><span class="marks">5 marks · CO3 · L4 Analyse</span></div>
+<label class="master noprint"><input type="checkbox" data-master="s2d"> Mark as mastered</label>
+<div class="question">Scores: great 2, long 1, purple 0. Compute each word's chance at T = 1 and T = 0.5. Then analyse which temperature to use for reading the policy number from scanned insurance forms, and which for suggesting twenty ice-cream flavour names. e⁴ = 54.60, e² = 7.39, e¹ = 2.72, e⁰ = 1.</div>
+<span class="label">Formula</span>
+<span class="fb">P(word) = <span class="frac"><span>e<sup>score / T</sup></span><span>Σ e<sup>score / T</sup></span></span></span>
+<div class="stepper"><div class="tw"><table class="steps">
+<tr><th>#</th><th>Working</th><th>Result</th></tr>
+<tr class="st"><td>1</td><td>T = 1: scores stay 2, 1, 0 → e² = 7.39, e¹ = 2.72, e⁰ = 1</td><td>total 11.11</td></tr>
+<tr class="st"><td>2</td><td>great 7.39 ÷ 11.11; long 2.72 ÷ 11.11; purple 1 ÷ 11.11</td><td>0.67, 0.24, 0.09</td></tr>
+<tr class="st"><td>3</td><td>T = 0.5: divide scores by 0.5 → 4, 2, 0</td><td>4, 2, 0</td></tr>
+<tr class="st"><td>4</td><td>e⁴ = 54.60, e² = 7.39, e⁰ = 1</td><td>total 62.99</td></tr>
+<tr class="st"><td>5</td><td>great 54.60 ÷ 62.99; long 7.39 ÷ 62.99; purple 1 ÷ 62.99</td><td>0.87, 0.12, 0.02</td></tr>
+<tr class="st"><td>6</td><td>Sum check: 0.67 + 0.24 + 0.09 = 1.00; 0.87 + 0.12 + 0.02 = 1.01 (rounding; to 3 d.p. 0.867 + 0.117 + 0.016 = 1.000)</td><td>✓</td></tr>
+</table></div>
+<button class="btn" data-act="next">Next step</button><button class="btn ghost" data-act="all">Show all</button><button class="btn ghost" data-act="reset">Hide</button></div>
+<div class="tw"><table><tr><th>Word</th><th class="n">Score</th><th class="n">T = 1</th><th class="n">T = 0.5</th></tr>
+<tr><td>great</td><td class="n">2</td><td class="n">0.67</td><td class="n">0.87</td></tr>
+<tr><td>long</td><td class="n">1</td><td class="n">0.24</td><td class="n">0.12</td></tr>
+<tr><td>purple</td><td class="n">0</td><td class="n">0.09</td><td class="n">0.02</td></tr></table></div>
+<div class="answer">T = 1: great 0.67, long 0.24, purple 0.09. T = 0.5: great 0.87, long 0.12, purple 0.02. Policy numbers → low temperature (T ≈ 0, greedy). Ice-cream names → high temperature (≈ 1 or a little above, with top-p).</div>
+<div class="callout write"><b>✍️ Write it like this (analysis part)</b>
+<p><b>What temperature does:</b> dividing scores by T &lt; 1 widens the gaps, so the top word gets even more likely (0.67 → 0.87) and odd words like "purple" almost vanish (0.09 → 0.02). T &gt; 1 narrows the gaps and spreads the chances.</p>
+<p><b>Policy number from scanned forms → low T (0 to 0.2, effectively greedy).</b> There's exactly one correct answer; we want the most likely reading every time, the same output on every run (auditable), and no "creative" digits. A wrong policy number means a wrong claim payout. Also check the output against the known format with a regex.</p>
+<p><b>Twenty ice-cream names → higher T (about 0.9–1.2) with top-p ≈ 0.9.</b> We want variety; at low T the model would repeat the same safe names (greedy gets stuck, as in the prof's GPT-2 "spicy and spicy" example). Higher T lets less likely, more original words through; top-p trims the nonsense tail. A human then shortlists. Too high and it writes gibberish.</p></div>
+<details class="reveal try"><summary>Try it yourself</summary><div class="in"><p>Scores: yes 3, maybe 1, no 0. Find the chances at T = 1 and T = 2. Which T suits a bank chatbot confirming a payment, and which suits brainstorming taglines? e³ = 20.09, e¹ = 2.72, e⁰ = 1, e¹·⁵ = 4.48, e⁰·⁵ = 1.65.</p>
+<details class="reveal"><summary>Reveal answer</summary><div class="in"><p>T = 1: total 23.81 → yes 0.84, maybe 0.11, no 0.04. T = 2: scores 1.5, 0.5, 0 → 4.48, 1.65, 1, total 7.13 → yes 0.63, maybe 0.23, no 0.14. Payment confirmation: low T (safe, repeatable). Taglines: high T (variety). Note how T = 2 gives "no" a 14% chance: dangerous for payments.</p></div></details></div></details>
+</div>
+
+<!-- ---------- Q2(e) ---------- -->
+<div class="qcard" id="q2e">
+<div class="qhead"><h3>Q2(e) · Which transformer for which job</h3><span class="marks">5 marks · CO3 · L4 Analyse</span></div>
+<label class="master noprint"><input type="checkbox" data-master="s2e"> Mark as mastered</label>
+<div class="question">For each job, state the shape of the answer and whether an encoder (BERT), a decoder (GPT) or an encoder–decoder (T5) suits it best, with a one-line reason. (i) News app: long article → three-line summary. (ii) Recruitment: pull name, degree, years of experience from each résumé. (iii) Tourism: fresh social post for each holiday package. (iv) Hospital: mark each patient message urgent / not urgent.</div>
+<span class="label">The professor's rule</span><p>"The first question for any job: what shape is the answer?" One label or a label per word → encoder. New text → decoder. A new version of the input → encoder–decoder.</p>
+<div class="tw"><table>
+<tr><th>Job</th><th>Shape of the answer</th><th>Best kind</th><th>One-line reason</th></tr>
+<tr><td>(i) Article → 3-line summary</td><td>A shorter version of the input</td><td><b>Encoder–decoder (T5)</b></td><td>The encoder reads the whole article both ways; the decoder writes the summary while looking back at it, which is what T5's "summarize:" was trained for.</td></tr>
+<tr><td>(ii) Name, degree, years from résumé</td><td>A label for each word (named-entity recognition)</td><td><b>Encoder (BERT)</b></td><td>Tag each token as NAME / DEGREE / YEARS using its context from both sides; no new text is needed.</td></tr>
+<tr><td>(iii) Fresh social post per package</td><td>New text</td><td><b>Decoder (GPT)</b></td><td>It writes one token at a time from the package facts; use a moderately high temperature for variety and "use only these facts" to avoid hallucination.</td></tr>
+<tr><td>(iv) Urgent / not urgent</td><td>One label per message</td><td><b>Encoder (BERT)</b></td><td>Fine-tuned BERT's [CLS] vector gives a fast, cheap, consistent label, and patient data stays in-house.</td></tr>
+</table></div>
+<div class="answer">(i) shorter input → encoder–decoder (T5) · (ii) label per word → encoder (BERT) · (iii) new text → decoder (GPT) · (iv) one label → encoder (BERT).</div>
+<div class="callout tip"><b>🎯 The catch the prof likes</b> For (i) the article is <b>long</b>. T5 was trained on ~512-token inputs. A long article (say 1,500 words ≈ 1,800 tokens) is too long for it, so add one line: "if articles exceed T5's input limit, use a large decoder LLM with a big context window (e.g. 131,072 tokens), or summarise in chunks." This is exactly the "rental agreement" catch from W9.</div>
+<details class="reveal try"><summary>Try it yourself</summary><div class="in"><p>(i) Translate Kannada help pages into English. (ii) Write ten Diwali-sale slogans. (iii) Tag each news headline as good or bad for the share price. (iv) Pull amount, shop and date from UPI SMS messages.</p>
+<details class="reveal"><summary>Reveal answer</summary><div class="in"><p>(i) Input in another language → encoder–decoder (IndicTrans2/T5-style). (ii) New, varied text → decoder (GPT, high T). (iii) One label → encoder (BERT). (iv) Label per word (NER) → encoder (BERT).</p></div></details></div></details>
+</div>
+
+<!-- ---------- Q2(f) ---------- -->
+<div class="qcard" id="q2f">
+<div class="qhead"><h3>Q2(f) · Hotel e-mails: GPT API or fine-tuned DistilBERT?</h3><span class="marks">5 marks · CO3 · L5 Evaluate</span></div>
+<label class="master noprint"><input type="checkbox" data-master="s2f"> Mark as mastered</label>
+<div class="question">2,000 e-mails/day into 15 topics; topics change every few months; no labelled e-mails. Option 1: large GPT-style model by API, ~500 tokens in and 10 out per e-mail, $0.40 per million input tokens, $1.50 per million output tokens, $1 = ₹90. Option 2: fine-tuned DistilBERT, ₹60,000 labelling to start + server ₹6,000/month. Compute the API cost per month (30 days) in rupees, evaluate, recommend.</div>
+<span class="label">Formula</span>
+<span class="fb">monthly cost = <span class="frac"><span>e-mails/day × tokens × 30</span><span>1,000,000</span></span> × price, for input and output separately, then × ₹90</span>
+<div class="stepper"><div class="tw"><table class="steps">
+<tr><th>#</th><th>Working</th><th>Result</th></tr>
+<tr class="st"><td>1</td><td>Input tokens/day = 2,000 × 500</td><td>1,000,000</td></tr>
+<tr class="st"><td>2</td><td>Output tokens/day = 2,000 × 10</td><td>20,000</td></tr>
+<tr class="st"><td>3</td><td>Per month (× 30): input 30,000,000; output 600,000</td><td>30 M / 0.6 M</td></tr>
+<tr class="st"><td>4</td><td>Input cost = 30,000,000 ÷ 1,000,000 × $0.40 = 30 × 0.40</td><td>$12.00</td></tr>
+<tr class="st"><td>5</td><td>Output cost = 600,000 ÷ 1,000,000 × $1.50 = 0.6 × 1.50</td><td>$0.90</td></tr>
+<tr class="st"><td>6</td><td>Total = $12.90 × ₹90</td><td><b>₹1,161 / month</b></td></tr>
+<tr class="st"><td>7</td><td>Year 1, API: 12 × ₹1,161</td><td>₹13,932</td></tr>
+<tr class="st"><td>8</td><td>Year 1, DistilBERT: ₹60,000 + 12 × ₹6,000</td><td>₹1,32,000</td></tr>
+<tr class="st"><td>9</td><td>Even the server alone (₹6,000/month) is ~5× the API bill, so DistilBERT never breaks even at this volume. Per e-mail, the API costs ₹1,161 ÷ 60,000 ≈ ₹0.02. The server alone would only match the API at ~3.1 lakh e-mails a month (≈ 10,300/day).</td><td>API ~9.5× cheaper in year 1</td></tr>
+</table></div>
+<button class="btn" data-act="next">Next step</button><button class="btn ghost" data-act="all">Show all</button><button class="btn ghost" data-act="reset">Hide</button></div>
+<div class="answer">API cost = $12.90/month ≈ <b>₹1,161 per month</b> (₹13,932 in year 1) vs DistilBERT ₹1,32,000 in year 1. Recommend the <b>LLM API</b>, with safeguards.</div>
+<div class="callout write"><b>✍️ Write it like this (evaluation)</b>
+<div class="tw"><table><tr><th>Factor</th><th>GPT-style API</th><th>Fine-tuned DistilBERT</th></tr>
+<tr><td>Cost (year 1)</td><td>₹13,932</td><td>₹1,32,000</td></tr>
+<tr><td>Labelled data needed</td><td>None: give the 15 topics in the prompt (zero-shot)</td><td>Thousands of labelled e-mails (₹60,000), and the group has none</td></tr>
+<tr><td>Topics change every few months</td><td>Edit the topic list in the system message, same day</td><td>Re-label and re-train each time: repeat cost and delay</td></tr>
+<tr><td>Time to launch</td><td>Days</td><td>Weeks (labelling + training)</td></tr>
+<tr><td>Data privacy</td><td>Guest e-mails (names, bookings, card details) go to an outside firm: DPDP Act 2023 risk → mask personal data first</td><td>Stays on own server</td></tr>
+<tr><td>Consistency / speed</td><td>Use temperature 0 and JSON output; ~1 s per e-mail is fine for e-mail</td><td>Same answer every time, &lt;1 s</td></tr></table></div>
+<p><b>Recommendation: use the LLM API.</b> It is about 9.5× cheaper in year 1, needs no labelled data, and adapts instantly when topics change, which is the deciding factor here. Conditions: mask personal data before sending, use temperature 0 with a fixed JSON label list, and check a sample of ~100 e-mails by hand each week. <b>Revisit</b> if volume grows past roughly 10,000 e-mails a day or topics stabilise. Then use the LLM's labels to train DistilBERT cheaply (the hybrid the professor described).</p></div>
+<details class="reveal try"><summary>Try it yourself (where BERT wins)</summary><div class="in"><p>A bank gets 50,000 chats/day, 800 tokens in and 20 out each, at $0.33 / $0.71 per million (₹90/$). It already has 20,000 labelled chats, its 12 categories haven't changed in 3 years, and regulators restrict sending customer data outside. A DistilBERT server costs ₹8,000/month. Compute the API cost and recommend.</p>
+<details class="reveal"><summary>Reveal answer</summary><div class="in"><p>Input: 50,000 × 800 × 30 = 1.2 billion tokens → 1,200 × $0.33 = $396.00. Output: 50,000 × 20 × 30 = 30 M → 30 × $0.71 = $21.30. Total $417.30 × 90 = <b>₹37,557/month</b>, vs ₹8,000/month for DistilBERT (labels already exist).</p>
+<div class="answer">Fine-tuned DistilBERT: ~4.7× cheaper, labels exist, categories stable, data stays in-house.</div></div></details></div></details>
+</div>
+</section>
+
+<!-- ======================= TOPIC NOTES ======================= -->
+<!-- W1 -->
+<section id="w1" class="top">
+<span class="pill low">CO1 · lower end-term priority</span><span class="pill">Workshop 1</span>
+<h2>W1 · Why NLP, and regular expressions</h2>
+<label class="master noprint"><input type="checkbox" data-master="w1"> Mark as mastered</label>
+<div class="callout intuition"><b>💡 Why a manager cares</b> Most company data is text: reviews, tickets, e-mails, contracts. It doesn't fit a spreadsheet, so it goes unread. NLP turns it into something you can count, search and predict. Regex is the oldest tool and still the first step of most pipelines: pulling prices, failure times and model numbers out of 30,000 reviews, and redacting personal data before sharing a support inbox (DPDP Act).</div>
+<h3>Key concepts</h3>
+<div class="tw"><table>
+<tr><th>Piece</th><th>Syntax</th><th>Meaning / example</th></tr>
+<tr><td>Character classes</td><td><code>[abc]</code> <code>[a-z0-9]</code> <code>[^0-9]</code> <code>.</code></td><td>one of a,b,c / a range / anything but a digit / any character</td></tr>
+<tr><td>Shorthands</td><td><code>\d \w \s</code> (and <code>\D \W \S</code>)</td><td>digit / word character [A-Za-z0-9_] / whitespace (capitals = "not")</td></tr>
+<tr><td>Quantifiers</td><td><code>? * + {n} {n,m}</code></td><td>0–1 / 0+ / 1+ / exactly n / n to m. Greedy by default; add <code>?</code> for lazy (<code>.*?</code>)</td></tr>
+<tr><td>Anchors</td><td><code>^ $ \b</code></td><td>start / end of string / word boundary</td></tr>
+<tr><td>Alternation, groups</td><td><code>a|b</code> <code>( )</code> <code>(?: )</code></td><td>or / capturing group (returned by findall) / non-capturing</td></tr>
+<tr><td>Escapes</td><td><code>\$ \. \( \+</code></td><td>match the literal special character</td></tr>
+<tr><td>Flags, lookarounds</td><td><code>(?i)</code> <code>(?&lt;!x)</code> <code>(?!x)</code></td><td>ignore case / not preceded by x / not followed by x</td></tr>
+</table></div>
+<p><b>Python:</b> <code>re.search</code> (first match), <code>re.findall</code> (all matches; only the groups if there are groups), <code>re.sub</code> (replace); pandas <code>.str.contains / .str.extract / .str.replace</code>. Always use raw strings <code>r"\d+"</code>.</p>
+<h3>Formulas: scoring a pattern</h3>
+<span class="fb">Precision = <span class="frac"><span>TP</span><span>TP + FP</span></span> &nbsp;&nbsp; Recall = <span class="frac"><span>TP</span><span>TP + FN</span></span> &nbsp;&nbsp; F1 = <span class="frac"><span>2PR</span><span>P + R</span></span></span>
+<p>Positive/negative = what the pattern said (match or not). True/false = whether it was right. TN appears in neither formula, which is why "97% accurate" can hide a pattern that misses 40% of complaints.</p>
+<h3>Worked example</h3>
+<p>Text: <i>Fits my Whirlpool WDT970SAHZ0. Paid $24.99, Sears wanted $80! Stopped working after 3 months. Call 98229 67803 or mail a.rao@gmail.com.</i></p>
+<div class="tw"><table><tr><th>Goal</th><th>Pattern</th><th>Matches</th></tr>
+<tr><td>Prices</td><td><code>\$\d+(?:\.\d{2})?</code></td><td>$24.99, $80</td></tr>
+<tr><td>Model number</td><td><code>\b[A-Z]{2,}\d+[A-Z0-9]*\b</code></td><td>WDT970SAHZ0</td></tr>
+<tr><td>Time to failure</td><td><code>(\d+)\s*(day|week|month|year)s?</code></td><td>findall → [('3', 'month')]</td></tr>
+<tr><td>Indian mobile (PII)</td><td><code>\b[6-9]\d{4}\s?\d{5}\b</code></td><td>98229 67803</td></tr>
+<tr><td>E-mail (PII)</td><td><code>[\w.+-]+@[\w-]+\.[\w.]+</code></td><td>a.rao@gmail.com → <code>re.sub(..., "[EMAIL]", text)</code></td></tr>
+<tr><td>Times</td><td><code>\b\d{1,2}:\d{2}\s?(?:am|pm)?\b</code></td><td>"10:30 am"</td></tr></table></div>
+<p><b>Precision/recall by hand:</b> 1,000 reviews, 50 really about noise. Pattern <code>loud</code> matches 40, of which 30 are right. TP 30, FP 10, FN 20 → P = 30/40 = <b>0.75</b>, R = 30/50 = <b>0.60</b>, F1 = 2(0.75)(0.60)/(1.35) = <b>0.67</b>.</p>
+<div class="callout trap"><b>⚠️ Traps</b> Greedy <code>&lt;.*&gt;</code> on <code>&lt;b&gt;Fast&lt;/b&gt;</code> grabs the whole string; lazy <code>&lt;.*?&gt;</code> gives <code>&lt;b&gt;</code> and <code>&lt;/b&gt;</code>. <code>\d+%</code> fails on "50 per cent" (FN) and matches "100% cotton" (FP). For PII redaction before sharing with a vendor, prefer <b>recall</b> (a missed phone number is a leak). For an expensive human-review queue, prefer <b>precision</b>.</div>
+<details class="reveal"><summary>Quick self-test: a regex flags 50 tickets as "refund requests"; 40 are right; there are 80 refund requests in total. P, R, F1?</summary><div class="in"><div class="answer">P = 40/50 = 0.80 · R = 40/80 = 0.50 · F1 = 2(0.8)(0.5)/1.3 = 0.62. It is precise but misses half the refunds: loosen it (add "money back", "return my money").</div></div></details>
+<div class="flash noprint" data-deck="w1"></div>
+<h3>Quick quiz</h3><div class="quiz noprint" data-quiz="w1"></div>
+</section>
+
+<!-- W2 -->
+<section id="w2" class="top">
+<span class="pill low">CO1 · lower end-term priority</span><span class="pill">Workshop 2</span>
+<h2>W2 · Tokens, terms and the inverted index</h2>
+<label class="master noprint"><input type="checkbox" data-master="w2"> Mark as mastered</label>
+<div class="callout intuition"><b>💡 Why a manager cares</b> Every company runs on search: shop search boxes, knowledge bases, contract search. When search fails it fails quietly: a shopper who gets no results just leaves. Settings like "should leaking find leaked?" are precision–recall choices a manager signs off.</div>
+<h3>Key concepts</h3>
+<ul>
+<li><b>Token</b> = one occurrence of a word. <b>Type</b> = a distinct token. <b>Vocabulary</b> = set of types. <b>Term</b> = a normalised type (what the index stores).</li>
+<li><b>Normalisation:</b> case folding (Filter → filter; risk US → us), stop-word removal (smaller index; risk "not leaking" → "leaking"), <b>stemming</b> = rule-based chopping (leaks, leaking, leaked → leak; risk generic, general → gener), <b>lemmatisation</b> = dictionary form using part of speech (ran → run, mice → mouse, better → good as adjective; slower).</li>
+<li><b>Term–document incidence matrix:</b> terms × documents, 1 if present. Huge and sparse.</li>
+<li><b>Inverted index:</b> term → sorted list of doc IDs (its <b>postings list</b>). df = length of the postings list.</li>
+<li><b>Boolean queries:</b> AND = intersect, OR = union, AND NOT = in the first list but not the second. Plain <code>NOT x</code> alone is refused: it would return almost every document. Process ANDs <b>shortest list first</b>. Boolean search has no ranking.</li>
+<li>More normalisation → recall ↑, precision ↓. Less → the reverse.</li>
+</ul>
+<h3>The AND merge</h3>
+<pre>i = j = 0
+while i &lt; len(p1) and j &lt; len(p2):
+    if p1[i] == p2[j]: keep it; i += 1; j += 1
+    elif p1[i] &lt; p2[j]: i += 1
+    else: j += 1</pre>
+<p>At most len(p1) + len(p2) comparisons, because lists are sorted and the walk never goes back.</p>
+<h3>Worked example 1: incidence matrix and a Boolean query</h3>
+<p>D1 "Dryer belt snapped, very noisy." · D2 "Washer drains well and is quiet." · D3 "Noisy washer, loud spin cycle." · D4 "Dryer heats fast, quiet drum."</p>
+<div class="tw"><table><tr><th>term</th><th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>postings</th></tr>
+<tr><td>dryer</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1, 4</td></tr><tr><td>washer</td><td>0</td><td>1</td><td>1</td><td>0</td><td>2, 3</td></tr>
+<tr><td>noisy</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1, 3</td></tr><tr><td>quiet</td><td>0</td><td>1</td><td>0</td><td>1</td><td>2, 4</td></tr></table></div>
+<p>(dryer OR washer) AND NOT noisy: 1001 OR 0110 = 1111; NOT noisy = NOT 1010 = 0101; 1111 AND 0101 = <b>0101 → D2, D4</b>.</p>
+<h3>Worked example 2: postings merge with comparisons</h3>
+<p>warranty → 4, 11, 19, 27, 33, 48, 52 · refund → 2, 11, 27, 30, 52, 60. Query: warranty AND refund.</p>
+<div class="tw"><table class="steps"><tr><th>#</th><th>Compare</th><th>Action</th></tr>
+<tr><td>1</td><td>4 vs 2</td><td>2 smaller → move refund</td></tr><tr><td>2</td><td>4 vs 11</td><td>move warranty</td></tr><tr><td>3</td><td>11 vs 11</td><td><b>match 11</b>, move both</td></tr>
+<tr><td>4</td><td>19 vs 27</td><td>move warranty</td></tr><tr><td>5</td><td>27 vs 27</td><td><b>match 27</b></td></tr><tr><td>6</td><td>33 vs 30</td><td>move refund</td></tr>
+<tr><td>7</td><td>33 vs 52</td><td>move warranty</td></tr><tr><td>8</td><td>48 vs 52</td><td>move warranty</td></tr><tr><td>9</td><td>52 vs 52</td><td><b>match 52</b>; warranty list ends</td></tr></table></div>
+<div class="answer">Answer: 11, 27, 52 in 9 comparisons.</div>
+<details class="reveal"><summary>Quick self-test: df: dryer 2,009 · washer 927 · noisy 75 · loud 124 · belt 182. Best order for (dryer OR washer) AND (noisy OR loud) AND belt?</summary><div class="in"><p>Estimate each OR's size by adding dfs: (noisy OR loud) ≤ 199; (dryer OR washer) ≤ 2,936; belt = 182.</p><div class="answer">belt (182) AND (noisy OR loud) (≤199) first, then AND (dryer OR washer). Smallest lists first keep the intermediate result small.</div></div></details>
+<div class="flash noprint" data-deck="w2"></div>
+<h3>Quick quiz</h3><div class="quiz noprint" data-quiz="w2"></div>
+</section>
+
+<!-- W3 -->
+<section id="w3" class="top">
+<span class="pill low">CO1 · lower end-term priority</span><span class="pill">Workshop 3</span>
+<h2>W3 · Language models: guess the next word</h2>
+<label class="master noprint"><input type="checkbox" data-master="w3"> Mark as mastered</label>
+<div class="callout intuition"><b>💡 Why a manager cares</b> A language model gives every possible next word a probability. It powers keyboard suggestions, search autocomplete, voice typing and, scaled up, ChatGPT. Perplexity is how you compare two vendors' models fairly on held-out text.</div>
+<h3>Key concepts</h3>
+<ul>
+<li><b>Unigram:</b> P(w) = count(w) ÷ total words; ignores context, always suggests the same words.</li>
+<li><b>Bigram (MLE):</b> P(next | word) = count(word next) ÷ count(word). Pad with <b>&lt;s&gt;</b> and <b>&lt;/s&gt;</b>.</li>
+<li><b>Sentence probability:</b> multiply every step, including P(first | &lt;s&gt;) and P(&lt;/s&gt; | last).</li>
+<li><b>Zero problem:</b> one unseen pair makes the whole sentence 0. Fix: <b>add-one</b> (count + 1)/(count(word) + V) or <b>add-k</b> (count + k)/(count(word) + kV). V = number of possible next words (includes &lt;/s&gt;).</li>
+<li><b>Perplexity</b> = (1/product)<sup>1/N</sup>: on average how many words the model is choosing between. Lower is better. Must be measured on <b>test</b> text the model wasn't trained on.</li>
+<li>Small k (0.1) usually beats add-one: add-one steals too much probability from pairs we did see. Prof's lab: unigram 9.8, bigram add-one 4.9, add-0.1 3.4.</li>
+<li><b>Logs:</b> for long texts, multiply-many-small-numbers underflows; sum log probabilities instead (the prof skips this, but know why).</li>
+</ul>
+<h3>Worked example (prof's four sentences)</h3>
+<p>&lt;s&gt; i like tea &lt;/s&gt; · &lt;s&gt; i like coffee &lt;/s&gt; · &lt;s&gt; you like tea &lt;/s&gt; · &lt;s&gt; i drink tea &lt;/s&gt;</p>
+<div class="tw"><table class="steps"><tr><th>#</th><th>Working</th><th>Result</th></tr>
+<tr><td>1</td><td>P(i | &lt;s&gt;) = count(&lt;s&gt; i)/count(&lt;s&gt;) = 3/4</td><td>0.75</td></tr>
+<tr><td>2</td><td>P(like | i) = 2/3 · P(tea | like) = 2/3 · P(&lt;/s&gt; | tea) = 3/3</td><td>—</td></tr>
+<tr><td>3</td><td>P(i like tea) = 3/4 × 2/3 × 2/3 × 1</td><td><b>1/3</b></td></tr>
+<tr><td>4</td><td>"you drink tea": P(drink | you) = 0/1 → whole sentence 0</td><td>zero problem</td></tr>
+<tr><td>5</td><td>Add-one, V = 7 (i, you, like, drink, tea, coffee, &lt;/s&gt;): P(you|&lt;s&gt;) = (1+1)/(4+7) = 2/11; P(drink|you) = (0+1)/(1+7) = 1/8; P(tea|drink) = (1+1)/(1+7) = 2/8; P(&lt;/s&gt;|tea) = (3+1)/(3+7) = 4/10</td><td>—</td></tr>
+<tr><td>6</td><td>Product = 2/11 × 1/8 × 1/4 × 2/5</td><td><b>1/440 ≈ 0.0023</b></td></tr>
+<tr><td>7</td><td>Perplexity of "i like tea" (unsmoothed): N = 4 predictions (counting &lt;/s&gt;), product = 1/3 → (3)<sup>1/4</sup></td><td><b>1.32</b></td></tr>
+<tr><td>8</td><td>Prof's example: probabilities ½ and ⅛ → product 1/16 → invert 16 → √16</td><td><b>4</b></td></tr>
+</table></div>
+<details class="reveal"><summary>Quick self-test: Model A gives a 4-word test sentence ¼, ¼, ½, ⅛; model B gives ½ to each. Perplexities?</summary><div class="in"><div class="answer">A: product = 1/256 → 256<sup>1/4</sup> = 4. B: (½)⁴ = 1/16 → 16<sup>1/4</sup> = 2. B is better: on average it's choosing between 2 words, A between 4.</div></div></details>
+<div class="flash noprint" data-deck="w3"></div>
+<h3>Quick quiz</h3><div class="quiz noprint" data-quiz="w3"></div>
+</section>
+
+<!-- W4 -->
+<section id="w4" class="top">
+<span class="pill">CO2 · end-term core</span><span class="pill">Workshop 4</span><span class="pill">Sample Q1(a), (b)</span>
+<h2>W4 · Naïve Bayes sentiment</h2>
+<label class="master noprint"><input type="checkbox" data-master="w4"> Mark as mastered</label>
+<div class="callout intuition"><b>💡 Why a manager cares</b> Shops flag 1★-sounding reviews for a fast reply, brands track whether posts are getting angrier, banks sort complaints from thank-yous. Naïve Bayes is tiny (&lt;1 MB), trains in under a second, and is easy to explain: the professor's recommended <b>baseline</b> before paying for BERT (87.7% vs 92.4% on his test).</div>
+<h3>Bayes' theorem by counting (the "WOLF!" app)</h3>
+<p>1,000 photos, 10 wolves. The app catches 90% of wolves (9) and wrongly flags 10% of 990 dogs (99). 108 alarms in all → P(wolf | alarm) = 9/108 ≈ <b>8%</b>, not 90%. The prior (1%) was tiny.</p>
+<span class="fb">P(A|B) = <span class="frac"><span>P(B|A) P(A)</span><span>P(B|A) P(A) + P(B|¬A) P(¬A)</span></span> = <span class="frac"><span>0.9 × 0.01</span><span>0.9 × 0.01 + 0.1 × 0.99</span></span> = <span class="frac"><span>0.009</span><span>0.108</span></span> = 0.083</span>
+<h3>The classifier recipe</h3>
+<ol>
+<li>Priors: P(pos) = positive reviews ÷ all reviews; same for neg.</li>
+<li>Count words in each pile (all tokens). V = distinct words across all training reviews.</li>
+<li>Likelihoods with add-one: (count in label + 1) ÷ (words in label + V).</li>
+<li>Score each label: prior × P(w₁|label) × P(w₂|label) × … Skip words never seen in training.</li>
+<li>Bigger score wins. P(pos) = pos ÷ (pos + neg).</li>
+</ol>
+<div class="callout tip"><b>🎯 Logs to avoid underflow (exam extension)</b> A real review has 50+ words; multiplying 50 numbers like 0.001 gives 10⁻¹⁵⁰, which a computer rounds to 0. Use log score = log P(c) + Σ log P(wᵢ|c). Sample Q1(a) in logs: pos = log(3/8) + log(1/19) + 2·log(2/19) = −0.426 − 1.279 − 0.978 − 0.978 = <b>−3.660</b>; neg = −0.204 − 0.885 − 1.362 − 1.061 = <b>−3.511</b>. The larger (less negative) wins: negative ✓. For a probability, convert back: 10<sup>−3.660</sup> and 10<sup>−3.511</sup>.</div>
+<h3>Worked example (prof's six reviews)</h3>
+<p>Positive: great fan · quiet and great · works well · works great. Negative: noisy fan · broke and noisy. Classify "great fan but noisy".</p>
+<div class="tw"><table class="steps"><tr><th>#</th><th>Working</th><th>Result</th></tr>
+<tr><td>1</td><td>Priors 4/6, 2/6. Positive pile 9 words, negative 5. V = 8 (great, fan, quiet, and, works, well, noisy, broke)</td><td>denominators 17, 13</td></tr>
+<tr><td>2</td><td>great 4/17 vs 1/13 · fan 2/17 vs 2/13 · noisy 1/17 vs 3/13 · skip "but"</td><td>—</td></tr>
+<tr><td>3</td><td>pos = 4/6 × 4/17 × 2/17 × 1/17</td><td>0.00109</td></tr>
+<tr><td>4</td><td>neg = 2/6 × 1/13 × 2/13 × 3/13</td><td>0.00091</td></tr>
+<tr><td>5</td><td>P(pos) = 0.00109 ÷ (0.00109 + 0.00091)</td><td><b>0.54 → positive</b></td></tr></table></div>
+<div class="callout trap"><b>⚠️ Naïve = independence</b> Every word is treated as a separate clue, and word order is ignored. "The coffee was good, not bad" and "The coffee was bad, not good" get <b>identical</b> scores (88% negative in the prof's demo). Fixes: bigrams / negation marking, or BERT.</div>
+<details class="reveal"><summary>Quick self-test: 20 in 1,000 reviews are fake; the detector flags 90% of fakes and 5% of genuine ones. A review is flagged: chance it's fake?</summary><div class="in"><p>Fakes flagged = 0.9 × 20 = 18. Genuine flagged = 0.05 × 980 = 49. Total flagged 67.</p><div class="answer">18/67 = 0.27 (27%). Prior 2%, likelihood 0.9, evidence 67/1000 = 0.067, posterior 0.27.</div></div></details>
+<div class="flash noprint" data-deck="w4"></div>
+<h3>Quick quiz</h3><div class="quiz noprint" data-quiz="w4"></div>
+</section>
+
+<!-- W5 -->
+<section id="w5" class="top">
+<span class="pill">CO2 · end-term core</span><span class="pill">Workshop 5</span><span class="pill">Sample Q1(c)</span>
+<h2>W5 · Words as vectors: cosine and TF-IDF</h2>
+<label class="master noprint"><input type="checkbox" data-master="w5"> Mark as mastered</label>
+<div class="callout intuition"><b>💡 Why a manager cares</b> Any "these two texts are alike" feature (search ranking, duplicate tickets, similar products) is often cosine on TF-IDF vectors. Counting shared words fails because "a", "cup", "of" are everywhere; TF-IDF makes rare, telling words count more.</div>
+<h3>Key concepts</h3>
+<ul>
+<li>A text becomes a <b>vector</b>: one number per vocabulary word.</li>
+<li><b>Cosine similarity</b> measures direction, not length: "tea" and "tea tea" point the same way (cos 1). Cosine beats a raw dot product because long documents would otherwise win just by being long.</li>
+<li><b>tf</b> = 1 + log₁₀(count) (0 if absent). <b>Course uses this log-scaled tf and log base 10.</b> Counts 1, 2, 10, 100 → tf 1, 1.30, 2, 3.</li>
+<li><b>idf</b> = log₁₀(N/df): a word in every document → 0; in one of N → log₁₀ N.</li>
+<li>TF-IDF can't see synonyms: "cold tea" vs "iced tea", "chai" vs "tea with milk" → that's W6.</li>
+</ul>
+<h3>Ranking documents for a query: the recipe</h3>
+<ol><li>df for every word (documents containing it; query excluded).</li><li>idf = log₁₀(N/df).</li><li>Weights = tf × idf for the query and each document.</li><li>Dot product over shared words.</li><li>Lengths over <b>all</b> words of each vector.</li><li>Cosine, then sort.</li></ol>
+<h3>Worked example (prof's menu)</h3>
+<p>A a cup of green tea · B a cup of black coffee · C a glass of iced tea · D a cup of hot chocolate. Query "a cup of tea". N = 4.</p>
+<div class="tw"><table class="steps"><tr><th>#</th><th>Working</th><th>Result</th></tr>
+<tr><td>1</td><td>With plain counts: query length √4 = 2, each item √5 = 2.24. Shared words A 4, B 3, C 3, D 3</td><td>A 0.89; B, C, D all 0.67: coffee ties with iced tea ✗</td></tr>
+<tr><td>2</td><td>df: a, of 4 → idf 0; cup 3 → log₁₀1.33 = 0.12; tea 2 → 0.30; others 1 → 0.60</td><td>—</td></tr>
+<tr><td>3</td><td>query = (cup 0.12, tea 0.30), |q| = √(0.0144 + 0.09)</td><td>0.32</td></tr>
+<tr><td>4</td><td>A = cup 0.12, green 0.60, tea 0.30: |A| = 0.68; q·A = 0.0144 + 0.09 = 0.104</td><td>cos = 0.104/(0.32×0.68) = <b>0.47</b></td></tr>
+<tr><td>5</td><td>C = glass 0.60, iced 0.60, tea 0.30: |C| = 0.90; q·C = 0.09</td><td><b>0.31</b></td></tr>
+<tr><td>6</td><td>B = cup 0.12, black 0.60, coffee 0.60: |B| = 0.86; q·B = 0.0144</td><td><b>0.05</b></td></tr>
+<tr><td>7</td><td>Rank</td><td>A, C, B: the teas come first ✓</td></tr></table></div>
+<details class="reveal"><summary>Quick self-test: menu D1 tea with milk · D2 coffee with milk · D3 tea with lemon · D4 cake with cream. Query "tea with cream". TF-IDF cosine with D1 and D4 (log₁₀2 = 0.30, log₁₀4 = 0.60)?</summary><div class="in">
+<p>df: with 4 (idf 0), tea 2 (0.30), milk 2 (0.30), cream, cake, coffee, lemon 1 (0.60). q = (tea 0.30, cream 0.60), |q| = √0.45 = 0.671.</p>
+<p>D1 = (tea 0.30, milk 0.30), |D1| = √0.18 = 0.424, q·D1 = 0.09 → cos = 0.09/0.285 = <b>0.32</b>. D4 = (cake 0.60, cream 0.60), |D4| = √0.72 = 0.849, q·D4 = 0.36 → cos = 0.36/0.569 = <b>0.63</b>.</p>
+<div class="answer">D4 (cake with cream) 0.63 beats D1 (tea with milk) 0.32, because "cream" is rarer than "tea", so it weighs more. Probably not what a tea-seeking customer wanted: TF-IDF knows rarity, not intent.</div></div></details>
+<div class="flash noprint" data-deck="w5"></div>
+<h3>Quick quiz</h3><div class="quiz noprint" data-quiz="w5"></div>
+</section>
+
+<!-- W6 -->
+<section id="w6" class="top">
+<span class="pill">CO2 · end-term core</span><span class="pill">Workshop 6</span><span class="pill">Sample Q1(d)</span>
+<h2>W6 · Word2Vec: which words mean the same?</h2>
+<label class="master noprint"><input type="checkbox" data-master="w6"> Mark as mastered</label>
+<div class="callout intuition"><b>💡 Why a manager cares</b> A customer types "cold tea"; the menu says "iced tea". TF-IDF sees nothing in common. Word vectors learn that cold ≈ iced from the words around them, so search, chat and "you may also like" understand meaning, not spelling. The same trick on shopping baskets gives product vectors (Airbnb, Spotify, item2vec).</div>
+<h3>Key concepts</h3>
+<ul>
+<li><b>Distributional idea:</b> "a word is known by its neighbours". Words used in the same places get similar vectors, even if they never appear together.</li>
+<li><b>Neighbour-count vector:</b> for each vocabulary word, how often it is a neighbour. Long (50,000 numbers) and mostly 0.</li>
+<li><b>Word2vec</b> (Mikolov et al., Google 2013): a <b>short dense</b> vector (say 100 numbers) per word, learned by a guessing game. The course version is <b>skip-gram with negative sampling</b>: is (word, neighbour) a <b>real</b> pair from the text or a <b>fake</b> pair with a random word?</li>
+<li><b>Context window:</b> how many words either side count as neighbours. Window 2 around <i>latte</i> in "the iced latte was great" gives pairs (latte, the), (latte, iced), (latte, was), (latte, great).</li>
+<li><b>Skip-gram vs CBOW:</b> skip-gram uses the centre word to predict each neighbour (better for rare words, small data). CBOW (continuous bag of words) averages the neighbours to predict the centre word (faster, smooths frequent words). Both give word vectors.</li>
+<li><b>Similarity</b> = cosine between word vectors (prof's real run: fridge → refrigerator 0.95; easy → simple 0.75).</li>
+<li><b>Analogies:</b> king − man + woman ≈ queen; Paris − France + Italy ≈ Rome. A difference vector encodes a relation. Works for common words; "a nice illustration, not a reliable tool".</li>
+<li><b>Limits:</b> opposites share contexts (hot ≈ cold), one vector per word whatever the sentence (bank = river or money → fixed by attention in W8), bias from the training text, unseen words have no vector.</li>
+</ul>
+<h3>Formulas</h3>
+<span class="fb">guess = σ(w · c) = <span class="frac"><span>1</span><span>1 + e<sup>−w·c</sup></span></span> &nbsp;&nbsp; error = target − guess<br>w<sub>new</sub> = w + rate × error × c &nbsp;&nbsp; c<sub>new</sub> = c + rate × error × w<sub>old</sub></span>
+<p>σ(−2) 0.12 · σ(−1) 0.27 · σ(−0.5) 0.38 · σ(0) 0.50 · σ(0.5) 0.62 · σ(1) 0.73 · σ(2) 0.88.</p>
+<h3>Worked example 1: neighbour counts</h3>
+<p>Orders: warm milk please · hot milk please · warm soup please · hot coffee please · fresh juice please. Vectors under (milk, soup, coffee, juice):</p>
+<p>warm = (1, 1, 0, 0) · hot = (1, 0, 1, 0) · fresh = (0, 0, 0, 1).</p>
+<p>cos(warm, hot) = 1 ÷ (√2 × √2) = <b>0.50</b>; cos(warm, fresh) = 0 ÷ … = <b>0</b>. warm and hot never appear together, yet share the neighbour "milk".</p>
+<h3>Worked example 2: one nudge (real pair)</h3>
+<div class="tw"><table class="steps"><tr><th>#</th><th>Working</th><th>Result</th></tr>
+<tr><td>1</td><td>Real pair (warm, milk). warm = [1, 1], milk = [1, −1], rate 0.5. Score = 1×1 + 1×(−1)</td><td>0</td></tr>
+<tr><td>2</td><td>guess = σ(0)</td><td>0.50</td></tr>
+<tr><td>3</td><td>error = 1 − 0.50; rate × error = 0.5 × 0.5</td><td>0.25</td></tr>
+<tr><td>4</td><td>new warm = [1, 1] + 0.25 × [1, −1]</td><td>[1.25, 0.75]</td></tr>
+<tr><td>5</td><td>new milk = [1, −1] + 0.25 × [1, 1] (old warm)</td><td>[1.25, −0.75]</td></tr>
+<tr><td>6</td><td>new score = 1.25×1.25 + 0.75×(−0.75) = 1.5625 − 0.5625 = 1 → σ(1)</td><td><b>0.73</b>: guess moved up towards 1 ✓</td></tr></table></div>
+<h3>Worked example 3: analogy</h3>
+<p>Toy 2-D vectors (royal, female): man (1, 0), woman (1, 2), king (3, 0). king − man + woman = (3 − 1 + 1, 0 − 0 + 2) = (3, 2). Candidates: queen (3, 2) cos 1.00, girl (1, 2) cos 0.87, prince (3, 0) cos 0.83 → <b>queen</b>.</p>
+<details class="reveal"><summary>Quick self-test: fake pair (warm, juice), warm = [0, 1], juice = [1, 0], rate 0.5. One nudge?</summary><div class="in"><p>score 0 → guess 0.50 → error 0 − 0.50 = −0.50 → rate × error = −0.25. new warm = [0, 1] − 0.25[1, 0] = [−0.25, 1]; new juice = [1, 0] − 0.25[0, 1] = [1, −0.25]. New score = −0.25 − 0.25 = −0.5 → σ = 0.38.</p><div class="answer">The guess fell from 0.50 to 0.38: the two vectors moved apart, as a fake pair should.</div></div></details>
+<div class="flash noprint" data-deck="w6"></div>
+<h3>Quick quiz</h3><div class="quiz noprint" data-quiz="w6"></div>
+</section>
+
+<!-- W7 -->
+<section id="w7" class="top">
+<span class="pill">CO3 · end-term core</span><span class="pill">Workshop 7</span><span class="pill">Sample Q2(a), (b)</span>
+<h2>W7 · Recommender systems</h2>
+<label class="master noprint"><input type="checkbox" data-master="w7"> Mark as mastered</label>
+<div class="callout intuition"><b>💡 Why a manager cares</b> "Because you watched…", "Customers also bought…", the next song: recommenders pick the few items out of thousands a customer is most likely to want. The choice between methods is a <b>data</b> choice: do you have rich item descriptions, or lots of customer behaviour?</div>
+<h3>Key concepts</h3>
+<ul>
+<li><b>Content-based filtering:</b> build an <b>item profile</b> (1 if a describing word is present) and recommend items with the highest cosine to items the customer loved. No other customers needed; works on day one for new items; but only "more of the same", and fails when descriptions are poor.</li>
+<li><b>Utility matrix:</b> rows = customers, columns = items, blank = not rated. Real ones are &gt;99.7% blank (sparse).</li>
+<li><b>User–user CF:</b> find customers whose rows are most like yours; weighted-average their ratings of the target item.</li>
+<li><b>Item–item CF:</b> find items whose columns are most like the target item; weighted-average <b>your</b> ratings of those items. (Item–item is more stable in practice: items change less than people.)</li>
+<li><b>Cosine vs Pearson / centring:</b> raw ratings are all positive, so even opposite tastes give positive cosine, and a 1★ dislike still adds to the dot product. Subtract each customer's average (over items they rated) first: above usual → +, below → −. Cosine on centred ratings is the <b>Pearson correlation</b>. It also fixes generous vs harsh raters.</li>
+<li><b>Cold start:</b> a new item has no column / a new user has no row → CF can't use them. Fixes: content-based, popular items, onboarding questions. Shops use a <b>hybrid</b>.</li>
+</ul>
+<span class="fb">prediction = <span class="frac"><span>Σ sim<sub>k</sub> × r<sub>k</sub></span><span>Σ sim<sub>k</sub></span></span> &nbsp;&nbsp;&nbsp;&nbsp; centred r = r − mean(customer's ratings)</span>
+<h3>Worked example: snacks (from the W7 practice set)</h3>
+<p><b>Content-based.</b> Profiles under (spicy, fried, sweet, potato): samosa (1,1,0,1), aloo tikki (1,0,0,1), jalebi (0,1,1,0), gulab jamun (0,0,1,0). A customer loved samosa: cos with aloo tikki = 2/(√3·√2) = <b>0.82</b>; jalebi = 1/(√3·√2) = 0.41; gulab jamun = 0. Recommend <b>aloo tikki</b>.</p>
+<div class="tw"><table><tr><th></th><th>samosa</th><th>aloo tikki</th><th>jalebi</th><th>gulab jamun</th></tr>
+<tr><td>Priya</td><td>5</td><td>4</td><td>•</td><td>3</td></tr><tr><td>Karan</td><td>4</td><td>5</td><td>2</td><td>1</td></tr>
+<tr><td>Lina</td><td>1</td><td>2</td><td>5</td><td>4</td></tr><tr><td>Dev</td><td>5</td><td>3</td><td>4</td><td>2</td></tr></table></div>
+<div class="tw"><table class="steps"><tr><th>#</th><th>Working</th><th>Result</th></tr>
+<tr><td>1</td><td>Priya (5,4,0,3)·Karan (4,5,2,1) = 20 + 20 + 0 + 3 = 43; |P| = √50 = 7.071; |K| = √46 = 6.782</td><td>cos = 43/47.96 = <b>0.90</b></td></tr>
+<tr><td>2</td><td>Given cos(Priya, Lina) = 0.52, cos(Priya, Dev) = 0.83 → two nearest: Karan 0.90, Dev 0.83</td><td>—</td></tr>
+<tr><td>3</td><td>User–user for jalebi: (0.90 × 2 + 0.83 × 4) ÷ (0.90 + 0.83) = (1.80 + 3.32) ÷ 1.73</td><td><b>2.96</b></td></tr>
+<tr><td>4</td><td>Item–item: jalebi column (0,2,5,4) · gulab jamun (3,1,4,2) = 0 + 2 + 20 + 8 = 30; |j| = √45 = 6.708; |g| = √30 = 5.477</td><td>cos = 30/36.74 = <b>0.82</b></td></tr>
+<tr><td>5</td><td>Given jalebi·aloo tikki 0.65, ·samosa 0.60 → two nearest: gulab jamun 0.82 (Priya 3), aloo tikki 0.65 (Priya 4)</td><td>—</td></tr>
+<tr><td>6</td><td>Item–item prediction = (0.82 × 3 + 0.65 × 4) ÷ (0.82 + 0.65) = (2.46 + 2.60) ÷ 1.47</td><td><b>3.44</b></td></tr>
+<tr><td>7</td><td>Centring: Priya's average (5+4+3)/3 = 4 → (1, 0, 0, −1); Lina's (1+2+5+4)/4 = 3 → (−2, −1, 2, 1). Dot = −2 + 0 + 0 − 1 = −3; lengths √2 = 1.414 and √10 = 3.162</td><td>cos = −3/4.472 = <b>−0.67</b> (was +0.52 raw)</td></tr></table></div>
+<div class="callout tip"><b>🎯 Read the result</b> Raw cosine said Lina was fairly like Priya (0.52); centred cosine says they have <b>opposite</b> tastes (−0.67). Lina loves the sweets Priya rates lowest. Always mention this when a question hints at "opposite tastes" or "generous raters".</div>
+<details class="reveal"><summary>Quick self-test: the snack counter adds masala vada (spicy fried lentil fritter). Who can recommend it today to the samosa lover?</summary><div class="in"><div class="answer">Content-based: its profile (spicy, fried) exists on day one and is close to samosa (cos = 2/(√3·√2) = 0.82). Collaborative filtering can't: the item has no ratings yet (cold start).</div></div></details>
+<div class="flash noprint" data-deck="w7"></div>
+<h3>Quick quiz</h3><div class="quiz noprint" data-quiz="w7"></div>
+</section>
+
+<!-- W8 -->
+<section id="w8" class="top">
+<span class="pill">CO3 · end-term core</span><span class="pill">Workshop 8</span><span class="pill">Sample Q2(c)</span>
+<h2>W8 · From word vectors to attention, and BERT</h2>
+<label class="master noprint"><input type="checkbox" data-master="w8"> Mark as mastered</label>
+<div class="callout intuition"><b>💡 Why a manager cares</b> "I expected to hate it, but it was not bad at all": Naïve Bayes says negative (97%). Word2vec gives "bank" one vector whether it's a river bank or a loan bank. Attention lets every word read its neighbours, so meaning depends on context. BERT built on that: fine-tuned on the prof's own reviews it reached <b>92.4%</b> vs Naïve Bayes 87.7%, and was shrunk to 67 MB to run in a web app.</div>
+<h3>Key concepts</h3>
+<ul>
+<li><b>Contextual vector:</b> a word's vector that changes with the sentence.</li>
+<li><b>Attention in 3 steps:</b> (1) score each word with a dot product (including itself), (2) softmax the scores into shares that add to 1, (3) new vector = shares × vectors, added up (a weighted average).</li>
+<li><b>Why softmax (e to the power):</b> scores can be negative; e<sup>x</sup> is always positive, and it sharpens: scores 2 and 3 give 0.27/0.73, not 0.4/0.6.</li>
+<li><b>Query, key, value:</b> what a word looks for / what it offers / what it hands over. Each is the word vector × a learned matrix. Score = q·k; mix the v's.</li>
+<li><b>Scaled dot-product:</b> divide by √d before softmax (d = numbers per vector) so long vectors don't give one word all the weight.</li>
+<li><b>Self-attention:</b> every word of the sentence does this with every other word, all at once (fast on GPUs).</li>
+<li><b>Multi-head:</b> attention run several times in parallel, each head learning a different relation (one links not→bad, another links a pronoun to its noun). BERT-base: 12 layers × 12 heads.</li>
+<li><b>Positional encoding:</b> numbers for each position added to the word vector; without them attention sees a set of words ("dog bites man" = "man bites dog"), the same blind spot as Naïve Bayes.</li>
+<li><b>Transformer</b> = layers of attention + feed-forward parts, repeated (often 12+).</li>
+</ul>
+<h3>BERT (Google, 2018)</h3>
+<ul>
+<li><b>Bidirectional Encoder Representations from Transformers:</b> an <b>encoder</b> that reads both left and right context. It turns text into vectors; it doesn't write.</li>
+<li><b>Pre-training by Masked Language Modelling (MLM):</b> hide 15% of tokens behind [MASK] and guess them ("I took a [MASK] from the bank" → loan). 3.3 billion words (BooksCorpus + Wikipedia), no labels needed. BERT-base: 12 layers, 110 M numbers.</li>
+<li><b>Next Sentence Prediction (NSP):</b> the original paper also trained BERT to say whether sentence B really follows sentence A (50% real, 50% random), using [SEP] between them. Later models (RoBERTa) dropped it as not very useful. <i>Not on the prof's slides; know it in one line.</i></li>
+<li><b>WordPiece:</b> ~30,000-token list; rare words split into pieces (biryani → bi ##rya ##ni), so no word is unknown.</li>
+<li><b>[CLS]</b> at the start collects the whole input's meaning; <b>[SEP]</b> marks the end. Classification: [CLS] vector · label weights → softmax.</li>
+<li><b>Fine-tuning:</b> train a little more on our own labelled data (minutes on a GPU) vs pre-training (days, Google). Per-word labels (NER) read each word's own vector instead of [CLS].</li>
+<li><b>DistilBERT:</b> 6 layers, 40% smaller, 60% faster, keeps 97% of BERT's score (learned from BERT's answers: distillation). <b>ONNX + 8-bit quantisation:</b> 268 MB → 67 MB, accuracy 92.4% → 92.0%.</li>
+</ul>
+<h3>Formula</h3>
+<span class="fb">Attention(Q, K, V) = softmax<span class="big">(</span><span class="frac"><span>QKᵀ</span><span><span class="sqrt"><span>d</span></span></span></span><span class="big">)</span> V<br>for one word: weight<sub>j</sub> = softmax(q<sub>i</sub>·k<sub>j</sub> / √d), new<sub>i</sub> = Σ weight<sub>j</sub> v<sub>j</sub></span>
+<h3>Worked example 1: plain attention (prof's "bank")</h3>
+<p>(money, nature): river (0, 3), loan (3, 0), bank (1, 1). Sentence "river bank": scores bank·bank = 2, bank·river = 3 → shares 7.39/27.48 = 0.27, 20.09/27.48 = 0.73 → new bank = 0.27(1,1) + 0.73(0,3) = <b>(0.27, 2.46)</b>, near river. In "loan bank" → <b>(2.46, 0.27)</b>, near loan. Three words "loan … river bank": scores 2, 3, 3 → total 7.39 + 20.09 + 20.09 = 47.57 → shares 0.16, 0.42, 0.42 → <b>(1.42, 1.42)</b>.</p>
+<h3>Worked example 2: scaled dot-product with q, k, v (√d step)</h3>
+<div class="tw"><table class="steps"><tr><th>#</th><th>Working</th><th>Result</th></tr>
+<tr><td>1</td><td>Update bank. q<sub>bank</sub> = (1, 1). Keys: bank (1, 0), river (0, 2). Values: bank (1, 1), river (0, 3). d = 2</td><td>—</td></tr>
+<tr><td>2</td><td>q·k: bank 1×1 + 1×0 = 1; river 1×0 + 1×2 = 2</td><td>1, 2</td></tr>
+<tr><td>3</td><td>÷ √2 = ÷ 1.41</td><td>0.71, 1.42</td></tr>
+<tr><td>4</td><td>e<sup>0.71</sup> = 2.03, e<sup>1.42</sup> = 4.14; total 6.17</td><td>weights 0.33, 0.67</td></tr>
+<tr><td>5</td><td>0.33 × (1, 1) + 0.67 × (0, 3) = (0.33, 0.33 + 2.01)</td><td><b>(0.33, 2.34)</b></td></tr>
+<tr><td>6</td><td>Why √d matters: with 4-number vectors q = (1,0,1,0), k₁ = (2,0,2,0), k₂ = (0,1,0,1): raw scores 4, 0 → softmax 0.98 / 0.02. Scaled ÷ √4 = 2 → 2, 0 → 7.39/8.39 = 0.88 / 0.12</td><td>scaling keeps softmax from going all-or-nothing</td></tr></table></div>
+<h3>Worked example 3: [CLS] → label</h3>
+<p>[CLS] = (2, 1). Positive weights (1, 1) → score 3; negative (0, 1) → score 1. Softmax: 20.09/(20.09 + 2.72) = <b>0.88 positive</b>, 0.12 negative.</p>
+<details class="reveal"><summary>Quick self-test: why would a transformer without positional encoding make the same mistake as Naïve Bayes?</summary><div class="in"><div class="answer">Attention by itself only compares vectors; it has no idea which word came first. Without position numbers, "the coffee was good, not bad" and "bad, not good" contain the same vectors and give the same result: a bag of words again.</div></div></details>
+<div class="flash noprint" data-deck="w8"></div>
+<h3>Quick quiz</h3><div class="quiz noprint" data-quiz="w8"></div>
+</section>
+
+<!-- W9 -->
+<section id="w9" class="top">
+<span class="pill">CO3 · end-term core</span><span class="pill">Workshop 9</span><span class="pill">Sample Q2(d), (e), (f)</span>
+<h2>W9 · GPT, sampling, tokens, T5, and choosing an architecture</h2>
+<label class="master noprint"><input type="checkbox" data-master="w9"> Mark as mastered</label>
+<div class="callout intuition"><b>💡 Why a manager cares</b> Nilgiri Leaf needs 500 product descriptions and a 3-line summary of 2,000 reviews. BERT can only label; these jobs need a model that <b>writes</b>. Writing 500 descriptions by hand ≈ 125 hours or ₹1,00,000; through an API ≈ ₹5. But you must manage temperature, cost per token, hallucination and data privacy.</div>
+<h3>Key concepts</h3>
+<ul>
+<li><b>GPT (Generative Pre-trained Transformer):</b> a <b>decoder</b>. Learns by guessing the next token on huge text (no labels). Generation = guess, append, guess again until an end token or length limit.</li>
+<li><b>Causal mask:</b> each word may look only at itself and earlier words; later scores are blocked (share 0). Needed in training (no peeking) and natural when writing.</li>
+<li><b>Greedy:</b> always take the top word: same text every time, tends to repeat ("spicy and spicy sauce…"). <b>Sampling:</b> pick at random by the chances.</li>
+<li><b>Temperature T:</b> divide scores by T, then softmax. Low T → safe, repeatable; high T → varied, may write nonsense. T = 0 = greedy. Chat apps ≈ 0.7–1.</li>
+<li><b>Top-k:</b> keep only the k most likely words, renormalise. <b>Top-p (nucleus):</b> keep the fewest top words whose chances reach p, renormalise.</li>
+<li><b>Tokens:</b> words or pieces. English 100 words ≈ 120 tokens; Hindi ~1.5×, Kannada ~2.5× the tokens for the same sentence → costs more. <b>BPE</b> (byte-pair encoding) builds the token list by repeatedly merging the most frequent adjacent pair.</li>
+<li><b>Context window:</b> most tokens per request (in + out). gpt-oss-120b on Groq: 131,072. Too long → batches, then summarise the summaries.</li>
+<li><b>Hallucination:</b> likely ≠ true. Fix: give the facts, "use only these facts".</li>
+<li><b>T5 (Text-to-Text Transfer Transformer, Google 2019):</b> <b>encoder–decoder</b>; every job is text in, text out ("summarize: …", "translate English to German: …", even labels as the word "negative"). Trained on ~512-token inputs. FLAN-T5 = instruction-tuned.</li>
+<li><b>LLMs</b> (ChatGPT, Llama, gpt-oss) are large decoders that can do every job by plain instructions, with no training per task.</li>
+</ul>
+<h3>Formulas</h3>
+<span class="fb">P<sub>T</sub>(w<sub>i</sub>) = <span class="frac"><span>e<sup>s<sub>i</sub>/T</sup></span><span>Σ<sub>j</sub> e<sup>s<sub>j</sub>/T</sup></span></span> &nbsp;&nbsp;&nbsp; cost = <span class="frac"><span>tokens<sub>in</sub></span><span>10⁶</span></span>×price<sub>in</sub> + <span class="frac"><span>tokens<sub>out</sub></span><span>10⁶</span></span>×price<sub>out</sub></span>
+<h3>Worked example 1: temperature, top-k, top-p (prof's "a cup of ___")</h3>
+<div class="tw"><table><tr><th>Word</th><th class="n">Score</th><th class="n">T = 0.5 (÷0.5 → e^)</th><th class="n">T = 1</th><th class="n">T = 2</th></tr>
+<tr><td>chai</td><td class="n">3</td><td class="n">e⁶ = 403.43 → 0.86</td><td class="n">20.09 → 0.64</td><td class="n">e¹·⁵ = 4.48 → 0.45</td></tr>
+<tr><td>coffee</td><td class="n">2</td><td class="n">e⁴ = 54.60 → 0.12</td><td class="n">7.39 → 0.24</td><td class="n">e¹ = 2.72 → 0.28</td></tr>
+<tr><td>tea</td><td class="n">1</td><td class="n">e² = 7.39 → 0.02</td><td class="n">2.72 → 0.09</td><td class="n">e⁰·⁵ = 1.65 → 0.17</td></tr>
+<tr><td>water</td><td class="n">0</td><td class="n">1 → 0.002</td><td class="n">1 → 0.03</td><td class="n">1 → 0.10</td></tr>
+<tr><td>total</td><td></td><td class="n">466.42</td><td class="n">31.20</td><td class="n">9.85</td></tr></table></div>
+<p><b>Top-k, k = 2 at T = 1:</b> keep chai 0.64, coffee 0.24 (sum 0.88) → renormalise 0.64/0.88 = <b>0.73</b>, 0.24/0.88 = <b>0.27</b>.</p>
+<p><b>Top-p, p = 0.8 at T = 2:</b> running total chai 0.45 → +coffee 0.73 (&lt; 0.8, keep going) → +tea 0.90 (≥ 0.8, stop). Keep chai, coffee, tea; drop water. Renormalise ÷ 0.90 → <b>0.50, 0.31, 0.19</b>.</p>
+<p><b>Sampling:</b> random number 0.71 at T = 1 → chai covers 0–0.64, coffee 0.64–0.88 → writes <i>coffee</i>.</p>
+<h3>Worked example 2: BPE's first merge</h3>
+<p>Word counts: hug ×10, pug ×5, pun ×12, bun ×4, hugs ×5. Split into letters and count adjacent pairs: h-u 10 + 5 = 15; u-g 10 + 5 + 5 = <b>20</b>; p-u 5 + 12 = 17; u-n 12 + 4 = 16; b-u 4; g-s 5. Merge the most frequent pair <b>"u g" → "ug"</b>, then recount and repeat until the vocabulary is the size you want. Frequent words end up as one token; rare names (Nilgiri → Nil · g · iri) stay in pieces.</p>
+<h3>Worked example 3: cost (prof's 500 descriptions)</h3>
+<p>500 × 100 tokens in = 50,000 → 0.05 × $0.33 = $0.017. 500 × 100 out = 50,000 → 0.05 × $0.71 = $0.036. Total $0.052 ≈ <b>₹5</b> (at ₹90/$). A copywriter at ₹200 each = ₹1,00,000.</p>
+<h3>Choosing an architecture</h3>
+<div class="tw"><table>
+<tr><th></th><th>Encoder (BERT)</th><th>Decoder (GPT)</th><th>Encoder–decoder (T5)</th></tr>
+<tr><td>Looks at</td><td>words on both sides</td><td>only earlier words (causal mask)</td><td>encoder reads both sides; decoder writes left to right, looking back at the encoder</td></tr>
+<tr><td>Learns by</td><td>guessing hidden words (MLM)</td><td>guessing the next token</td><td>turning one text into another</td></tr>
+<tr><td>Gives back</td><td>a label, or a label per word</td><td>new text</td><td>a new version of the input</td></tr>
+<tr><td>Business use cases</td><td>sentiment, ticket routing, spam, urgent/not urgent, NER (résumé fields, UPI SMS amounts), search ranking</td><td>product descriptions, marketing copy, chatbots, slogans, e-mail drafts, code</td><td>summaries, translation (IndicTrans2), paraphrasing, headline from article</td></tr>
+<tr><td>Strengths</td><td>cheap, fast, consistent, runs in-house, small (DistilBERT 67 MB)</td><td>flexible, no task training (prompting), long context</td><td>strong when output closely follows input</td></tr>
+<tr><td>Weak spots</td><td>can't write; needs ~1,000 labels per task</td><td>cost per token, hallucination, not always the same answer, data leaves the firm</td><td>short input limit (~512 tokens), smaller models copy text</td></tr></table></div>
+<div class="tw"><table><tr><th></th><th>Fine-tuned BERT</th><th>LLM through an API</th></tr>
+<tr><td>Cost</td><td>very little per item, own server</td><td>pay per token</td></tr><tr><td>Speed</td><td>well under 1 s</td><td>~1 s per request</td></tr>
+<tr><td>Data</td><td>stays with you</td><td>sent to another company</td></tr><tr><td>Same answer every time?</td><td>yes</td><td>not always</td></tr>
+<tr><td>Labelled examples</td><td>~1,000</td><td>none: just ask</td></tr></table></div>
+<div class="callout tip"><b>🎯 Prof's hybrid</b> Many firms use an LLM to label a few thousand examples, check a sample by hand, then fine-tune BERT to label millions cheaply. Three rules: check it, no personal data, keep the API key secret (environment variable).</div>
+<details class="reveal"><summary>Quick self-test: scores masala 2, ginger 1, lemon 0. Chances at T = 1 and T = 0.5?</summary><div class="in"><div class="answer">T = 1: 7.39, 2.72, 1 → total 11.11 → 0.67, 0.24, 0.09. T = 0.5: 54.60, 7.39, 1 → total 62.99 → 0.87, 0.12, 0.02.</div></div></details>
+<div class="flash noprint" data-deck="w9"></div>
+<h3>Quick quiz</h3><div class="quiz noprint" data-quiz="w9"></div>
+</section>
+
+<!-- ======================= QUESTION BANK ======================= -->
+<section id="bank" class="top">
+<h2>4 · Question bank (exam style, hidden worked answers)</h2>
+<p>Five per topic, mixing numericals and short theory, in the sample paper's style. Marks shown are what a part like this would carry. Attempt on paper first. CO2/CO3 topics (W4–W9) are the end-term core; W1–W3 are for completeness.</p>
+
+<h3>W4 · Naïve Bayes</h3>
+<div class="card"><b>W4-1</b> <span class="marks">[3]</span> In a shop, 5% of e-mails are spam. A filter catches 80% of spam and wrongly flags 2% of genuine mail. An e-mail is flagged. What is the chance it is spam? Name the prior and the posterior.
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>Count 1,000 e-mails: 50 spam → 0.8 × 50 = 40 flagged; 950 genuine → 0.02 × 950 = 19 flagged. Total flagged 59.</p><div class="answer">P(spam | flag) = 40/59 = 0.68. Prior = P(spam) = 0.05; posterior = 0.68.</div></div></details></div>
+<div class="card"><b>W4-2</b> <span class="marks">[5]</span> Positive: <i>it boils fast · fast and quiet · love it · quiet kettle</i>. Negative: <i>it leaks · slow and broke</i>. With add-one smoothing classify "quiet but slow" and give P(positive).
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>Priors 4/6, 2/6. Positive pile 10 words, negative 5. V = 10 (it, boils, fast, and, quiet, love, kettle, leaks, slow, broke). Denominators 20 and 15. Skip "but".</p><p>quiet: (2+1)/20 = 3/20 vs (0+1)/15 = 1/15. slow: (0+1)/20 = 1/20 vs (1+1)/15 = 2/15.</p><p>Pos = 4/6 × 3/20 × 1/20 = 1/200 = 0.00500. Neg = 2/6 × 1/15 × 2/15 = 2/675 = 0.00296.</p><div class="answer">Positive. P(pos) = 0.00500 / 0.00796 = 0.63.</div></div></details></div>
+<div class="card"><b>W4-3</b> <span class="marks">[4]</span> Same data. (a) Classify "it leaks". (b) Recompute without the priors. What did the prior do?
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>(a) it: 3/20 vs 2/15; leaks: 1/20 vs 2/15. Pos = 4/6 × 3/20 × 1/20 = 0.00500; Neg = 2/6 × 2/15 × 2/15 = 4/675 = 0.00593 → <b>negative</b>, P(pos) = 0.46.</p><p>(b) Without priors: pos = 3/400 = 0.0075, neg = 4/225 = 0.0178 → P(pos) = 0.30.</p><div class="answer">The 2-to-1 positive prior pulled P(pos) up from 0.30 to 0.46, but the words still won: negative.</div></div></details></div>
+<div class="card"><b>W4-4</b> <span class="marks">[3]</span> Redo W4-2 with log₁₀ scores. Why do real systems do this?
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>log pos = log(2/3) + log(3/20) + log(1/20) = −0.176 − 0.824 − 1.301 = −2.301. log neg = log(1/3) + log(1/15) + log(2/15) = −0.477 − 1.176 − 0.875 = −2.528.</p><div class="answer">−2.301 &gt; −2.528 → positive (same answer). Multiplying hundreds of tiny probabilities underflows to 0 on a computer; adding logs doesn't, and the ranking is unchanged because log is increasing.</div></div></details></div>
+<div class="card"><b>W4-5</b> <span class="marks">[5]</span> A food-delivery firm's NB model marks "Delivery was not late and the food was not cold" as negative. Analyse and recommend.
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>Bag of words: late, cold, not are strong negative clues on their own. The naïve assumption multiplies them as independent clues, so "not late" can't be read as good news. Recommend negation marking / bigrams (NOT_late) and test a fine-tuned DistilBERT if the accuracy gain justifies size and cost (prof: 87.7% → 92.4%). Keep NB as the baseline.</p></div></details></div>
+
+<h3>W5 · Vectors, cosine, TF-IDF</h3>
+<div class="card"><b>W5-1</b> <span class="marks">[2]</span> (a) cos([2, 1, 0], [1, 1, 1]). (b) cos([1, 2], [2, 4]) and why.
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><div class="answer">(a) dot = 3; lengths √5 = 2.236, √3 = 1.732 → 3/3.873 = 0.77. (b) 1.00: [2, 4] = 2 × [1, 2], same direction, so cosine ignores the extra length.</div></div></details></div>
+<div class="card"><b>W5-2</b> <span class="marks">[2]</span> A description uses "tea" 10 times and "cup" once; idf tea = 0.30, cup = 0.12. TF-IDF weights?
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><div class="answer">tea: tf = 1 + log₁₀10 = 2 → 2 × 0.30 = 0.60. cup: tf = 1 → 0.12. Ten times the count gives only twice the tf.</div></div></details></div>
+<div class="card"><b>W5-3</b> <span class="marks">[5]</span> Reviews: D1 battery drains fast · D2 battery life great · D3 screen cracked fast · D4 great screen great battery. Query "battery fast". N = 4; log₁₀(4/3) = 0.12, log₁₀2 = 0.30, log₁₀4 = 0.60, tf = 1 + log₁₀(count) with log₁₀2 = 0.30. Rank D1–D4.
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in">
+<p>df: battery 3 (0.12), fast 2 (0.30), great 2 (0.30), screen 2 (0.30), drains, life, cracked 1 (0.60). In D4 "great" appears twice → tf 1.30 → 0.39.</p>
+<p>q = (battery 0.12, fast 0.30), |q| = √0.1044 = 0.323.</p>
+<div class="tw"><table><tr><th>Doc</th><th>weights</th><th class="n">|d|</th><th class="n">q·d</th><th class="n">cos</th></tr>
+<tr><td>D1</td><td>battery 0.12, drains 0.60, fast 0.30</td><td class="n">0.682</td><td class="n">0.1044</td><td class="n">0.47</td></tr>
+<tr><td>D2</td><td>battery 0.12, life 0.60, great 0.30</td><td class="n">0.682</td><td class="n">0.0144</td><td class="n">0.07</td></tr>
+<tr><td>D3</td><td>screen 0.30, cracked 0.60, fast 0.30</td><td class="n">0.735</td><td class="n">0.09</td><td class="n">0.38</td></tr>
+<tr><td>D4</td><td>great 0.39, screen 0.30, battery 0.12</td><td class="n">0.507</td><td class="n">0.0144</td><td class="n">0.09</td></tr></table></div>
+<div class="answer">D1 (0.47) &gt; D3 (0.38) &gt; D4 (0.09) &gt; D2 (0.07). Note D3, about a cracked screen, beats two battery reviews: "fast" is rarer than "battery", so it dominates. TF-IDF weighs rarity, not meaning.</div></div></details></div>
+<div class="card"><b>W5-4</b> <span class="marks">[2]</span> Why does search use cosine rather than the raw dot product?
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>The dot product grows with document length: a 2,000-word manual mentioning "battery" many times would beat a focused 5-word title. Cosine divides by both lengths, so it measures direction (topic), not size.</p></div></details></div>
+<div class="card"><b>W5-5</b> <span class="marks">[3]</span> A customer searches "chai"; the menu has "tea with milk" but no "chai". What cosine does TF-IDF give, why, and what would do better?
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><div class="answer">0: no shared word, so the dot product is 0. TF-IDF matches spellings, not meanings. Word vectors (word2vec) trained on menu/order text would place chai near tea and milk; or BERT-style embeddings.</div></div></details></div>
+
+<h3>W6 · Word2Vec</h3>
+<div class="card"><b>W6-1</b> <span class="marks">[3]</span> Orders: warm milk please · hot milk please · warm soup please · hot coffee please · fresh juice please. Neighbour vectors of milk and juice under (warm, hot, fresh, please); their cosine; is it a good sign?
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>milk = (1, 1, 0, 2); juice = (0, 0, 1, 1). Dot = 2; |milk| = √6 = 2.449; |juice| = √2 = 1.414.</p><div class="answer">cos = 2/3.464 = 0.58. Partly good (both are drinks), but it comes only from the filler word "please", which every item shares, the same problem TF-IDF solves with idf.</div></div></details></div>
+<div class="card"><b>W6-2</b> <span class="marks">[4]</span> Real pair (cold, coffee): cold = [0, 1], coffee = [1, 1], rate 0.5. One nudge: score, guess, error, new vectors, new guess. σ(1) = 0.73, σ(1.42) = 0.81.
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>score = 0×1 + 1×1 = 1 → guess σ(1) = 0.73 → error = 1 − 0.73 = 0.27 → rate × error = 0.135.</p><p>new cold = [0, 1] + 0.135 × [1, 1] = [0.135, 1.135]; new coffee = [1, 1] + 0.135 × [0, 1] = [1, 1.135].</p><div class="answer">New score = 0.135 + 1.288 = 1.42 → guess 0.81 (up from 0.73): the real pair's vectors moved closer.</div></div></details></div>
+<div class="card"><b>W6-3</b> <span class="marks">[2]</span> Toy vectors (east-asia, india, capital): India (0,1,0), Delhi (0,1,1), Japan (1,0,0); candidates Tokyo (1,0,1), Osaka (1,0,0). Solve Delhi − India + Japan.
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><div class="answer">(0,1,1) − (0,1,0) + (1,0,0) = (1,0,1). cos with Tokyo = 1.00, Osaka = 1/√2 = 0.71 → Tokyo. The difference Delhi − India = "capital-of".</div></div></details></div>
+<div class="card"><b>W6-4</b> <span class="marks">[3]</span> Skip-gram vs CBOW, and what the window size changes.
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>Skip-gram: from the centre word predict each neighbour (or, as taught, classify real vs fake pairs); better for rare words and small data. CBOW: average the neighbours and predict the centre word; faster, good for frequent words. Small window (2) → vectors capture syntax/near-synonyms (iced ≈ cold); large window (10) → broader topic similarity (coffee ≈ barista).</p></div></details></div>
+<div class="card"><b>W6-5</b> <span class="marks">[5]</span> A shop learns product vectors from 2 million baskets. What are the "words" and "neighbours"? Name one thing it can do that TF-IDF search can't, and two risks.
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>Words = products; sentence = basket/session; neighbours = products bought together. It finds companions and substitutes from behaviour even when descriptions share no words (filter ↔ descaler). Risks: new products have no vector (cold start); popular items dominate; it learns "bought together", which may be complements not substitutes; bias towards past behaviour.</p></div></details></div>
+
+<h3>W7 · Recommenders</h3>
+<div class="card"><b>W7-1</b> <span class="marks">[3]</span> Films described by (action, comedy, romance, Hindi): A (1,0,0,1), B (1,1,0,1), C (0,1,1,0), D (0,0,1,1). A user loved A. Content-based recommendation?
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><div class="answer">cos(A,B) = 2/(√2·√3) = 0.82; cos(A,C) = 0; cos(A,D) = 1/(√2·√2) = 0.50 → recommend B.</div></div></details></div>
+<div class="card"><b>W7-2</b> <span class="marks">[5]</span> Items 1–4. U1 (4, •, 5, 1), U2 (5, 2, 4, 1), U3 (1, 5, 2, 5). Blank = 0. Predict U1's rating for item 2 with user–user CF using both neighbours.
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>U1·U2 = 20 + 0 + 20 + 1 = 41; |U1| = √42 = 6.481; |U2| = √46 = 6.782 → cos = 41/43.95 = 0.93.</p><p>U1·U3 = 4 + 0 + 10 + 5 = 19; |U3| = √55 = 7.416 → cos = 19/48.06 = 0.40.</p><div class="answer">(0.93 × 2 + 0.40 × 5)/(0.93 + 0.40) = (1.86 + 2.00)/1.33 = 2.90 (2.89 if you keep 4 d.p.).</div></div></details></div>
+<div class="card"><b>W7-3</b> <span class="marks">[4]</span> Centre U1 and U3 from W7-2 and recompute their cosine. What changes, and what would you do with the prediction?
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>U1 average = (4+5+1)/3 = 3.33 → (0.67, 0, 1.67, −2.33). U3 average = 13/4 = 3.25 → (−2.25, 1.75, −1.25, 1.75). Dot = −1.50 + 0 − 2.08 − 4.08 = −7.67; lengths 2.944 and 3.571.</p><div class="answer">cos = −7.67/10.51 = −0.73: U3 is U1's opposite, not a 0.40 neighbour. Drop U3 (or use only positive neighbours) and the prediction moves towards U2's low rating of 2.</div></div></details></div>
+<div class="card"><b>W7-4</b> <span class="marks">[3]</span> Item–item: for a target item, the user rated item X 4 (sim 0.80) and item Y 2 (sim 0.40). Predict. Which ratings and similarities are used?
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><div class="answer">(0.80 × 4 + 0.40 × 2)/(0.80 + 0.40) = (3.2 + 0.8)/1.2 = 3.33. Similarities are between item columns; ratings are this user's own ratings of those similar items.</div></div></details></div>
+<div class="card"><b>W7-5</b> <span class="marks">[3]</span> A shop wants "Similar items" and "Frequently bought together" boxes. Which method for each? What about a brand-new product?
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>"Similar items": content-based (look-alikes from descriptions). "Frequently bought together": collaborative/basket-based (companions such as printer → ink). New product: only content-based works on day one (cold start for CF); show it via similar-item slots until purchases arrive.</p></div></details></div>
+
+<h3>W8 · Attention and BERT</h3>
+<div class="card"><b>W8-1</b> <span class="marks">[4]</span> (animal, sport): bat (1, 1), ball (0, 2). In "bat hit the ball", find bat's new vector with dot-product attention over bat and ball. Interpret.
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>bat·bat = 2; bat·ball = 0 + 2 = 2. Equal scores → shares 0.5 each (no e needed: e²/(e² + e²)).</p><div class="answer">new bat = 0.5(1,1) + 0.5(0,2) = (0.5, 1.5): sport rose 1 → 1.5, animal fell 1 → 0.5. Here "bat" is the cricket bat.</div></div></details></div>
+<div class="card"><b>W8-2</b> <span class="marks">[5]</span> Scaled dot-product. Update word 1: q₁ = (2, 0). Keys: k₁ = (1, 1), k₂ = (0, 2). Values v₁ = (1, 0), v₂ = (0, 1). d = 2, √2 = 1.41, e<sup>1.41</sup> = 4.11.
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>q·k₁ = 2; q·k₂ = 0. ÷ 1.41 → 1.41, 0. e → 4.11, 1; total 5.11 → weights 0.80, 0.20.</p><div class="answer">new = 0.80(1, 0) + 0.20(0, 1) = (0.80, 0.20). Without ÷√d: scores 2, 0 → 7.39/8.39 = 0.88 / 0.12, a sharper split.</div></div></details></div>
+<div class="card"><b>W8-3</b> <span class="marks">[3]</span> [CLS] = (1, 2). Label weights: positive (1, 1), negative (2, 0). e³ = 20.09, e² = 7.39. Label and probability?
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><div class="answer">Scores: pos 1 + 2 = 3; neg 2 + 0 = 2. P(pos) = 20.09/(20.09 + 7.39) = 0.73 → positive.</div></div></details></div>
+<div class="card"><b>W8-4</b> <span class="marks">[4]</span> Explain BERT's pre-training (MLM and NSP) and why it needs no labels. Why can't BERT simply be trained to predict the next word?
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>MLM: hide 15% of tokens with [MASK] and guess them from both sides; the original sentence is the answer, so no labelling. NSP: given sentences A and B, guess whether B really follows A (50/50), to learn relations between sentences (later found less useful). BERT reads both directions, so in next-word training each word could see the answer to its right; masking hides the answer instead.</p></div></details></div>
+<div class="card"><b>W8-5</b> <span class="marks">[5]</span> In the prof's test, ready-made BERT (movie reviews) scored 83.2%, Naïve Bayes 87.7%, fine-tuned DistilBERT 92.4%. Analyse, and say how the model was made small enough for a web app.
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>Domain mismatch: the ready-made model learned plots and actors, not fit, leaks, price, so it lost even to NB trained on the right data. Fine-tuning on own reviews combines language knowledge with domain labels: 123 → 76 mistakes (about 4 in 10 fixed). Size: 66 M numbers × 4 bytes ≈ 268 MB; ONNX removes PyTorch (550 MB → onnxruntime 80 MB); 8-bit quantisation ≈ 4× smaller → 67 MB at 92.0%. Lesson: your own data beats a bigger general model; start with NB as a baseline.</p></div></details></div>
+
+<h3>W9 · GPT, sampling, T5, architecture choice</h3>
+<div class="card"><b>W9-1</b> <span class="marks">[4]</span> Scores: approve 3, review 1, reject 0. Chances at T = 1 and T = 0.5 (e⁶ = 403.43, e³ = 20.09, e² = 7.39, e¹ = 2.72). Which T for an automated loan-letter generator?
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>T = 1: 20.09, 2.72, 1 → total 23.81 → 0.84, 0.11, 0.04. T = 0.5: scores 6, 2, 0 → 403.43, 7.39, 1 → total 411.82 → 0.98, 0.02, 0.002.</p><div class="answer">Low T: a regulated letter must be consistent and auditable; use T ≈ 0 and fixed templates.</div></div></details></div>
+<div class="card"><b>W9-2</b> <span class="marks">[3]</span> Chances chai 0.64, coffee 0.24, tea 0.09, water 0.03. Apply top-p with p = 0.9, and top-k with k = 2. Renormalise both.
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>Top-p: 0.64 → 0.88 (still &lt; 0.9) → 0.97 ≥ 0.9: keep chai, coffee, tea → ÷ 0.97 = 0.66, 0.25, 0.09. Top-k (k = 2): keep chai, coffee → ÷ 0.88 = 0.73, 0.27.</p></div></details></div>
+<div class="card"><b>W9-3</b> <span class="marks">[4]</span> 10,000 product descriptions, each 150 tokens in and 120 out, at $0.33 / $0.71 per million tokens, ₹90 per $. Total cost?
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>Input: 1,500,000 tokens → 1.5 × 0.33 = $0.495. Output: 1,200,000 → 1.2 × 0.71 = $0.852.</p><div class="answer">$1.347 × 90 = ₹121.23 (plus hidden "thinking" tokens for reasoning models, charged as output).</div></div></details></div>
+<div class="card"><b>W9-4</b> <span class="marks">[3]</span> 30,000 reviews = 1,378,329 tokens; context window 131,072. Can one request summarise them? Plan it.
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><div class="answer">No: about 10.5× the limit. Split into 15 batches of 2,000 reviews (≈ 92,000 tokens each, fits), summarise each, then summarise the 15 summaries. Cost is about the same: you pay for the same tokens.</div></div></details></div>
+<div class="card"><b>W9-5</b> <span class="marks">[5]</span> For each: shape of answer + model kind + reason. (i) Turn a 20-page rental agreement into 5 bullets. (ii) Flag fraudulent insurance claims from claim text. (iii) A Kannada-speaking customer-service chat assistant. (iv) Find skills (Python, SQL) in 200 résumés.
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>(i) Shorter version of the input → encoder–decoder (T5) in principle, <b>but</b> 20 pages × 500 words × 1.2 ≈ 12,000 tokens is far over T5's ~512, so use a large decoder LLM with a big context window. (ii) One label → encoder (BERT), cheap, consistent, data stays in-house. (iii) New text in conversation → decoder (GPT-style LLM); budget ~2.5× tokens for Kannada. (iv) Label per word (NER) → encoder (BERT).</p></div></details></div>
+
+<h3>W1–W3 (CO1, for completeness)</h3>
+<div class="card"><b>W1-1</b> <span class="marks">[2]</span> Regex for Indian registration numbers like KA 20 AB 1234 or KA20AB1234.
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><div class="answer"><code>\b[A-Z]{2}\s?\d{2}\s?[A-Z]{1,2}\s?\d{4}\b</code></div></div></details></div>
+<div class="card"><b>W1-2</b> <span class="marks">[3]</span> Which contain a match for <code>\b\d{1,2}\s?kg\b</code>: 7 kg · 7kg · 17 kg bag · 107 kg · 7 kgs · 7 Kg?
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>Match: 7 kg, 7kg, 17 kg bag. No: 107 kg (three digits; no word boundary inside 107), 7 kgs (no \b between g and s), 7 Kg (case-sensitive).</p></div></details></div>
+<div class="card"><b>W1-3</b> <span class="marks">[2]</span> <code>re.findall(r"(\d+)\s(day|week)s?", "leaked after 2 weeks, replaced after 10 days")</code>?
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><div class="answer">[('2', 'week'), ('10', 'day')]: with groups, findall returns the groups as tuples.</div></div></details></div>
+<div class="card"><b>W1-4</b> <span class="marks">[3]</span> Redactor A: P 0.99, R 0.90. Redactor B: P 0.85, R 0.99. Which before sharing tickets with a vendor, and which for an expensive human-review queue?
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>Vendor: B. High recall means few personal details leak; over-redaction is cheap. Review queue: A. High precision means reviewers' time isn't wasted on false alarms.</p></div></details></div>
+<div class="card"><b>W1-5</b> <span class="marks">[3]</span> Write a GSTIN regex (2 digits, PAN = 5 letters + 4 digits + 1 letter, entity char 1–9 or A–Z, "Z", check char).
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><div class="answer"><code>\b\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]\b</code></div></div></details></div>
+<div class="card"><b>W2-1</b> <span class="marks">[2]</span> "The filter didn't fit. The new filter fits, and the old one didn't." Tokens, types, terms after Porter stemming?
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>Lower-cased tokens: the, filter, didn't, fit, the, new, filter, fits, and, the, old, one, didn't = <b>13 tokens</b>; types: the, filter, didn't, fit, new, fits, and, old, one = <b>9</b>. Stemming merges fits → fit: <b>8 terms</b>.</p></div></details></div>
+<div class="card"><b>W2-2</b> <span class="marks">[3]</span> Porter step 1a/1b: dresses, babies, kiss, jumped, red, string.
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><div class="answer">dress (sses→ss), babi (ies→i), kiss (ss→ss), jump (ed removed, "jump" has a vowel), red (stem "r" has no vowel, so unchanged), string ("str" has no vowel, unchanged).</div></div></details></div>
+<div class="card"><b>W2-3</b> <span class="marks">[3]</span> 1 million documents, 500,000 terms, ~100 distinct terms per doc. Size of the incidence matrix (1 bit/cell), of the inverted index (4 bytes per ID), share of 1s?
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><div class="answer">Matrix: 10⁶ × 5×10⁵ = 5×10¹¹ bits = 62.5 GB. Index: 10⁸ postings × 4 B = 400 MB. Share of 1s: 100/500,000 = 0.02%: extremely sparse, which is why we use an inverted index.</div></div></details></div>
+<div class="card"><b>W2-4</b> <span class="marks">[3]</span> Problems: "generic filter" returns "generally"; "not cooling" returns "cooling is fine"; "fridge" misses "refrigerator". Cause, precision or recall, fix?
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>(a) Over-stemming (gener): precision; use lemmatisation or a lighter stemmer. (b) "not" removed as a stop word: precision; keep negations / phrase search. (c) Different words, same meaning: recall; synonym list or word vectors.</p></div></details></div>
+<div class="card"><b>W2-5</b> <span class="marks">[2]</span> Why does a Boolean engine accept "leak AND NOT coffee" but refuse "NOT coffee"?
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>NOT coffee alone means "every document without coffee": nearly the whole collection, huge and useless. With AND NOT, walk leak's list and keep only IDs not in coffee's list, so the answer is bounded by leak's postings.</p></div></details></div>
+<div class="card"><b>W3-1</b> <span class="marks">[3]</span> &lt;s&gt; i want chai &lt;/s&gt; · &lt;s&gt; i want coffee &lt;/s&gt; · &lt;s&gt; you want chai &lt;/s&gt;. P(chai | want) and P(&lt;s&gt; i want chai &lt;/s&gt;)?
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><div class="answer">P(chai | want) = 2/3. Sentence = P(i|&lt;s&gt;) 2/3 × P(want|i) 2/2 × P(chai|want) 2/3 × P(&lt;/s&gt;|chai) 2/2 = 4/9 = 0.44.</div></div></details></div>
+<div class="card"><b>W3-2</b> <span class="marks">[4]</span> Same corpus, add-one, V = 6 (i, you, want, chai, coffee, &lt;/s&gt;). P(you want coffee)?
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>P(you|&lt;s&gt;) = (1+1)/(3+6) = 2/9; P(want|you) = (1+1)/(1+6) = 2/7; P(coffee|want) = (1+1)/(3+6) = 2/9; P(&lt;/s&gt;|coffee) = (1+1)/(1+6) = 2/7.</p><div class="answer">2/9 × 2/7 × 2/9 × 2/7 = 16/3,969 = 0.0040.</div></div></details></div>
+<div class="card"><b>W3-3</b> <span class="marks">[2]</span> Add-k with k = 0.5: P(chai | want)?
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><div class="answer">(2 + 0.5)/(3 + 0.5 × 6) = 2.5/6 = 0.42.</div></div></details></div>
+<div class="card"><b>W3-4</b> <span class="marks">[2]</span> A model gives a 3-word test sentence ½, ¼, ⅛. Perplexity?
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><div class="answer">Product 1/64 → invert 64 → cube root = 4. On average it's choosing between 4 words.</div></div></details></div>
+<div class="card"><b>W3-5</b> <span class="marks">[3]</span> A student tunes k by measuring perplexity on the training sentences. What goes wrong?
+<details class="reveal"><summary>Reveal worked answer</summary><div class="in"><p>On training text every pair was seen, so the smallest k (no smoothing) always looks best. That's overfitting. Tune k on held-out (validation) sentences the model never saw; only then does smoothing's benefit for unseen pairs show.</p></div></details></div>
+</section>
+
+<!-- ======================= PLAN ======================= -->
+<section id="plan" class="top">
+<h2>5 · Six-day revision plan</h2>
+<p>Assumes the exam is the day after Day 6 (the institute hasn't fixed the date on the course site). About 4–5 focused hours a day. Every day starts with 10 minutes of flashcards and ends by writing the formula sheet from memory.</p>
+<div class="tw"><table>
+<tr><th>Day</th><th>Focus</th><th>Practise</th><th>Done when…</th></tr>
+<tr><td><b>Day 1</b></td><td>Crux page, formula sheet, traps. W4 Naïve Bayes and W5 TF-IDF notes.</td><td>Sample Q1(a) and Q1(c) on paper, without looking, then check steps. Their Try-it variants. Bank W4-1 to W4-4, W5-1 to W5-3.</td><td>You can do an NB classification in 8 minutes and a 2-page TF-IDF cosine in 10, with zero arithmetic slips.</td></tr>
+<tr><td><b>Day 2</b></td><td>W6 word2vec, W7 recommenders (centring, cold start).</td><td>Sample Q1(b), Q1(d), Q2(a), Q2(b) written as full answers. Bank W6-1 to W6-5, W7-1 to W7-5. Redo the snack matrix (user–user, item–item, centring).</td><td>You can explain cold start, centring and "word vectors ≠ meaning" in 3 lines each.</td></tr>
+<tr><td><b>Day 3</b></td><td>W8 attention and BERT, W9 GPT/T5/sampling/cost/architecture.</td><td>Sample Q2(c) to Q2(f). Bank W8 and W9 sets. Do the prof's 3-word "bank" attention and the √d example by hand.</td><td>Softmax with given e-values is automatic; the architecture table is memorised.</td></tr>
+<tr><td><b>Day 4</b></td><td><b>Timed run 1:</b> the full sample paper, 120 minutes, closed book, calculator only.</td><td>Mark yourself against the model answers (be strict about missing steps and missing verdicts). Redo every part that lost marks. Then a fast skim of W1–W3.</td><td>Score ≥ 40/50; list your personal top-5 mistakes.</td></tr>
+<tr><td><b>Day 5</b></td><td>Weak spots + writing practice.</td><td>All ten "Try it yourself" variants as a second paper. Write two L5 answers (Q2(b)-style and Q2(f)-style) from scratch to a 10-minute limit. Quick quizzes for all topics.</td><td>Every quiz ≥ 80%; each L5 answer has mechanism, numbers, verdict, safeguards.</td></tr>
+<tr><td><b>Day 6</b></td><td><b>Timed run 2</b> + light review.</td><td>Re-sit the sample paper from a blank sheet in 100 minutes (tighter than the real 120). Formula sheet from memory. Re-read the 16 traps. Stop by early evening and sleep well.</td><td>Full marks on the numericals; mark yourself mastered on all 19 items.</td></tr>
+</table></div>
+<div class="callout tip"><b>🎯 In the exam hall</b> Write the formula before the numbers (method marks). Keep fractions until the end. Box the final answer. For "analyse/evaluate", use mini-headings: <i>Mechanism · Business impact · Recommendation · Safeguard</i>. Round to 2 d.p. only at the end, and check each softmax adds to 1.</div>
+</section>
+
+<!-- ======================= GAPS ======================= -->
+<section id="gaps" class="top">
+<h2>Coverage notes and gaps</h2>
+<ul>
+<li><b>Sources read:</b> course outline, sample paper, the course home page, workshop pages W1–W9 (pre-reads and cheat sheets), slide decks for W3–W9, and practice sets for W1–W7.</li>
+<li><b>Not opened:</b> the Jupyter notebooks (code labs, not needed for a closed-book paper) and the W1–W2 slide decks (their workshop pages and cheat sheets were used instead). W8 and W9 have no practice page (404). The practice answers aren't released on the site, so the practice-style answers here are my own worked solutions.</li>
+<li><b>Beyond the professor's slides</b> (covered from the prescribed textbook so you aren't surprised): CBOW, Next Sentence Prediction, top-k, Pearson correlation, log probabilities in Naïve Bayes. The professor explicitly says to skip log maths in W3/W4, so these are low-risk.</li>
+<li><b>Not covered in depth:</b> matrix factorisation (the prof says skip), the maths of how word2vec is trained (gradient descent), and positional-encoding formulas (sines/cosines). The slides only expect the idea.</li>
+<li><b>Discrepancy:</b> your outline PDF says the end-term is 40% while the course site says 50%. The sample paper is out of 50 marks.</li>
+<li><b>Exam date:</b> not on the course site, so the plan uses Day 1–6.</li>
+</ul>
+</section>
+</main>
+
+<script>
+(function(){
+"use strict";
+/* ---------- storage (fail silently) ---------- */
+var store={get:function(k){try{return window.localStorage.getItem(k);}catch(e){return null;}},set:function(k,v){try{window.localStorage.setItem(k,v);}catch(e){}}};
+
+/* ---------- dark mode ---------- */
+var root=document.documentElement, darkbtn=document.getElementById('darkbtn');
+function setDark(on){root.classList.toggle('dark',on);darkbtn.textContent=on?'☀ Light':'◐ Dark';store.set('nlp_dark',on?'1':'0');}
+setDark(store.get('nlp_dark')==='1');
+darkbtn.addEventListener('click',function(){setDark(!root.classList.contains('dark'));});
+
+/* ---------- progress bar + scrollspy ---------- */
+var bar=document.querySelector('#progress i');
+var links=[].slice.call(document.querySelectorAll('#nav a'));
+var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+var current=null;
+function onScroll(){
+  var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+  bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+  var y=h.scrollTop+110, idx=0;
+  for(var i=0;i<secs.length;i++){ if(secs[i] && secs[i].offsetTop<=y) idx=i; }
+  if(current!==idx){
+    links.forEach(function(a,i){a.classList.toggle('active',i===idx);});
+    current=idx;
+    var a=links[idx], nav=document.getElementById('nav');
+    if(a && nav){ var l=a.offsetLeft-nav.clientWidth/2+a.clientWidth/2; nav.scrollTo?nav.scrollTo({left:l,behavior:'smooth'}):nav.scrollLeft=l; }
+  }
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',onScroll);
+
+/* ---------- mastered ---------- */
+var boxes=[].slice.call(document.querySelectorAll('input[data-master]'));
+var saved={}; try{saved=JSON.parse(store.get('nlp_mastered')||'{}')||{};}catch(e){saved={};}
+function updMeter(){
+  var n=boxes.filter(function(b){return b.checked;}).length;
+  document.getElementById('mtext').textContent=n+'/'+boxes.length;
+  document.querySelector('#meter .bar i').style.width=(boxes.length?n/boxes.length*100:0)+'%';
+}
+boxes.forEach(function(b){
+  b.checked=!!saved[b.getAttribute('data-master')];
+  b.addEventListener('change',function(){saved[b.getAttribute('data-master')]=b.checked;store.set('nlp_mastered',JSON.stringify(saved));updMeter();});
+});
+updMeter();
+
+/* ---------- step-by-step ---------- */
+[].slice.call(document.querySelectorAll('.stepper')).forEach(function(sp){
+  var rows=[].slice.call(sp.querySelectorAll('tr.st')), shown=0;
+  var next=sp.querySelector('[data-act=next]'), all=sp.querySelector('[data-act=all]'), reset=sp.querySelector('[data-act=reset]');
+  function render(){rows.forEach(function(r,i){r.classList.toggle('on',i<shown);});
+    next.disabled=shown>=rows.length; next.textContent=shown>=rows.length?'All steps shown':('Next step ('+(shown+1)+'/'+rows.length+')');}
+  next.addEventListener('click',function(){if(shown<rows.length){shown++;render();}});
+  all.addEventListener('click',function(){shown=rows.length;render();});
+  reset.addEventListener('click',function(){shown=0;render();});
+  render();
+});
+
+/* ---------- print: open everything ---------- */
+var openedForPrint=[];
+window.addEventListener('beforeprint',function(){openedForPrint=[];[].slice.call(document.querySelectorAll('details')).forEach(function(d){if(!d.open){d.open=true;openedForPrint.push(d);}});});
+window.addEventListener('afterprint',function(){openedForPrint.forEach(function(d){d.open=false;});});
+
+/* ---------- flashcards ---------- */
+var FLASH={
+w1:[["Precision","TP ÷ (TP + FP): of what I matched, how much was right? Stricter pattern → higher."],["Recall","TP ÷ (TP + FN): of what I should have matched, how much did I find? Looser pattern → higher."],["F1","2PR ÷ (P + R): one score balancing precision and recall."],["\\b, ^, $","Word boundary; start of string; end of string."],["Greedy vs lazy","<.*> grabs as much as possible; <.*?> as little as possible."],["Why TN isn't in P or R","Almost everything is a true negative, so counting it makes any pattern look 'accurate'."]],
+w2:[["Token vs type","Token = one occurrence; type = a distinct token. 'the cat the' = 3 tokens, 2 types."],["Stemming vs lemmatisation","Stemming chops endings by rules (leaking → leak, generic → gener). Lemmatisation gives the dictionary form using the part of speech (ran → run, better → good)."],["Inverted index","term → sorted list of doc IDs (postings list). df = length of the list."],["AND merge cost","At most len(p1) + len(p2) comparisons, because lists are sorted."],["Query order","Process the shortest postings lists (smallest df) first."],["Normalisation trade-off","More normalisation → recall ↑, precision ↓."]],
+w3:[["Bigram MLE","P(next | word) = count(word next) ÷ count(word)."],["Add-one (bigram)","(count + 1) ÷ (count(word) + V); V = possible next words incl. </s>."],["Add-k","(count + k) ÷ (count(word) + kV)."],["Perplexity","(1 / product of N probabilities)^(1/N). Lower = better. N counts </s>."],["Why <s> and </s>","To predict the first word and to know where a sentence ends; both steps count."],["Train vs test","Measure perplexity on held-out text, never the training text."]],
+w4:[["Prior","Belief before the clue: P(pos) = positive reviews ÷ all reviews."],["Likelihood (add-one)","P(w|c) = (count(w,c) + 1) ÷ (words in c + V)."],["Posterior","Belief after the clue: P(c | review)."],["Naïve assumption","Each word is an independent clue given the class; word order ignored."],["Unknown word","Skip a word never seen in training (in either class)."],["Why logs","Multiplying many tiny probabilities underflows to 0; add log probabilities instead. Larger (less negative) wins."],["Score → probability","P(pos) = score(pos) ÷ (score(pos) + score(neg))."]],
+w5:[["Cosine similarity","a·b ÷ (|a| × |b|). 1 = same direction, 0 = nothing shared."],["tf (course)","1 + log₁₀(count), or 0 if absent."],["idf","log₁₀(N ÷ df). Word in every doc → 0."],["df","Number of documents containing the word (not number of occurrences)."],["Why cosine, not dot","Dot grows with document length; cosine measures direction only."],["TF-IDF blind spot","Only exact shared words: 'cold tea' ≠ 'iced tea'."]],
+w6:[["Distributional hypothesis","A word is known by its neighbours: words used in the same places get similar vectors."],["Skip-gram vs CBOW","Skip-gram: centre word → predict neighbours (good for rare words). CBOW: averaged neighbours → predict centre (faster)."],["Negative sampling","Classify real (word, neighbour) pairs vs fake pairs with random words; guess = σ(w·c)."],["Nudge","error = target − guess; w += rate·error·c; c += rate·error·w(old)."],["Analogy","king − man + woman ≈ queen: differences encode relations."],["Word-vector weaknesses","Opposites close (hot/cold); one vector per word (bank); bias; unseen words."]],
+w7:[["Utility matrix","Ratings table: rows customers, columns items, blanks = not rated."],["Content-based","Recommend items whose profile is close to items the user liked; no cold start for items; more of the same."],["Collaborative filtering","Recommend from what similar customers liked (user–user) or from items with similar rating columns (item–item)."],["CF prediction","Σ(sim × rating) ÷ Σ sim."],["Centring","Subtract the customer's own average; makes dislikes negative; cosine on centred = Pearson."],["Cold start","New item/user has no ratings → CF can't use it; use content, popularity, onboarding."]],
+w8:[["Attention (3 steps)","Score (dot product) → softmax into shares → weighted sum of vectors."],["Q, K, V","Query: what I look for. Key: what I offer. Value: what I hand over."],["Why ÷√d","Keeps scores from growing with vector length so softmax isn't all-or-nothing."],["Multi-head","Several attentions in parallel, each learning a different relation."],["Positional encoding","Position numbers added to vectors so word order matters."],["BERT","Encoder, reads both ways, pre-trained by MLM (15% [MASK]) (+NSP originally); [CLS] → label after fine-tuning."],["WordPiece","Rare words split into known pieces (bi ##rya ##ni)."]],
+w9:[["GPT","Decoder; writes by predicting the next token; causal mask (sees only earlier words)."],["Temperature","Divide scores by T, then softmax. Low → safe/repeatable; high → varied."],["Top-p","Keep the fewest top words whose chances reach p; renormalise."],["Top-k","Keep the k most likely words; renormalise."],["Greedy","Always take the top word; same output, can loop."],["T5","Encoder–decoder, text-to-text ('summarize: …'); ~512-token inputs."],["Shape-of-answer rule","Label → encoder; new text → decoder; new version of input → encoder–decoder."],["API cost","tokens ÷ 10⁶ × price, input and output separately, × requests × days."],["Hallucination","Likely-sounding but untrue text; give facts and say 'use only these facts'."]]
+};
+var order=['w4','w5','w6','w7','w8','w9','w1','w2','w3'];
+FLASH.all=[]; order.forEach(function(k){FLASH.all=FLASH.all.concat(FLASH[k]);});
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+[].slice.call(document.querySelectorAll('.flash')).forEach(function(box){
+  var deck=FLASH[box.getAttribute('data-deck')]||[]; if(!deck.length) return;
+  var i=0;
+  box.innerHTML='<h4 style="margin:0 0 8px">🃏 Flashcards'+(box.getAttribute('data-deck')==='all'?' (all topics, '+deck.length+' cards)':'')+'</h4><div class="fc" tabindex="0" role="button" aria-label="Flip card"><div class="inner"><div class="face front"></div><div class="face back"></div></div></div><div class="fcbar"><button class="btn ghost" data-f="prev" type="button">◀ Prev</button><span class="cnt"></span><span><button class="btn ghost" data-f="shuf" type="button">Shuffle</button><button class="btn" data-f="next" type="button">Next ▶</button></span></div>';
+  var fc=box.querySelector('.fc'), fr=box.querySelector('.front'), bk=box.querySelector('.back'), cnt=box.querySelector('.cnt');
+  function show(){fc.classList.remove('flip');fr.innerHTML=esc(deck[i][0]);bk.innerHTML=esc(deck[i][1]);cnt.textContent=(i+1)+' / '+deck.length+' · tap card to flip';}
+  fc.addEventListener('click',function(){fc.classList.toggle('flip');});
+  fc.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();fc.classList.toggle('flip');}});
+  box.querySelector('[data-f=next]').addEventListener('click',function(){i=(i+1)%deck.length;show();});
+  box.querySelector('[data-f=prev]').addEventListener('click',function(){i=(i-1+deck.length)%deck.length;show();});
+  box.querySelector('[data-f=shuf]').addEventListener('click',function(){deck=deck.slice();for(var k=deck.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=deck[k];deck[k]=deck[j];deck[j]=t;}i=0;show();});
+  show();
+});
+
+/* ---------- quizzes ---------- */
+var QUIZ={
+w1:[["A pattern matches 40 reviews; 30 are right; 50 relevant reviews exist. Recall?",["0.75","0.60","0.30","0.80"],1,"Recall = TP/(TP+FN) = 30/50 = 0.60. Precision is 30/40 = 0.75."],
+["Which pattern matches '$24.99' and '$80' but not '24.99'?",["\\d+\\.\\d+","\\$\\d+(?:\\.\\d{2})?","[$]?\\d+","\\d{2}"],1,"The escaped \\$ requires a dollar sign; the optional group handles cents."],
+["Before sending tickets to an outside vendor, a PII redactor should favour…",["Precision","Recall","Neither","Speed"],1,"A missed phone number is a data leak; over-redaction is cheap."],
+["What does \\b mean?",["Backspace","Word boundary","Blank line","Any letter"],1,"\\b matches the edge between a word character and a non-word character."]],
+w2:[["'The filter leaks. The jug doesn't.' after the search tokeniser: tokens and types?",["6 and 5","6 and 6","7 and 5","5 and 5"],0,"the, filter, leaks, the, jug, doesn't = 6 tokens; 'the' repeats → 5 types."],
+["Which is a lemmatiser's output for 'better' (adjective)?",["bett","better","good","best"],2,"Lemmatisation uses the dictionary and part of speech: better → good."],
+["For a AND b AND c, process first…",["the longest list","the shortest list","alphabetically","any order, same cost"],1,"Shortest postings lists first keep intermediate results small."],
+["Removing stop words hurts which query most?",["refrigerator filter","not cooling","water filter","ice maker"],1,"'not' is a stop word; 'not cooling' becomes 'cooling'."]],
+w3:[["P(like | i) when 'i like' occurs 2 times and 'i' occurs 3 times?",["2/3","1/3","3/2","2/4"],0,"count(i like) ÷ count(i) = 2/3."],
+["Add-one bigram denominator is…",["count(word) + 1","count(word) + V","N + V","V"],1,"Add V because we added 1 for each of V possible next words."],
+["Every word gets probability 1/5. Perplexity?",["0.2","5","25","1"],1,"(1/(1/5)^N)^(1/N) = 5."],
+["Why use held-out text for perplexity?",["It's shorter","Training text flatters the model and hides unseen pairs","Required by law","It has no </s>"],1,"Testing on training text rewards memorisation."]],
+w4:[["8 reviews, 3 positive. P(pos)?",["3/5","3/8","5/8","1/2"],1,"Priors count documents: 3 of 8."],
+["V in add-one is…",["words in the positive pile","distinct words across all training reviews","number of reviews","words in the test review"],1,"V counts distinct words over both classes."],
+["Log scores: pos −3.66, neg −3.51. Prediction?",["Positive","Negative","Tie","Can't say"],1,"−3.51 is larger (less negative), so negative wins."],
+["'not clean' fooling NB is caused by…",["the prior","add-one smoothing","the independence (naïve) assumption","too much data"],2,"Each word is a separate clue; 'not' can't attach to 'clean'."],
+["A word in the review never seen in training should be…",["given probability 0","given 1/V","skipped","counted as 'unknown' class"],2,"Course rule: skip words not in the training vocabulary."]],
+w5:[["N = 5 pages, 'card' in 3. idf (log₁₀1.67 = 0.22)?",["0.40","0.22","0.70","0.60"],1,"log₁₀(5/3) = log₁₀1.67 = 0.22."],
+["A word appears in every document. Its idf is…",["1","0","N","undefined"],1,"log₁₀(N/N) = log₁₀1 = 0."],
+["tf for a word appearing 10 times (course rule)?",["10","1","2","11"],2,"1 + log₁₀10 = 2."],
+["Lengths in cosine are computed over…",["shared words only","all words in each vector","query words only","the first 3 words"],1,"The most common slip: use every weight in the vector."]],
+w6:[["word2vec's guess for a pair with score 0?",["0","0.27","0.50","1"],2,"σ(0) = 0.5: can't tell real from fake."],
+["After a nudge on a FAKE pair, the two vectors…",["move closer","move apart","don't change","swap"],1,"Target 0 gives a negative error, pushing them apart."],
+["Which is a known weakness of word vectors?",["Synonyms far apart","Opposites like hot/cold close together","Can't compute cosine","Need labelled data"],1,"Opposites appear in the same contexts."],
+["Skip-gram predicts…",["the centre word from its neighbours","the neighbours from the centre word","the next sentence","the document class"],1,"CBOW does the reverse."]],
+w7:[["A brand-new course with a rich description but no ratings can be recommended by…",["user–user CF","item–item CF","content-based filtering","none"],2,"Content-based needs only the description: no cold start for items."],
+["Prediction = (0.84×4 + 0.65×2) ÷ ?",["2","1.49","0.65","4.66"],1,"Divide by the sum of similarities: 0.84 + 0.65."],
+["Why centre ratings?",["To speed up","To make dislikes negative and fix harsh/generous raters","To remove blanks","To get integers"],1,"Raw cosine treats a 1★ as positive evidence."],
+["An 8-year grocery app with millions of orders but bare product data should mainly use…",["content-based","collaborative filtering","a rule engine","random"],1,"Rich interactions, poor descriptions."]],
+w8:[["Scores 2 and 3, e² = 7.39, e³ = 20.09. Share of the score-3 word?",["0.60","0.73","0.27","0.50"],1,"20.09 ÷ 27.48 = 0.73."],
+["In scaled attention we divide by…",["d","√d","the number of words","the sum of scores"],1,"√d, the square root of the vector size."],
+["BERT is pre-trained mainly by…",["next-word prediction","guessing [MASK]ed words","labelled sentiment","translation pairs"],1,"Masked language modelling (15% of tokens)."],
+["Which token's vector is used to label a whole review in BERT?",["[SEP]","[MASK]","[CLS]","the last word"],2,"[CLS] collects the whole input through attention."],
+["Without positional encoding, a transformer…",["can't do softmax","treats the sentence as a bag of words","becomes a decoder","needs more data only"],1,"Same blind spot as Naïve Bayes."]],
+w9:[["Lowering temperature from 1 to 0.5 makes the top word…",["less likely","more likely","unchanged","impossible"],1,"Dividing by 0.5 widens score gaps."],
+["Reading a policy number from a form: best setting?",["T = 1.5","T ≈ 0 (greedy)","top-p 0.99, T = 2","random sampling"],1,"One right answer; repeatable output."],
+["Summarising a news article is best matched to…",["encoder","decoder","encoder–decoder","none"],2,"A shorter version of the input → encoder–decoder (T5), or a large decoder if the input is too long."],
+["30 M input tokens at $0.40 per million costs…",["$1.20","$12.00","$120","$0.40"],1,"30 × 0.40 = $12."],
+["GPT's causal mask means each word…",["sees all words","sees only earlier words (and itself)","sees only later words","sees nothing"],1,"Later words are blocked: share 0."]]
+};
+[].slice.call(document.querySelectorAll('.quiz')).forEach(function(box){
+  var qs=QUIZ[box.getAttribute('data-quiz')]||[]; var id=box.getAttribute('data-quiz');
+  var html='';
+  qs.forEach(function(q,qi){
+    html+='<div class="qq" data-a="'+q[2]+'"><p>'+(qi+1)+'. '+esc(q[0])+'</p>';
+    q[1].forEach(function(o,oi){html+='<label><input type="radio" name="q_'+id+'_'+qi+'" value="'+oi+'"> '+esc(o)+'</label>';});
+    html+='<div class="why">'+esc(q[3])+'</div></div>';
+  });
+  html+='<p class="score"></p><button class="btn ghost" type="button" data-q="reset">Reset quiz</button>';
+  box.innerHTML=html;
+  var score=box.querySelector('.score');
+  function upd(){var d=box.querySelectorAll('.qq.done').length, r=box.querySelectorAll('.qq.ok').length; score.textContent=d?('Score: '+r+' / '+qs.length+(d<qs.length?' (answered '+d+')':'')):'';}
+  [].slice.call(box.querySelectorAll('.qq')).forEach(function(qq){
+    var a=+qq.getAttribute('data-a');
+    qq.addEventListener('change',function(e){
+      if(qq.classList.contains('done')) return;
+      var v=+e.target.value, labs=qq.querySelectorAll('label');
+      qq.classList.add('done'); if(v===a) qq.classList.add('ok');
+      labs[a].classList.add('right'); if(v!==a) labs[v].classList.add('wrong');
+      [].slice.call(qq.querySelectorAll('input')).forEach(function(inp){inp.disabled=true;});
+      upd();
+    });
+  });
+  box.querySelector('[data-q=reset]').addEventListener('click',function(){
+    [].slice.call(box.querySelectorAll('.qq')).forEach(function(qq){qq.classList.remove('done','ok');
+      [].slice.call(qq.querySelectorAll('label')).forEach(function(l){l.classList.remove('right','wrong');});
+      [].slice.call(qq.querySelectorAll('input')).forEach(function(inp){inp.disabled=false;inp.checked=false;});});
+    upd();
+  });
+});
+
+onScroll();
+})();
+</script>
+</body>
+</html>
