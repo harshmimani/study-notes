@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gurudutt quiz prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f7,#0f1318);--card:light-dark(#ffffff,#181e26);--bg2:light-dark(#f3f4f7,#1f2733);--bg3:light-dark(#e6e9ef,#2a3442);--ink:light-dark(#10161f,#f1f4f8);--soft:light-dark(#333d4b,#cfd7e2);--mute:light-dark(#5c6878,#98a5b6);--line:light-dark(#dfe3ea,#2d3846);--acc:light-dark(#4338b8,#b0a8ff);--accbg:light-dark(#ecebff,#231f4d);--hero:light-dark(#1b1740,#15112f);--must:light-dark(#c01f45,#ff93a6);--mustbg:light-dark(#fdecef,#3a1620);--should:light-dark(#8f5400,#ffc56b);--shouldbg:light-dark(#fdf3df,#33260d);--skim:light-dark(#566375,#a3b0c0);--skimbg:light-dark(#eceff3,#232d39);--ok:light-dark(#0a7a4e,#62d9a2);--okbg:light-dark(#e3f5ec,#10301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=sepia]{color-scheme:light;--bg:#f1e7d3;--card:#fbf5e6;--bg2:#f1e7d3;--bg3:#e6d9bf;--ink:#2a2317;--soft:#463c2b;--mute:#6f6350;--line:#dccfb3}
+html{font-size:112.5%;scroll-padding-top:4.5rem}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.7 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.wrap{max-width:47rem;margin:0 auto;padding:0 max(4vw,1rem)}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.12;margin:0;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,4vw,1.9rem);line-height:1.2;margin:0 0 .4rem;font-weight:700}
+h3{font-size:1.12rem;line-height:1.35;margin:1.8rem 0 .5rem;font-weight:700}
+p{margin:.6rem 0}a{color:var(--acc);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+.skip{position:absolute;left:-999px;top:0;background:var(--acc);color:var(--card);padding:.5rem 1rem;z-index:50;border:0}.skip:focus{left:.5rem;top:.5rem}
+/* hero */
+header{background:var(--hero);color:#fff;padding:2.2rem 0 1.8rem}
+header .kick{color:#fff;opacity:.8;font-weight:700;margin:0 0 .5rem;font-size:.9rem}
+header p{color:#fff;opacity:.92;max-width:38rem}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.2rem 0 .4rem}
+.stats div{background:rgba(255,255,255,.1);border-radius:.8rem;padding:.7rem .8rem;font-size:.82rem;line-height:1.35}
+.stats b{display:block;font-size:1.9rem;line-height:1;margin-bottom:.25rem}
+.calm{background:rgba(255,255,255,.1);border-left:5px solid #7fe6b4;border-radius:.6rem;padding:.8rem 1rem;margin-top:1rem;max-width:40rem}
+.calm b{color:#9af0c6}
+@media(max-width:640px){.stats{display:none}header{padding:1.4rem 0 1.2rem}}
+/* nav */
+nav{background:var(--card)}
+#bar{height:5px;background:var(--bg3)}#bar i{display:block;height:5px;width:0;background:var(--ok);transition:width .3s}
+nav .wrap{display:flex;flex-direction:column;gap:1px;padding:.8rem .7rem 6rem;max-width:none}
+nav a{text-decoration:none;color:var(--soft);font-size:.92rem;font-weight:700;padding:.5rem .65rem;border-radius:.55rem;display:flex;align-items:center;gap:.6rem;line-height:1.3}
+nav a::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:var(--pc,var(--bg3));flex:none}
+nav a:hover{background:var(--bg2)}
+nav a.on{background:var(--accbg);color:var(--acc)}
+nav a.ok::after{content:"✓";margin-left:auto;color:var(--ok);font-weight:700}
+nav .nh{font-weight:700;font-size:1.05rem;padding:.3rem .65rem .2rem}
+nav .ng{font-size:.78rem;font-weight:700;color:var(--mute);padding:1rem .65rem .25rem}
+.set{padding:.2rem .65rem .4rem;display:grid;gap:.5rem}
+.set .r{display:flex;gap:.35rem;flex-wrap:wrap;align-items:center;font-size:.82rem;color:var(--mute)}
+.set button,.modes button,.fbtn button,.pager button,.top button{background:var(--bg2);border:1px solid var(--line);border-radius:.55rem;min-height:2.5rem;padding:0 .8rem;font-size:.88rem;font-weight:700}
+.set button:hover,.modes button:hover,.fbtn button:hover,.pager button:hover{border-color:var(--acc);color:var(--acc)}
+#q{font:inherit;font-size:1rem;width:100%;min-height:2.6rem;padding:0 .8rem;border-radius:.55rem;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
+#res{display:grid;gap:2px}
+#res button{text-align:left;background:none;border:0;padding:.4rem .5rem;border-radius:.4rem;font-size:.86rem;line-height:1.3}
+#res button:hover{background:var(--bg2)}#res small{display:block;color:var(--mute)}
+.top{display:none}
+body.js nav{position:fixed;left:0;top:0;bottom:0;width:17rem;overflow-y:auto;border-right:1px solid var(--line);z-index:20}
+body.js{padding-left:17rem}
+.back{display:none}
+@media(max-width:1099px){
+ body.js{padding-left:0}
+ body.js nav{transform:translateX(-102%);transition:transform .2s;width:min(20rem,88vw)}
+ body.js.navopen nav{box-shadow:0 0 40px rgba(0,0,0,.3)}
+ body.js.navopen nav{transform:none}
+ body.js.navopen .back{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:15;border:0}
+ body.js .top{display:flex;position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);align-items:center;gap:.6rem;padding:.45rem max(4vw,1rem)}
+ .top #tt{font-weight:700;font-size:.95rem;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .top #pc{font-size:.82rem;color:var(--mute);flex:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* sections */
+main.wrap{padding-block:1.6rem 6rem}
+section{margin:0 0 3rem}
+body.js header[hidden]{display:none}
+.one{font-size:1.1rem;color:var(--soft);max-width:40rem;margin-bottom:1rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:.15rem .7rem;margin-left:.4rem;vertical-align:.3rem;white-space:nowrap}
+.t-must{background:var(--mustbg);color:var(--must)}.t-should{background:var(--shouldbg);color:var(--should)}.t-skim{background:var(--skimbg);color:var(--skim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.9rem;margin:1rem 0}
+.card{background:var(--card);border-radius:1rem;padding:1rem 1.15rem}
+.card h3{margin:0 0 .4rem;font-size:1.02rem}
+.card ul,.card ol{margin:.4rem 0 0;padding-left:1.2rem}.card li{margin:.3rem 0}
+.must{border-left:5px solid var(--must)}.ask{border-left:5px solid var(--acc)}.tip{border-left:5px solid var(--ok)}
+.ask h3{color:var(--acc)}.must h3{color:var(--must)}.tip h3{color:var(--ok)}
+/* modes */
+.modes{display:flex;gap:.4rem;flex-wrap:wrap;margin:1.2rem 0 .4rem;align-items:center}
+.modes span{font-size:.85rem;color:var(--mute);margin-right:.2rem}
+.modes button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.hint{font-size:.88rem;color:var(--mute);margin:.2rem 0 .6rem}
+/* topic map */
+.tmap{display:flex;gap:1.3rem;align-items:center;background:var(--card);border-radius:1rem;padding:1rem 1.15rem;margin:.8rem 0 1rem}
+.troot{flex:none;background:var(--hero);color:#fff;font-weight:700;border-radius:.7rem;padding:.6rem .9rem;max-width:11rem;line-height:1.3;position:relative}
+.troot::after{content:"";position:absolute;right:-1.3rem;top:50%;width:1.3rem;border-top:2px solid var(--mute)}
+.tmap ol{list-style:none;margin:0;padding:0 0 0 1.1rem;border-left:2px solid var(--mute);display:grid;gap:.4rem}
+.tmap li{position:relative}
+.tmap li::before{content:"";position:absolute;left:-1.1rem;top:50%;width:.8rem;border-top:2px solid var(--mute)}
+.tmap li button{background:var(--accbg);color:var(--acc);border:0;border-radius:.5rem;padding:.35rem .7rem;font-weight:700;font-size:.92rem;text-align:left;line-height:1.3}
+.tmap li button:hover{outline:2px solid var(--acc)}
+@media(max-width:560px){.tmap{flex-direction:column;align-items:flex-start;gap:.8rem}.troot{max-width:none}.troot::after{right:auto;left:1.1rem;top:100%;width:0;height:.8rem;border-top:0;border-left:2px solid var(--mute)}.tmap ol{margin-left:1.1rem}}
+/* branch cards */
+.br{background:var(--card);border-radius:1rem;padding:1rem 1.2rem .5rem;margin:.9rem 0;scroll-margin-top:4.5rem}
+.br>h3{margin:0 0 .1rem;font-size:1.18rem;color:var(--acc)}
+.br>.bnt{color:var(--soft);margin:.1rem 0 .5rem}
+.row{display:grid;grid-template-columns:minmax(0,13.5rem) minmax(0,1fr);gap:.15rem 1.2rem;padding:.65rem 0;border-top:1px solid var(--line);scroll-margin-top:5rem}
+.rows>.row:first-child{border-top:0}
+.br>h3+.rows>.row:first-child,.br>.bnt+.rows>.row:first-child{border-top:1px solid var(--line)}
+.term{font-weight:700}
+.def{color:var(--soft)}
+.def ul,.bnt ul,.fa ul{margin:0;padding-left:1.15rem}.def li,.fa li{margin:.1rem 0}
+.row.solo{display:block}.row.solo .term{font-weight:400;color:var(--soft);padding-left:1rem;position:relative}.row.solo .term::before{content:"";position:absolute;left:0;top:.75em;width:.4rem;height:.4rem;border-radius:50%;background:var(--acc)}
+.row.par .term{color:var(--ink)}
+.sub{margin:0 0 .5rem .3rem;padding-left:1rem;border-left:3px solid var(--accbg)}
+.sub .row{grid-template-columns:minmax(0,11.5rem) minmax(0,1fr);padding:.5rem 0}
+.row.flash{background:var(--accbg);border-radius:.5rem;box-shadow:0 0 0 .4rem var(--accbg)}
+@media(max-width:640px){.row,.sub .row{grid-template-columns:minmax(0,1fr)}}
+/* recall */
+[data-mode=recall] .def:not(.shown),[data-mode=recall] .bnt:not(.shown){position:relative;color:transparent;background:var(--bg3);border-radius:.45rem;cursor:pointer;min-height:1.9rem;user-select:none}
+[data-mode=recall] .def:not(.shown) *,[data-mode=recall] .bnt:not(.shown) *{visibility:hidden}
+[data-mode=recall] .def:not(.shown)::after,[data-mode=recall] .bnt:not(.shown)::after{content:"Tap to check";position:absolute;inset:0;display:flex;align-items:center;padding-left:.7rem;color:var(--mute);font-size:.85rem;font-weight:700}
+[data-mode=recall] .def.shown,[data-mode=recall] .bnt.shown{cursor:pointer}
+section:not([data-mode=tree]) .v-tree,section[data-mode=tree] .v-notes,section:not([data-mode=cards]) .fc,section[data-mode=cards] .v-notes{display:none}
+/* full tree */
+.tree{background:var(--card);border-radius:1rem;padding:1rem 1rem 1rem .4rem;margin:.8rem 0;overflow-x:auto}
+.tree ul{list-style:none;margin:0 0 0 .8rem;padding-left:1.2rem;border-left:2px solid var(--line)}
+.tree>ul{border:0;margin:0;padding-left:.4rem}
+.tree li{position:relative;margin:.1rem 0}
+.tree ul ul>li::before{content:"";position:absolute;left:-1.2rem;top:1.05rem;width:.9rem;border-top:2px solid var(--line)}
+.tree summary{cursor:pointer;list-style:none;padding:.25rem .5rem;border-radius:.4rem}
+.tree summary::-webkit-details-marker{display:none}
+.tree summary::before{content:"▸";display:inline-block;width:1.1rem;color:var(--acc)}
+.tree details[open]>summary::before{content:"▾"}
+.tree summary:hover{background:var(--bg2)}
+.tree .leaf{padding:.25rem .5rem .25rem 1.6rem}
+.tree .lb{font-weight:700}.tree .nt{display:block;color:var(--soft);font-size:.92rem;padding-left:1.1rem}.tree .leaf .nt{padding-left:0}
+/* flashcards */
+.fc{background:var(--card);border-radius:1rem;padding:1.1rem 1.2rem;margin:.8rem 0}
+.fcard{min-height:13rem;border:2px solid var(--line);border-radius:1rem;padding:1.2rem;display:flex;flex-direction:column;justify-content:center;cursor:pointer;background:var(--bg2)}
+.fpath{font-size:.82rem;color:var(--mute);font-weight:700;margin-bottom:.4rem}
+.fq{font-size:1.4rem;font-weight:700;line-height:1.3}
+.fa{margin-top:.9rem;padding-top:.9rem;border-top:2px dashed var(--line);color:var(--soft);font-size:1.05rem}
+.fbtn{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.8rem;align-items:center}
+.fbtn .go{background:var(--acc);border-color:var(--acc);color:var(--card);flex:1}
+.fcount{font-size:.85rem;color:var(--mute);margin-left:auto}
+/* flow */
+.flow{display:grid;gap:.5rem;margin:1rem 0}
+.flow a{background:var(--card);border-left:5px solid var(--acc);border-radius:.7rem;padding:.7rem 1rem;text-decoration:none;color:inherit;display:flex;gap:.8rem;align-items:baseline;flex-wrap:wrap;position:relative}
+.flow b{font-size:1.05rem}.flow span{color:var(--mute);font-size:.88rem}
+.flow a:not(:last-child)::after{content:"↓";position:absolute;left:1.2rem;bottom:-1.25rem;color:var(--mute);font-weight:700;z-index:1;font-size:.9rem}
+/* tables */
+.scroll{overflow-x:auto;margin:.8rem 0;border-radius:.8rem;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.5}
+th,td{border-bottom:1px solid var(--line);padding:.6rem .75rem;text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{background:var(--bg3);font-weight:700}
+td.c,th.c{text-align:center}.hot td{background:var(--mustbg);font-weight:700}
+.q2{display:grid;grid-template-columns:auto 1fr 1fr;gap:.5rem;margin:1rem 0;font-size:.9rem;line-height:1.5}
+.q2 .ax{color:var(--mute);font-weight:700;font-size:.8rem;display:flex;align-items:center;justify-content:center;text-align:center;padding:.2rem}
+.q2 .c{border-radius:.9rem;padding:.8rem;background:var(--card)}
+.q2 .c b{display:block;font-size:1rem}.q2 .c i{font-style:normal;color:var(--acc);font-weight:700;display:block}
+.eq{font-weight:700;background:var(--card);border-left:5px solid var(--acc);border-radius:.5rem;padding:.55rem .9rem;margin:.45rem 0;font-size:.98rem;line-height:1.5}
+.sol{background:var(--card);border-radius:.8rem;padding:.7rem 1rem;margin:.6rem 0 0;font-size:.95rem}
+.sol div{padding:.3rem 0;display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:.6rem}
+.sol div+div{border-top:1px solid var(--line)}
+.sol i{font-style:normal;font-weight:700;color:var(--acc)}
+.sol .ans{font-weight:700}.sol .say{color:var(--ok)}
+details.qa{background:var(--card);border-radius:.8rem;padding:.75rem 1rem;margin:.5rem 0}
+details.qa summary{cursor:pointer;font-weight:700}
+details.qa p,details.qa ul{color:var(--soft)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:.6rem 0}
+.steps li{counter-increment:s;position:relative;padding:.4rem 0 .4rem 2.6rem}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.35rem;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--acc);color:var(--card);font-weight:700;display:grid;place-items:center;font-size:.9rem}
+label.done{display:inline-flex;gap:.6rem;align-items:center;margin-top:1.2rem;font-weight:700;color:var(--ok);cursor:pointer;background:var(--okbg);border-radius:999px;padding:.6rem 1.1rem}
+label.done input{width:1.2rem;height:1.2rem;accent-color:var(--ok)}
+small,.mute{color:var(--mute)}
+.note{font-size:.86rem;color:var(--mute);margin:.3rem 0 1rem}
+.tools{display:none}
+/* diagrams */
+.dgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.9rem;margin:1rem 0}
+figure.dg{margin:0;background:var(--card);border-radius:1rem;padding:1rem}
+figure.dg h3{margin:0 0 .5rem;font-size:1.02rem}
+figure.dg svg{display:block;width:100%;height:auto;background:var(--bg2);border-radius:.6rem}
+figure.dg p{font-size:.88rem;color:var(--soft);margin:.5rem 0 0;line-height:1.5}
+.dg text{font:12.5px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--ink)}.dg text.sm{font-size:11px;fill:var(--mute)}.dg text.b{font-weight:700}.dg text.r{fill:var(--must);font-weight:700}
+.bx{fill:var(--card);stroke:var(--ink);stroke-width:1.4}.bx.crit{stroke:var(--must);stroke-width:3}.bx.fill{fill:var(--accbg)}
+.ar,.ln{stroke:var(--ink);stroke-width:1.4;fill:none}.ar.crit{stroke:var(--must);stroke-width:3}.ln.dash{stroke-dasharray:5 4}.ln.red{stroke:var(--must);stroke-width:2.2}.ln.blue{stroke:var(--acc);stroke-width:2.2}.ln.grn{stroke:var(--ok);stroke-width:2.2}
+.ahp{fill:var(--ink)}.bar{fill:var(--acc)}.bar2{fill:var(--ok)}
+.cg{fill:#bfe8cf}.cy{fill:#ffe7a3}.cr{fill:#ffb3bd}.dg text.k{fill:#16264a;font-weight:700}
+.chain{display:flex;flex-wrap:wrap;gap:.4rem .3rem;align-items:center;margin:.4rem 0 .9rem;font-size:.9rem}
+.chain b{flex-basis:100%}
+.chain span{border:1.5px solid var(--ink);border-radius:.5rem;padding:.15rem .6rem;background:var(--card)}
+.chain span+span{position:relative;margin-left:1.1rem}.chain span+span::before{content:"→";position:absolute;left:-1.15rem;top:.1rem;color:var(--mute)}
+/* paper */
+.paper{background:#fffdf3;color:#16264a;border:1px solid #e3dcc4;border-radius:6px;padding:14px 18px 16px 54px;margin:.8rem 0;font:21px/30px Caveat,"Segoe Print","Bradley Hand",cursive;background-image:linear-gradient(90deg,transparent 40px,#f0a3a3 40px,#f0a3a3 42px,transparent 42px),repeating-linear-gradient(#fffdf3 0 29px,#cfdcf2 29px 30px);background-position:0 0,0 14px;box-shadow:0 6px 18px rgba(10,30,60,.10);overflow-x:auto}
+.paper div{min-height:30px}.paper .u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.paper .h{font-weight:700;font-size:23px}
+.paper .box{display:inline-block;border:2px solid #16264a;padding:0 10px;margin:2px 0;line-height:26px}
+.paper .dia{border:2px dashed #7a89a8;color:#5b6a8a;padding:13px 10px;display:inline-block;line-height:30px;margin:2px 0}
+.paper .in{padding-left:22px}
+/* pager */
+.pager{display:none}
+body.js .pager{display:flex;position:fixed;left:17rem;right:0;bottom:0;z-index:9;background:var(--card);border-top:1px solid var(--line);gap:.5rem;padding:.5rem max(4vw,1rem) calc(.5rem + env(safe-area-inset-bottom,0px));justify-content:space-between}
+.pager button{max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pager #nx{background:var(--acc);border-color:var(--acc);color:var(--card);margin-left:auto}
+@media(max-width:1099px){body.js .pager{left:0}}
+footer{padding:0 0 7rem;color:var(--mute);font-size:.82rem}
+@media print{nav,.top,.pager,.modes,.set,label.done,.fc,.v-tree{display:none!important}body.js{padding:0}main>section[hidden],header[hidden]{display:block!important}section{break-inside:avoid-page}}
+.row.nodef{display:block}
+h2:focus{outline:none}
+.tabs{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:.4rem;padding-block:.5rem;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;background:var(--bg2);border:1px solid var(--line);border-radius:.55rem;min-height:2.6rem;padding:0 .9rem;font-size:.92rem;font-weight:700}
+.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.q{padding-bottom:1rem}.q>h3{color:var(--ink);font-size:1.05rem;margin-bottom:.6rem}
+.opt{display:block;width:100%;text-align:left;background:var(--bg2);border:2px solid var(--line);border-radius:.6rem;padding:.6rem .85rem;margin:.4rem 0;min-height:2.8rem;line-height:1.45}
+.opt:not(:disabled):hover{border-color:var(--acc)}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.opt.right{border-color:var(--ok);background:var(--okbg);font-weight:700}
+.opt.right::after{content:" ✓";color:var(--ok)}
+.opt.wrong{border-color:var(--must);background:var(--mustbg)}
+.opt.wrong::after{content:" ✗";color:var(--must)}
+.why{color:var(--soft);font-size:.93rem;margin:.6rem 0 0}
+#score{font-weight:700;color:var(--ink);font-size:1rem}
+main.wrap{padding-bottom:3rem}footer{padding-bottom:3rem}
+</style></head><body>
+<header><div class="wrap">
+  <p class="kick">ADS 6704 Cyber Security · Quiz 3 · Tue 22 Dec</p>
+  <h1>Prof. Gurudutt's quiz: notes and practice</h1>
+  <p>His four sessions in five short blocks, then 96 practice questions with instant answers. Where his slide differs from the textbook, the answer here follows his slide.</p>
+</div></header>
+
+<div class="tabs"><div class="wrap" role="group" aria-label="Sections">
+  <button type="button" data-t="notes" aria-pressed="true">Quick notes</button>
+  <button type="button" data-t="quiz" aria-pressed="false">Practice quiz</button>
+  <button type="button" data-t="short" aria-pressed="false">Short answers</button>
+  <button type="button" data-t="fmea" aria-pressed="false">FMEA drill</button>
+</div></div>
+
+<main class="wrap">
+
+<section id="notes">
+  <h2>Quick notes</h2>
+  <p class="one">Read these once, then go straight to the practice quiz. Come back only to the block you get wrong.</p>
+
+  <article class="br"><h3>1. Risk and risk management</h3><div class="rows">
+    <div class="row"><div class="term">Risk (ISO 31000)</div><div class="def">The effect of uncertainty on objectives. Can be positive or negative.</div></div>
+    <div class="row"><div class="term">Uncertainty</div><div class="def">Deficiency of information about an event, its consequence or likelihood.</div></div>
+    <div class="row"><div class="term">Risk statement</div><div class="def">Cause + probability + consequence. "Customer data leakage caused by defective system changes, resulting in fraud losses of £1 million."</div></div>
+    <div class="row"><div class="term">4-step process</div><div class="def">Identify → assess → response development → response control.</div></div>
+    <div class="row"><div class="term">ISO 31000 process</div><div class="def">Context → identify → analyse → evaluate → treat. Communication &amp; consultation and monitoring &amp; review run alongside. Identify + analyse + evaluate = risk assessment.</div></div>
+    <div class="row"><div class="term">Identification methods</div><div class="def"><ul><li>Evidence-based: checklists, past data</li><li>Team: interviews, brainstorming, Delphi (anonymous expert rounds)</li><li>Scenario analysis</li><li>Statistical: Monte Carlo simulation</li></ul></div></div>
+    <div class="row"><div class="term">Risk breakdown structure</div><div class="def">Technical · external · organisational · project management.</div></div>
+    <div class="row"><div class="term">FMEA</div><div class="def">Risk value = impact × probability × detection. Each 1–5, maximum 125. Harder to detect = higher score. Highest value is treated first.</div></div>
+    <div class="row"><div class="term">5 × 5 matrix</div><div class="def">Probability × impact. 15–25 red (act now), 6–12 yellow (plan, monitor), 1–5 green (accept).</div></div>
+    <div class="row"><div class="term">4 responses</div><div class="def"><ul><li>Mitigate: reduce likelihood or impact</li><li>Avoid: change the plan to eliminate it</li><li>Transfer: insurance, outsourcing, BOOT</li><li>Retain: consciously accept</li></ul></div></div>
+    <div class="row"><div class="term">Contingency plan</div><div class="def">Plan B, used only if the risk happens. Mitigation is Plan A.</div></div>
+    <div class="row"><div class="term">3 broad areas</div><div class="def">Architecture = who. Strategy = what (appetite). Procedure = how.</div></div>
+    <div class="row"><div class="term">ISO 31000 does NOT give</div><div class="def">Detailed instructions, a complete framework or process, templates, how to identify risks, domain-specific advice. It gives principles and guidelines (11 principles).</div></div>
+  </div></article>
+
+  <article class="br"><h3>2. IT risk, ERM and 4A</h3><div class="rows">
+    <div class="row"><div class="term">IT risk</div><div class="def">The business risk associated with the use, ownership, operation, involvement, influence and adoption of IT, including its partners and service providers.</div></div>
+    <div class="row"><div class="term">ERM (COSO)</div><div class="def">A process by the board, management and staff, in strategy setting and across the enterprise, to manage risk within risk appetite and give reasonable assurance on objectives. 8 components, 4 objectives.</div></div>
+    <div class="row"><div class="term">4A</div><div class="def"><ul><li>Availability: run and recover</li><li>Access: right people, right information</li><li>Accuracy: correct, timely, complete</li><li>Agility: change quickly</li></ul></div></div>
+    <div class="row"><div class="term">4A is used for</div><div class="def">Budget allocation, prioritisation, involving the right people.</div></div>
+    <div class="row"><div class="term">3 core disciplines</div><div class="def">Foundation · risk governance process · risk-aware culture.</div></div>
+  </div></article>
+
+  <article class="br"><h3>3. BCP and DRP</h3><div class="rows">
+    <div class="row"><div class="term">BC vs DR</div><div class="def">Business continuity = continuing business functions in an emergency. Disaster recovery = recovering systems, applications and processing. DRP is the IT component of the BCP.</div></div>
+    <div class="row"><div class="term">BCP</div><div class="def">A documented, tested, rehearsed plan, prepared at business level (includes IT).</div></div>
+    <div class="row"><div class="term">RTO</div><div class="def">Maximum permissible outage time. Drives the choice of site.</div></div>
+    <div class="row"><div class="term">RPO</div><div class="def">Furthest point to which data loss is permitted. Drives backup frequency.</div></div>
+    <div class="row"><div class="term">Sites</div><div class="def"><ul><li>Cold: conditioned space, no equipment; cheapest, slowest</li><li>Hot: fully equipped</li><li>Mirrored: identical and live; most expensive</li></ul></div></div>
+    <div class="row"><div class="term">Data recovery</div><div class="def"><ul><li>Backup, RAID</li><li>Remote journaling: transaction logs sent offsite</li><li>Electronic vaulting: automatic offsite transmission of backups</li><li>Replication: excellent RPO</li><li>Clustering: failover, excellent RTO</li></ul></div></div>
+    <div class="row"><div class="term">Cost</div><div class="def">Shorter RTO and RPO cost more.</div></div>
+    <div class="row"><div class="term">Tests</div><div class="def">Tabletop → simulation → full dress rehearsal (most realistic).</div></div>
+    <div class="row"><div class="term">BCP team</div><div class="def">Committee → leader, spokesperson, internal auditor → emergency action, damage assessment &amp; salvage, relocation, IT, admin/security, operations.</div></div>
+    <div class="row"><div class="term">Standards</div><div class="def">ISO 22301, FFIEC, NIST 800, NFPA 1600, SEC, FISMA, FINRA.</div></div>
+    <div class="row"><div class="term">When disaster strikes</div><div class="def">First protect people, environment and assets, then contain the damage.</div></div>
+  </div></article>
+
+  <article class="br"><h3>4. Cyber law</h3><div class="rows">
+    <div class="row"><div class="term">IT Act s.43A</div><div class="def">Compensation when a company fails to protect sensitive personal data.</div></div>
+    <div class="row"><div class="term">s.66C / 66D / 66F</div><div class="def">Identity theft / cheating by personation / cyber terrorism (up to life).</div></div>
+    <div class="row"><div class="term">s.79</div><div class="def">Safe harbour for intermediaries.</div></div>
+    <div class="row"><div class="term">s.85</div><div class="def">Offences by companies: company, directors and responsible managers are liable.</div></div>
+    <div class="row"><div class="term">SPDI Rules 2011</div><div class="def">Rule 3 defines sensitive personal data: password, financial, health, medical records, sexual orientation, biometrics.</div></div>
+    <div class="row"><div class="term">IT Rules 2021</div><div class="def">Grievance Redressal Officer resident in India.</div></div>
+    <div class="row"><div class="term">DPDPA 2023</div><div class="def"><ul><li>Assent 11 Aug 2023; replaced the PDP Bill 2019</li><li>Digital personal data only</li><li>Child = under 18</li><li>Notice in English or 22 languages</li><li>Data Protection Board of India</li><li>His slide: minimum penalty ₹50 crore</li></ul></div></div>
+    <div class="row"><div class="term">GDPR</div><div class="def"><ul><li>Regulation 2016/679; adopted 14 Apr 2016, effective 25 May 2018</li><li>Breach notice in 72 hours</li><li>Up to €20 million or 4% of global turnover</li><li>Right to erasure = right to be forgotten</li></ul></div></div>
+  </div></article>
+
+  <article class="br"><h3>5. ISO 27001, NIST and controls</h3><div class="rows">
+    <div class="row"><div class="term">27001 vs 27002</div><div class="def">27001 = ISMS requirements, certifiable. 27002 = code of practice, not certifiable.</div></div>
+    <div class="row"><div class="term">Evolution</div><div class="def">BS 7799 → ISO 17799 → 27001:2005 (11 domains, 39 objectives, 133 controls on his slide) → 2013 (114 controls) → 2022 (93 controls, 4 themes).</div></div>
+    <div class="row"><div class="term">PDCA</div><div class="def">Plan = establish. Do = implement. Check = monitor and review. Act = improve.</div></div>
+    <div class="row"><div class="term">11 steps</div><div class="def">Objective → management support → scope → policy → risk methodology → risk treatment → policies and procedures → resources and training → monitor → internal audit → management review.</div></div>
+    <div class="row"><div class="term">NIST CSF</div><div class="def">Identify · Protect · Detect · Respond · Recover.</div></div>
+    <div class="row"><div class="term">PR.PT 1–5</div><div class="def">Logs · removable media · least functionality · networks protected · resilience.</div></div>
+    <div class="row"><div class="term">CIA</div><div class="def">Confidentiality (incl. privacy) · integrity (data and system) · availability.</div></div>
+    <div class="row"><div class="term">Access</div><div class="def">Authentication = who you are (password, RFID card, PIN). Authorisation = what you may do (role-based access). Access control = enforcing it.</div></div>
+    <div class="row"><div class="term">Attack surface</div><div class="def">Network · software · human.</div></div>
+    <div class="row"><div class="term">4 pillars</div><div class="def"><ul><li>Architectural integrity</li><li>Access and privilege governance (fail-safe defaults, least privilege)</li><li>Isolation and encapsulation</li><li>User experience and adoption</li></ul></div></div>
+    <div class="row"><div class="term">Basic model</div><div class="def">Owners impose countermeasures to reduce risk; threat agents give rise to threats that increase risk.</div></div>
+  </div></article>
+</section>
+
+<section id="quiz" hidden>
+  <h2>Practice quiz</h2>
+  <p class="one">Tap an answer to see if you're right and why. Options are shuffled every time. Aim for 85% before you sleep.</p>
+  <div class="modes" role="group" aria-label="Topic filter" id="flt"></div>
+  <p class="hint" id="score" aria-live="polite"></p>
+  <div id="qs"></div>
+  <div class="modes"><button type="button" id="again">Retry the ones I got wrong</button><button type="button" id="reset">Start over</button></div>
+</section>
+
+<section id="short" hidden>
+  <h2>Short answers</h2>
+  <p class="one">In case the quiz has a few written questions. Say or write your answer first, then open the model answer.</p>
+  <div id="sa"></div>
+</section>
+
+<section id="fmea" hidden>
+  <h2>FMEA drill</h2>
+  <p class="one">The one calculation most likely in his quiz. Risk value = impact × probability × detection. Work each table on paper, rank the risks, then open the answer.</p>
+  <div id="fm"></div>
+</section>
+
+</main>
+<footer><div class="wrap">Built from your Cyber Security prep file, which was made from his two slide decks. The quiz format isn't stated anywhere in your material, so this assumes multiple choice plus short answers. Questions are my own, based on his slides.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const T={R:'Risk',I:'IT risk and 4A',B:'BCP and DRP',L:'Law',F:'ISO and NIST'};
+const Q=[
+['R','ISO 31000 defines risk as…','The effect of uncertainty on objectives',['The probability of a loss','Threat multiplied by vulnerability','The expected monetary value of an event'],'His definition, from ISO 31000.'],
+['R','According to ISO 31000, risk can be…','Positive or negative',['Only negative','Only positive','Neither; it is neutral'],'A negative risk is a threat; a positive one is an opportunity.'],
+['R','Uncertainty is defined as…','Deficiency of information about an event, its consequence or likelihood',['A loss that has already happened','The failure of a control','A weakness in a system'],'His slide: the state, even partial, of deficiency of information.'],
+['R','A risk statement is made of…','Cause, probability and consequence',['Asset, threat and control','Likelihood, impact and detection','Scope, time and cost'],'Cause + probability + consequence.'],
+['R','In "customer data leakage caused by defective system changes, resulting in fraud losses of £1 million", the £1 million loss is the…','Consequence',['Cause','Probability','Control'],'Defective system changes is the cause; the loss is the consequence.'],
+['R','In the same statement, "defective system changes" is the…','Cause',['Consequence','Probability','Response'],'The cause justifies why the risk exists.'],
+['R','The correct order of his risk management process is…','Identify → assess → response development → response control',['Assess → identify → control → respond','Identify → treat → monitor → report','Context → treat → identify → review'],'Four steps.'],
+['R','The third step of his four-step process is…','Risk response development',['Risk assessment','Risk response control','Risk identification'],'Identify, assess, response development, response control.'],
+['R','In ISO 31000, which three steps together are called risk assessment?','Identification, analysis and evaluation',['Context, identification and treatment','Analysis, treatment and review','Identification, treatment and monitoring'],'Treatment comes after assessment.'],
+['R','Which pair runs alongside every step of the ISO 31000 process?','Communication & consultation, and monitoring & review',['Risk treatment and risk evaluation','Context and identification','Audit and certification'],'They sit on either side of the process diagram.'],
+['R','The first step of the ISO 31000 process is…','Establishing the context',['Risk identification','Risk treatment','Risk analysis'],'Context → identify → analyse → evaluate → treat.'],
+['R','The FMEA risk value is…','Impact × probability × detection',['Likelihood × impact','Asset value × exposure factor','Single loss × yearly rate'],'Three factors, each scored 1–5.'],
+['R','With 1–5 scales, the highest possible FMEA risk value is…','125',['25','15','100'],'5 × 5 × 5.'],
+['R','In FMEA, a high detection score means the risk is…','Hard to detect',['Easy to detect','Low in impact','Unlikely to happen'],'A risk you won\u2019t notice in time is worse, so it scores higher.'],
+['R','Impact 4, probability 5, detection 4. The risk value is…','80',['13','60','100'],'4 × 5 × 4 = 80.'],
+['R','System freezing scores 2, 5, 5 and user backlash scores 4, 3, 3. Which ranks higher?','System freezing, 50 against 36',['User backlash, 36 against 30','They are equal','User backlash, 50 against 36'],'2×5×5 = 50; 4×3×3 = 36.'],
+['R','Interface problems (4, 4, 4) against hardware malfunction (1, 5, 5): the gap is…','39',['28','14','89'],'64 − 25 = 39.'],
+['R','Buying cyber insurance is which response?','Transfer',['Mitigate','Avoid','Retain'],'You pay a premium to pass on the financial impact.'],
+['R','"Changing the project plan to eliminate the risk" is…','Avoid',['Mitigate','Transfer','Retain'],'Avoidance removes the cause.'],
+['R','Patching systems and adding MFA is…','Mitigate',['Avoid','Transfer','Retain'],'It reduces likelihood or impact.'],
+['R','"A conscious decision to accept the risk" is…','Retain',['Transfer','Avoid','Mitigate'],'Retain = accept.'],
+['R','A contingency plan is…','Plan B, carried out if the risk actually occurs',['A plan to avoid the risk','An insurance policy','The risk register'],'Mitigation is Plan A; contingency is Plan B.'],
+['R','Risk architecture answers which question?','Who',['What','How','When'],'Architecture = who, strategy = what, procedure = how.'],
+['R','Risk appetite and philosophy belong to…','Risk strategy',['Risk architecture','Risk procedure','Risk response'],'Strategy = what.'],
+['R','Which does ISO 31000 NOT provide?','Templates',['Principles','Guidelines','A definition of risk'],'It also gives no detailed instructions or domain-specific advice.'],
+['R','The Delphi technique is…','Anonymous rounds of expert opinion until they converge',['A statistical simulation','A risk response','A detection control'],'A systematic team approach to identification.'],
+['R','Monte Carlo simulation is an example of which identification approach?','Statistical',['Evidence-based','Team-based','Scenario analysis'],'It runs many random trials.'],
+['R','The four categories of his risk breakdown structure are…','Technical, external, organisational, project management',['People, process, technology, data','Strategic, operations, reporting, compliance','Identify, protect, detect, respond'],'RBS keeps identification complete.'],
+['R','On the 5 × 5 matrix, a score of 20 is in the…','Red zone: act now',['Yellow zone: plan and monitor','Green zone: accept','Blue zone: transfer'],'15–25 red, 6–12 yellow, 1–5 green.'],
+['R','How many principles does ISO 31000 list?','11',['5','8','14'],'Creates value, integral to processes, part of decision making, and so on.'],
+['I','IT risk is the business risk associated with the use, ownership, operation, involvement, influence and adoption of IT, including…','Its partners and service providers',['Only its hardware','Its competitors','Government agencies'],'His definition.'],
+['I','ERM manages risk to be within the organisation\u2019s…','Risk appetite',['Annual budget','Insurance cover','Audit plan'],'From the COSO definition.'],
+['I','ERM provides what level of assurance on objectives?','Reasonable assurance',['Absolute assurance','No assurance','Legal assurance'],'COSO: reasonable assurance.'],
+['I','COSO ERM has how many components?','8',['4','5','11'],'Internal environment through monitoring.'],
+['I','Which is NOT one of the 4A?','Accountability',['Availability','Accuracy','Agility'],'Availability, access, accuracy, agility.'],
+['I','"Information is correct, timely and complete" is…','Accuracy',['Access','Availability','Agility'],'Accuracy.'],
+['I','"IT can change quickly to support the business" is…','Agility',['Availability','Access','Accuracy'],'Agility.'],
+['I','"Systems keep running and recover quickly from interruptions" is…','Availability',['Agility','Access','Accuracy'],'Availability.'],
+['I','The three core disciplines for managing IT risk are…','Foundation, risk governance process, risk-aware culture',['Architecture, strategy, procedure','Identify, assess, respond','People, process, technology'],'Don\u2019t confuse them with the three broad areas.'],
+['I','The 4A framework helps decisions on…','Budget, prioritisation and involving the right people',['Hiring only','Marketing spend','Tax planning'],'His "applying 4A" slide.'],
+['B','Disaster recovery is…','Recovery of systems, applications and processing capabilities',['Continuation of all business functions','Crisis public relations','An insurance claim'],'DR is the IT recovery part.'],
+['B','The DRP is…','The IT component of the BCP',['A replacement for the BCP','Owned by the marketing team','A legal document for regulators'],'BCP is business-level and includes IT.'],
+['B','RTO means…','Maximum permissible outage time',['Furthest point to which data loss is permitted','Time between backups','Time to detect an incident'],'Recovery time objective.'],
+['B','RPO means…','The furthest point to which data loss is permitted',['Maximum permissible outage time','Time taken to restore servers','Time to notify regulators'],'Recovery point objective.'],
+['B','Backups run every 4 hours. The worst-case data loss is…','4 hours',['0 hours','2 hours','8 hours'],'A failure just before the next backup loses up to 4 hours.'],
+['B','Last backup 01:00, crash 05:00, restored 09:00. Data lost and downtime are…','4 hours and 4 hours',['8 hours and 4 hours','4 hours and 8 hours','0 hours and 4 hours'],'05:00 − 01:00 of data; 09:00 − 05:00 of downtime.'],
+['B','A site with power and cooling but no equipment is…','Cold',['Hot','Mirrored','Warm'],'Cheapest and slowest.'],
+['B','The most expensive recovery site is…','Mirrored',['Cold','Hot','Warm'],'An identical site with live data.'],
+['B','The most realistic DR test is…','Full dress rehearsal',['Tabletop','Simulation','Checklist review'],'Tabletop → simulation → full dress rehearsal.'],
+['B','The first recovery action when disaster strikes is to…','Protect people, environment and assets',['Restore the database','Inform the media','Call the vendors'],'Then contain further damage.'],
+['B','Clustering mainly gives…','High availability, by a second server taking over',['Cheaper backups','Encryption of stored data','Offsite tape storage'],'Excellent RTO.'],
+['B','Electronic vaulting is…','Automatic electronic transmission of backup data offsite',['Storing tapes in a bank vault','Mirroring disks in the same server','Encrypting data at rest'],'His definition.'],
+['B','As RTO gets shorter, the cost of the recovery solution…','Rises',['Falls','Stays the same','Becomes zero'],'The cost curve of RTO and RPO.'],
+['B','Which is NOT part of his BCP team?','Marketing campaign team',['Spokesperson','Relocation team','Damage assessment and salvage team'],'Committee, leader, spokesperson, auditor and six teams.'],
+['B','Which is a BCM standard on his slide?','NFPA 1600',['ISO 9001','PCI DSS','ITIL'],'With ISO 22301, FFIEC, NIST 800, SEC, FISMA, FINRA.'],
+['B','The BCP is prepared at which level?','Business level, including IT',['IT level only','Vendor level','Regulator level'],'It covers all functions.'],
+['B','Remote journaling sends what offsite?','Transaction logs',['Spare servers','Paper records','Staff'],'Logs are transmitted so data can be rebuilt.'],
+['L','IT Act section 43A deals with…','Compensation for failing to protect sensitive personal data',['Cyber terrorism','Identity theft','Safe harbour for intermediaries'],'Negligence in reasonable security practices.'],
+['L','Section 85 of the IT Act covers…','Offences by companies',['Cheating by personation','Privacy violation','Digital signatures'],'The company, directors and responsible managers are liable.'],
+['L','Section 66F covers…','Cyber terrorism',['Identity theft','Offensive messages','Safe harbour'],'Punishable up to life imprisonment.'],
+['L','Section 66C covers…','Identity theft',['Cyber terrorism','Cheating by personation','Offences by companies'],'66D is cheating by personation.'],
+['L','Section 79 gives intermediaries…','Safe harbour',['A licence to operate','Tax relief','Immunity from all laws'],'If they exercise due diligence.'],
+['L','Sensitive personal data is defined in…','Rule 3 of the 2011 Rules',['Section 66 of the IT Act','Article 9 of GDPR','The IT Rules 2021'],'The SPDI Rules under section 43A.'],
+['L','The IT Rules 2021 require intermediaries to appoint a…','Grievance Redressal Officer resident in India',['Data Protection Officer in the EU','Chief Risk Officer','Statutory auditor'],'His slide.'],
+['L','The DPDPA received presidential assent on…','11 August 2023',['25 May 2018','14 April 2016','1 January 2024'],'The other two dates are GDPR\u2019s.'],
+['L','Under the DPDPA, a child is anyone under…','18',['13','16','21'],'Verifiable parental consent is needed.'],
+['L','DPDPA notices can be in English or any of how many languages?','22',['2','10','15'],'The scheduled languages.'],
+['L','His slide gives the DPDPA minimum penalty as…','₹50 crore',['₹5 crore','₹250 crore','₹500 crore'],'His slide says ₹50 crore. The Act itself lists maximums up to ₹250 crore.'],
+['L','The DPDPA applies to…','Digital personal data',['All personal data, including paper','Only financial data','Only data of children'],'Not applying to offline data is one of his criticisms.'],
+['L','The adjudicating body under the DPDPA is the…','Data Protection Board of India',['CERT-In','TRAI','SEBI'],'Data Protection Board.'],
+['L','The DPDPA replaced the…','Personal Data Protection Bill 2019',['IT Act 2000','GDPR','SPDI Rules'],'PDP Bill 2019.'],
+['L','Under GDPR a breach must be notified within…','72 hours',['24 hours','48 hours','7 days'],'72 hours.'],
+['L','The maximum GDPR fine is…','€20 million or 4% of global turnover, whichever is higher',['€2 million or 1% of turnover','€50 million flat','10% of local profit'],'His GDPR slide.'],
+['L','GDPR came into effect on…','25 May 2018',['14 April 2016','11 August 2023','1 January 2020'],'Adopted 14 April 2016, effective 25 May 2018.'],
+['L','The "right to be forgotten" is the right to…','Erasure',['Access','Portability','Object'],'Right to erasure.'],
+['F','Which standard can an organisation be certified against?','ISO 27001',['ISO 27002','ISO 31000','NIST CSF'],'27001 sets the ISMS requirements.'],
+['F','ISO 27002 is…','A code of practice, not for certification',['A certifiable standard','A risk management standard','A privacy law'],'Guidance on controls.'],
+['F','His slide\u2019s ISO 27001:2005 Annex A has…','11 domains, 39 control objectives, 133 controls',['14 domains, 35 objectives, 114 controls','4 themes, 93 controls','5 functions, 23 categories'],'The middle option is 2013; 93 controls is 2022.'],
+['F','ISO 27001:2022 has…','93 controls in 4 themes',['133 controls in 11 domains','114 controls in 14 domains','39 controls in 5 themes'],'Organisational, people, physical, technological.'],
+['F','ISO 27001 grew out of…','BS 7799',['ISO 9001','COBIT','ITIL'],'BS 7799 → ISO 17799 → ISO 27001.'],
+['F','In PDCA, "Check" means…','Monitor and review',['Implement controls','Define scope','Take corrective action'],'Plan, do, check, act.'],
+['F','In PDCA, selecting control objectives happens in…','Plan',['Do','Check','Act'],'Plan = establish the ISMS.'],
+['F','Step 2 of his 11-step ISO 27001 implementation is…','Obtain management support',['Define scope','Internal audit','Risk treatment plan'],'Objective, then management support, then scope.'],
+['F','Step 10 of the 11 steps is…','Internal audit',['Monitor the ISMS','Management review','Develop the policy'],'Step 9 monitor, 10 internal audit, 11 management review.'],
+['F','The NIST CSF functions, in order, are…','Identify, protect, detect, respond, recover',['Plan, do, check, act, improve','Detect, identify, protect, recover, respond','Prevent, detect, correct, deter, recover'],'Five functions.'],
+['F','PR.PT (protective technology) sits under which function?','Protect',['Identify','Detect','Recover'],'PR = protect.'],
+['F','"Least functionality" means…','Systems provide only essential capabilities',['Users get the fewest passwords','The cheapest tool is chosen','Logs are kept as short as possible'],'PR.PT-3.'],
+['F','Authentication is…','Verifying that someone is who they claim to be',['Deciding what a user may do','Logging every access attempt','Encrypting a message'],'Password, RFID card, PIN.'],
+['F','Role-based access is an example of…','Authorisation',['Authentication','Encryption','Detection'],'RFID card, PIN and password are authentication.'],
+['F','The three categories of attack surface are…','Network, software, human',['Physical, logical, legal','Internal, external, partner','Data, device, cloud'],'Human = social engineering.'],
+['F','Fail-safe defaults and least privilege belong to which pillar?','Access and privilege governance',['Architectural integrity','Isolation and encapsulation','User experience and adoption'],'Pillar 2.'],
+['F','"Track who\u2019s who" is one of the…','10 essential practices',['4 design pillars','NIST tiers','PR.PT controls'],'Practice 10.'],
+['F','In his bank FMEA, which risk scored 80?','Information security',['Hardware and software installation','Regulatory compliance','ATM and DBMS software'],'4 × 5 × 4 = 80.'],
+['F','In the basic security model, owners impose countermeasures to reduce…','Risk',['Assets','Threat agents','Value'],'Threat agents give rise to threats that increase risk.'],
+['F','Integrity means information is…','Changed only in a specified and authorised manner',['Never disclosed to anyone','Always available on demand','Stored in encrypted form'],'Data integrity plus system integrity.'],
+['F','On his slide, confidentiality covers data confidentiality and…','Privacy',['Availability','Accountability','Auditability'],'Individuals control what is collected and stored.']
+];
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let flt='All',wrong=new Set(),right=new Set(),only=null;
+const draw=()=>{const list=Q.map((q,i)=>i).filter(i=>(flt==='All'||Q[i][0]===flt)&&(!only||only.has(i)));
+  $('#qs').innerHTML=list.map((i,n)=>{const q=Q[i];return `<article class="br q" data-i="${i}"><h3>${n+1}. ${esc(q[1])}</h3>${mix([q[2],...q[3]]).map(o=>`<button type="button" class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}<p class="why" hidden></p></article>`}).join('')||'<p>Nothing left here. Well done.</p>';
+  score()};
+const score=()=>{const shown=$$('#qs .q').length,done=$$('#qs .q.done').length,ok=$$('#qs .q.ok').length;
+  $('#score').textContent=done?`${ok} right out of ${done} answered (${Math.round(100*ok/done)}%). ${shown-done} to go.`:`${shown} questions.`};
+$('#flt').innerHTML='<span>Topic</span>'+['All',...Object.keys(T)].map(k=>`<button type="button" data-flt="${k}" aria-pressed="${k==='All'}">${k==='All'?'All':T[k]}</button>`).join('');
+const SA=[
+['Define risk as per ISO 31000 and write a risk statement for a bank that stores customer data unencrypted.','Risk is the effect of uncertainty on objectives; it can be positive or negative. Statement: "Because customer data is stored unencrypted (cause), there is a high chance of a data leak (probability), leading to regulatory fines and loss of customer trust (consequence)."'],
+['List the four steps of the risk management process.','1. Risk identification. 2. Risk assessment. 3. Risk response development. 4. Risk response control.'],
+['Name the four risk responses with one IT example each.','Mitigate: patching, MFA. Avoid: don\u2019t store card data. Transfer: cyber insurance or outsourcing. Retain: accept a small risk, with a contingency plan.'],
+['Differentiate mitigation from contingency.','Mitigation is proactive: it reduces likelihood or impact before the event (Plan A). Contingency is reactive: Plan B, carried out only if the risk occurs.'],
+['What are the 4A of IT risk?','Availability: systems run and recover. Access: the right people get the right information. Accuracy: information is correct, timely and complete. Agility: IT can change quickly.'],
+['Differentiate BCP and DRP.','BCP keeps the whole business running in an emergency; it is prepared at business level and includes IT. DRP recovers systems, applications and data; it is the IT component of the BCP.'],
+['Differentiate RTO and RPO.','RTO is the maximum permissible outage time and drives the choice of recovery site. RPO is the furthest point to which data loss is permitted and drives backup frequency.'],
+['Compare cold, hot and mirrored sites.','Cold: conditioned space with no equipment; cheapest and slowest. Hot: fully equipped; fast and costly. Mirrored: identical and running live; near-zero recovery and the most expensive.'],
+['What does section 43A of the IT Act say?','A body corporate that is negligent in maintaining reasonable security practices for sensitive personal data, causing wrongful loss or gain, must pay compensation to the person affected.'],
+['Give three differences between the DPDPA and GDPR.','DPDPA covers digital data only; GDPR covers digital and paper. A child is under 18 in DPDPA and under 16 in GDPR. GDPR sets a 72-hour breach deadline and fines up to €20 million or 4% of turnover.'],
+['Differentiate ISO 27001 and ISO 27002.','27001 specifies the requirements for an information security management system and is certifiable. 27002 is a code of practice giving guidance on controls and is not certifiable.'],
+['Explain PDCA for an ISMS.','Plan: establish the ISMS (scope, policy, risk assessment, select controls). Do: implement and operate. Check: monitor, review, internal audit. Act: maintain and improve with corrective actions.'],
+['Name the five NIST CSF functions.','Identify, protect, detect, respond, recover.'],
+['Differentiate authentication, authorisation and access control.','Authentication verifies who you are (password, card, PIN). Authorisation decides what you may do (role-based access). Access control enforces it and logs attempts.']
+];
+$('#sa').innerHTML=SA.map(([q,a],i)=>`<details class="qa"><summary>${i+1}. ${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+const FM=[
+['His session 1 form',[['Interface problems',4,4,4],['System freezing',2,5,5],['User backlash',4,3,3],['Hardware malfunctioning',1,5,5]]],
+['His session 4 bank rollout',[['Hardware and software installation',5,4,3],['Software: ATM, DBMS, internet banking',5,3,4],['Information security',5,4,4],['Regulatory compliance',4,3,4]]],
+['Fresh practice: hospital records system',[['Ransomware attack',5,3,4],['Staff resistance to the new system',3,4,2],['Vendor delay',2,4,1],['Data entered wrongly',4,3,5]]],
+['Fresh practice: online store',[['Payment gateway outage',5,2,1],['Customer data leak',5,3,5],['Peak-season server overload',4,4,2],['Fake reviews',2,5,4]]]
+];
+$('#fm').innerHTML=FM.map(([t,rs])=>{const v=rs.map(r=>r[1]*r[2]*r[3]),rk=v.map(x=>1+v.filter(y=>y>x).length);
+  const tab=a=>`<div class="scroll"><table><tr><th>Risk</th><th class="c">Impact</th><th class="c">Probability</th><th class="c">Detection</th>${a?'<th class="c">Risk value</th><th class="c">Rank</th>':''}</tr>${rs.map((r,i)=>`<tr${a&&rk[i]===1?' class="hot"':''}><td>${esc(r[0])}</td><td class="c">${r[1]}</td><td class="c">${r[2]}</td><td class="c">${r[3]}</td>${a?`<td class="c">${v[i]}</td><td class="c">${rk[i]}</td>`:''}</tr>`).join('')}</table></div>`;
+  return `<h3>${esc(t)}</h3>${tab(0)}<details class="qa"><summary>Show the answer</summary>${tab(1)}</details>`}).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t){$$('main>section').forEach(s=>s.hidden=s.id!==b.dataset.t);$$('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));scrollTo(0,0);return}
+  if(b.dataset.flt){flt=b.dataset.flt;only=null;$$('#flt button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();return}
+  if(b.id==='again'){only=new Set(wrong);wrong=new Set();draw();$('#quiz').scrollIntoView();return}
+  if(b.id==='reset'){only=null;wrong=new Set();draw();$('#quiz').scrollIntoView();return}
+  if(b.classList.contains('opt')){const q=b.closest('.q');if(q.classList.contains('done'))return;const i=+q.dataset.i,ok=b.dataset.o===Q[i][2];
+    q.classList.add('done');if(ok)q.classList.add('ok');else wrong.add(i);
+    $$('.opt',q).forEach(o=>{o.disabled=true;if(o.dataset.o===Q[i][2])o.classList.add('right')});if(!ok)b.classList.add('wrong');
+    const w=$('.why',q);w.hidden=false;w.textContent=(ok?'Right. ':'Not quite. ')+Q[i][4];score()}
+});
+draw();
+}
+</script>
+</body></html>

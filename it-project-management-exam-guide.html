@@ -1,0 +1,1276 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IT Project Management exam guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f7,#0f1318);--card:light-dark(#ffffff,#181e26);--bg2:light-dark(#f3f4f7,#1f2733);--bg3:light-dark(#e6e9ef,#2a3442);--ink:light-dark(#10161f,#f1f4f8);--soft:light-dark(#333d4b,#cfd7e2);--mute:light-dark(#5c6878,#98a5b6);--line:light-dark(#dfe3ea,#2d3846);--acc:light-dark(#1250c4,#8dbcff);--accbg:light-dark(#e6efff,#182b4f);--hero:light-dark(#0c2344,#0b1c36);--must:light-dark(#c01f45,#ff93a6);--mustbg:light-dark(#fdecef,#3a1620);--should:light-dark(#8f5400,#ffc56b);--shouldbg:light-dark(#fdf3df,#33260d);--skim:light-dark(#566375,#a3b0c0);--skimbg:light-dark(#eceff3,#232d39);--ok:light-dark(#0a7a4e,#62d9a2);--okbg:light-dark(#e3f5ec,#10301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=sepia]{color-scheme:light;--bg:#f1e7d3;--card:#fbf5e6;--bg2:#f1e7d3;--bg3:#e6d9bf;--ink:#2a2317;--soft:#463c2b;--mute:#6f6350;--line:#dccfb3}
+html{font-size:112.5%;scroll-padding-top:4.5rem}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.7 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.wrap{max-width:47rem;margin:0 auto;padding:0 max(4vw,1rem)}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.12;margin:0;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,4vw,1.9rem);line-height:1.2;margin:0 0 .4rem;font-weight:700}
+h3{font-size:1.12rem;line-height:1.35;margin:1.8rem 0 .5rem;font-weight:700}
+p{margin:.6rem 0}a{color:var(--acc);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+.skip{position:absolute;left:-999px;top:0;background:var(--acc);color:var(--card);padding:.5rem 1rem;z-index:50;border:0}.skip:focus{left:.5rem;top:.5rem}
+/* hero */
+header{background:var(--hero);color:#fff;padding:2.2rem 0 1.8rem}
+header .kick{color:#fff;opacity:.8;font-weight:700;margin:0 0 .5rem;font-size:.9rem}
+header p{color:#fff;opacity:.92;max-width:38rem}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.2rem 0 .4rem}
+.stats div{background:rgba(255,255,255,.1);border-radius:.8rem;padding:.7rem .8rem;font-size:.82rem;line-height:1.35}
+.stats b{display:block;font-size:1.9rem;line-height:1;margin-bottom:.25rem}
+.calm{background:rgba(255,255,255,.1);border-left:5px solid #7fe6b4;border-radius:.6rem;padding:.8rem 1rem;margin-top:1rem;max-width:40rem}
+.calm b{color:#9af0c6}
+@media(max-width:640px){.stats{display:none}header{padding:1.4rem 0 1.2rem}}
+/* nav */
+nav{background:var(--card)}
+#bar{height:5px;background:var(--bg3)}#bar i{display:block;height:5px;width:0;background:var(--ok);transition:width .3s}
+nav .wrap{display:flex;flex-direction:column;gap:1px;padding:.8rem .7rem 6rem;max-width:none}
+nav a{text-decoration:none;color:var(--soft);font-size:.92rem;font-weight:700;padding:.5rem .65rem;border-radius:.55rem;display:flex;align-items:center;gap:.6rem;line-height:1.3}
+nav a::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:var(--pc,var(--bg3));flex:none}
+nav a:hover{background:var(--bg2)}
+nav a.on{background:var(--accbg);color:var(--acc)}
+nav a.ok::after{content:"✓";margin-left:auto;color:var(--ok);font-weight:700}
+nav .nh{font-weight:700;font-size:1.05rem;padding:.3rem .65rem .2rem}
+nav .ng{font-size:.78rem;font-weight:700;color:var(--mute);padding:1rem .65rem .25rem}
+.set{padding:.2rem .65rem .4rem;display:grid;gap:.5rem}
+.set .r{display:flex;gap:.35rem;flex-wrap:wrap;align-items:center;font-size:.82rem;color:var(--mute)}
+.set button,.modes button,.fbtn button,.pager button,.top button{background:var(--bg2);border:1px solid var(--line);border-radius:.55rem;min-height:2.5rem;padding:0 .8rem;font-size:.88rem;font-weight:700}
+.set button:hover,.modes button:hover,.fbtn button:hover,.pager button:hover{border-color:var(--acc);color:var(--acc)}
+#q{font:inherit;font-size:1rem;width:100%;min-height:2.6rem;padding:0 .8rem;border-radius:.55rem;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
+#res{display:grid;gap:2px}
+#res button{text-align:left;background:none;border:0;padding:.4rem .5rem;border-radius:.4rem;font-size:.86rem;line-height:1.3}
+#res button:hover{background:var(--bg2)}#res small{display:block;color:var(--mute)}
+.top{display:none}
+body.js nav{position:fixed;left:0;top:0;bottom:0;width:17rem;overflow-y:auto;border-right:1px solid var(--line);z-index:20}
+body.js{padding-left:17rem}
+.back{display:none}
+@media(max-width:1099px){
+ body.js{padding-left:0}
+ body.js nav{transform:translateX(-102%);transition:transform .2s;width:min(20rem,88vw)}
+ body.js.navopen nav{box-shadow:0 0 40px rgba(0,0,0,.3)}
+ body.js.navopen nav{transform:none}
+ body.js.navopen .back{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:15;border:0}
+ body.js .top{display:flex;position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);align-items:center;gap:.6rem;padding:.45rem max(4vw,1rem)}
+ .top #tt{font-weight:700;font-size:.95rem;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .top #pc{font-size:.82rem;color:var(--mute);flex:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* sections */
+main.wrap{padding-block:1.6rem 6rem}
+section{margin:0 0 3rem}
+body.js header[hidden]{display:none}
+.one{font-size:1.1rem;color:var(--soft);max-width:40rem;margin-bottom:1rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:.15rem .7rem;margin-left:.4rem;vertical-align:.3rem;white-space:nowrap}
+.t-must{background:var(--mustbg);color:var(--must)}.t-should{background:var(--shouldbg);color:var(--should)}.t-skim{background:var(--skimbg);color:var(--skim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.9rem;margin:1rem 0}
+.card{background:var(--card);border-radius:1rem;padding:1rem 1.15rem}
+.card h3{margin:0 0 .4rem;font-size:1.02rem}
+.card ul,.card ol{margin:.4rem 0 0;padding-left:1.2rem}.card li{margin:.3rem 0}
+.must{border-left:5px solid var(--must)}.ask{border-left:5px solid var(--acc)}.tip{border-left:5px solid var(--ok)}
+.ask h3{color:var(--acc)}.must h3{color:var(--must)}.tip h3{color:var(--ok)}
+/* modes */
+.modes{display:flex;gap:.4rem;flex-wrap:wrap;margin:1.2rem 0 .4rem;align-items:center}
+.modes span{font-size:.85rem;color:var(--mute);margin-right:.2rem}
+.modes button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.hint{font-size:.88rem;color:var(--mute);margin:.2rem 0 .6rem}
+/* topic map */
+.tmap{display:flex;gap:1.3rem;align-items:center;background:var(--card);border-radius:1rem;padding:1rem 1.15rem;margin:.8rem 0 1rem}
+.troot{flex:none;background:var(--hero);color:#fff;font-weight:700;border-radius:.7rem;padding:.6rem .9rem;max-width:11rem;line-height:1.3;position:relative}
+.troot::after{content:"";position:absolute;right:-1.3rem;top:50%;width:1.3rem;border-top:2px solid var(--mute)}
+.tmap ol{list-style:none;margin:0;padding:0 0 0 1.1rem;border-left:2px solid var(--mute);display:grid;gap:.4rem}
+.tmap li{position:relative}
+.tmap li::before{content:"";position:absolute;left:-1.1rem;top:50%;width:.8rem;border-top:2px solid var(--mute)}
+.tmap li button{background:var(--accbg);color:var(--acc);border:0;border-radius:.5rem;padding:.35rem .7rem;font-weight:700;font-size:.92rem;text-align:left;line-height:1.3}
+.tmap li button:hover{outline:2px solid var(--acc)}
+@media(max-width:560px){.tmap{flex-direction:column;align-items:flex-start;gap:.8rem}.troot{max-width:none}.troot::after{right:auto;left:1.1rem;top:100%;width:0;height:.8rem;border-top:0;border-left:2px solid var(--mute)}.tmap ol{margin-left:1.1rem}}
+/* branch cards */
+.br{background:var(--card);border-radius:1rem;padding:1rem 1.2rem .5rem;margin:.9rem 0;scroll-margin-top:4.5rem}
+.br>h3{margin:0 0 .1rem;font-size:1.18rem;color:var(--acc)}
+.br>.bnt{color:var(--soft);margin:.1rem 0 .5rem}
+.row{display:grid;grid-template-columns:minmax(0,13.5rem) minmax(0,1fr);gap:.15rem 1.2rem;padding:.65rem 0;border-top:1px solid var(--line);scroll-margin-top:5rem}
+.rows>.row:first-child{border-top:0}
+.br>h3+.rows>.row:first-child,.br>.bnt+.rows>.row:first-child{border-top:1px solid var(--line)}
+.term{font-weight:700}
+.def{color:var(--soft)}
+.def ul,.bnt ul,.fa ul{margin:0;padding-left:1.15rem}.def li,.fa li{margin:.1rem 0}
+.row.solo{display:block}.row.solo .term{font-weight:400;color:var(--soft);padding-left:1rem;position:relative}.row.solo .term::before{content:"";position:absolute;left:0;top:.75em;width:.4rem;height:.4rem;border-radius:50%;background:var(--acc)}
+.row.par .term{color:var(--ink)}
+.sub{margin:0 0 .5rem .3rem;padding-left:1rem;border-left:3px solid var(--accbg)}
+.sub .row{grid-template-columns:minmax(0,11.5rem) minmax(0,1fr);padding:.5rem 0}
+.row.flash{background:var(--accbg);border-radius:.5rem;box-shadow:0 0 0 .4rem var(--accbg)}
+@media(max-width:640px){.row,.sub .row{grid-template-columns:minmax(0,1fr)}}
+/* recall */
+[data-mode=recall] .def:not(.shown),[data-mode=recall] .bnt:not(.shown){position:relative;color:transparent;background:var(--bg3);border-radius:.45rem;cursor:pointer;min-height:1.9rem;user-select:none}
+[data-mode=recall] .def:not(.shown) *,[data-mode=recall] .bnt:not(.shown) *{visibility:hidden}
+[data-mode=recall] .def:not(.shown)::after,[data-mode=recall] .bnt:not(.shown)::after{content:"Tap to check";position:absolute;inset:0;display:flex;align-items:center;padding-left:.7rem;color:var(--mute);font-size:.85rem;font-weight:700}
+[data-mode=recall] .def.shown,[data-mode=recall] .bnt.shown{cursor:pointer}
+section:not([data-mode=tree]) .v-tree,section[data-mode=tree] .v-notes,section:not([data-mode=cards]) .fc,section[data-mode=cards] .v-notes{display:none}
+/* full tree */
+.tree{background:var(--card);border-radius:1rem;padding:1rem 1rem 1rem .4rem;margin:.8rem 0;overflow-x:auto}
+.tree ul{list-style:none;margin:0 0 0 .8rem;padding-left:1.2rem;border-left:2px solid var(--line)}
+.tree>ul{border:0;margin:0;padding-left:.4rem}
+.tree li{position:relative;margin:.1rem 0}
+.tree ul ul>li::before{content:"";position:absolute;left:-1.2rem;top:1.05rem;width:.9rem;border-top:2px solid var(--line)}
+.tree summary{cursor:pointer;list-style:none;padding:.25rem .5rem;border-radius:.4rem}
+.tree summary::-webkit-details-marker{display:none}
+.tree summary::before{content:"▸";display:inline-block;width:1.1rem;color:var(--acc)}
+.tree details[open]>summary::before{content:"▾"}
+.tree summary:hover{background:var(--bg2)}
+.tree .leaf{padding:.25rem .5rem .25rem 1.6rem}
+.tree .lb{font-weight:700}.tree .nt{display:block;color:var(--soft);font-size:.92rem;padding-left:1.1rem}.tree .leaf .nt{padding-left:0}
+/* flashcards */
+.fc{background:var(--card);border-radius:1rem;padding:1.1rem 1.2rem;margin:.8rem 0}
+.fcard{min-height:13rem;border:2px solid var(--line);border-radius:1rem;padding:1.2rem;display:flex;flex-direction:column;justify-content:center;cursor:pointer;background:var(--bg2)}
+.fpath{font-size:.82rem;color:var(--mute);font-weight:700;margin-bottom:.4rem}
+.fq{font-size:1.4rem;font-weight:700;line-height:1.3}
+.fa{margin-top:.9rem;padding-top:.9rem;border-top:2px dashed var(--line);color:var(--soft);font-size:1.05rem}
+.fbtn{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.8rem;align-items:center}
+.fbtn .go{background:var(--acc);border-color:var(--acc);color:var(--card);flex:1}
+.fcount{font-size:.85rem;color:var(--mute);margin-left:auto}
+/* flow */
+.flow{display:grid;gap:.5rem;margin:1rem 0}
+.flow a{background:var(--card);border-left:5px solid var(--acc);border-radius:.7rem;padding:.7rem 1rem;text-decoration:none;color:inherit;display:flex;gap:.8rem;align-items:baseline;flex-wrap:wrap;position:relative}
+.flow b{font-size:1.05rem}.flow span{color:var(--mute);font-size:.88rem}
+.flow a:not(:last-child)::after{content:"↓";position:absolute;left:1.2rem;bottom:-1.25rem;color:var(--mute);font-weight:700;z-index:1;font-size:.9rem}
+/* tables */
+.scroll{overflow-x:auto;margin:.8rem 0;border-radius:.8rem;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.5}
+th,td{border-bottom:1px solid var(--line);padding:.6rem .75rem;text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{background:var(--bg3);font-weight:700}
+td.c,th.c{text-align:center}.hot td{background:var(--mustbg);font-weight:700}
+.q2{display:grid;grid-template-columns:auto 1fr 1fr;gap:.5rem;margin:1rem 0;font-size:.9rem;line-height:1.5}
+.q2 .ax{color:var(--mute);font-weight:700;font-size:.8rem;display:flex;align-items:center;justify-content:center;text-align:center;padding:.2rem}
+.q2 .c{border-radius:.9rem;padding:.8rem;background:var(--card)}
+.q2 .c b{display:block;font-size:1rem}.q2 .c i{font-style:normal;color:var(--acc);font-weight:700;display:block}
+.eq{font-weight:700;background:var(--card);border-left:5px solid var(--acc);border-radius:.5rem;padding:.55rem .9rem;margin:.45rem 0;font-size:.98rem;line-height:1.5}
+.sol{background:var(--card);border-radius:.8rem;padding:.7rem 1rem;margin:.6rem 0 0;font-size:.95rem}
+.sol div{padding:.3rem 0;display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:.6rem}
+.sol div+div{border-top:1px solid var(--line)}
+.sol i{font-style:normal;font-weight:700;color:var(--acc)}
+.sol .ans{font-weight:700}.sol .say{color:var(--ok)}
+details.qa{background:var(--card);border-radius:.8rem;padding:.75rem 1rem;margin:.5rem 0}
+details.qa summary{cursor:pointer;font-weight:700}
+details.qa p,details.qa ul{color:var(--soft)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:.6rem 0}
+.steps li{counter-increment:s;position:relative;padding:.4rem 0 .4rem 2.6rem}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.35rem;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--acc);color:var(--card);font-weight:700;display:grid;place-items:center;font-size:.9rem}
+label.done{display:inline-flex;gap:.6rem;align-items:center;margin-top:1.2rem;font-weight:700;color:var(--ok);cursor:pointer;background:var(--okbg);border-radius:999px;padding:.6rem 1.1rem}
+label.done input{width:1.2rem;height:1.2rem;accent-color:var(--ok)}
+small,.mute{color:var(--mute)}
+.note{font-size:.86rem;color:var(--mute);margin:.3rem 0 1rem}
+.tools{display:none}
+/* diagrams */
+.dgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.9rem;margin:1rem 0}
+figure.dg{margin:0;background:var(--card);border-radius:1rem;padding:1rem}
+figure.dg h3{margin:0 0 .5rem;font-size:1.02rem}
+figure.dg svg{display:block;width:100%;height:auto;background:var(--bg2);border-radius:.6rem}
+figure.dg p{font-size:.88rem;color:var(--soft);margin:.5rem 0 0;line-height:1.5}
+.dg text{font:12.5px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--ink)}.dg text.sm{font-size:11px;fill:var(--mute)}.dg text.b{font-weight:700}.dg text.r{fill:var(--must);font-weight:700}
+.bx{fill:var(--card);stroke:var(--ink);stroke-width:1.4}.bx.crit{stroke:var(--must);stroke-width:3}.bx.fill{fill:var(--accbg)}
+.ar,.ln{stroke:var(--ink);stroke-width:1.4;fill:none}.ar.crit{stroke:var(--must);stroke-width:3}.ln.dash{stroke-dasharray:5 4}.ln.red{stroke:var(--must);stroke-width:2.2}.ln.blue{stroke:var(--acc);stroke-width:2.2}.ln.grn{stroke:var(--ok);stroke-width:2.2}
+.ahp{fill:var(--ink)}.bar{fill:var(--acc)}.bar2{fill:var(--ok)}
+.cg{fill:#bfe8cf}.cy{fill:#ffe7a3}.cr{fill:#ffb3bd}.dg text.k{fill:#16264a;font-weight:700}
+.chain{display:flex;flex-wrap:wrap;gap:.4rem .3rem;align-items:center;margin:.4rem 0 .9rem;font-size:.9rem}
+.chain b{flex-basis:100%}
+.chain span{border:1.5px solid var(--ink);border-radius:.5rem;padding:.15rem .6rem;background:var(--card)}
+.chain span+span{position:relative;margin-left:1.1rem}.chain span+span::before{content:"→";position:absolute;left:-1.15rem;top:.1rem;color:var(--mute)}
+/* paper */
+.paper{background:#fffdf3;color:#16264a;border:1px solid #e3dcc4;border-radius:6px;padding:14px 18px 16px 54px;margin:.8rem 0;font:21px/30px Caveat,"Segoe Print","Bradley Hand",cursive;background-image:linear-gradient(90deg,transparent 40px,#f0a3a3 40px,#f0a3a3 42px,transparent 42px),repeating-linear-gradient(#fffdf3 0 29px,#cfdcf2 29px 30px);background-position:0 0,0 14px;box-shadow:0 6px 18px rgba(10,30,60,.10);overflow-x:auto}
+.paper div{min-height:30px}.paper .u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.paper .h{font-weight:700;font-size:23px}
+.paper .box{display:inline-block;border:2px solid #16264a;padding:0 10px;margin:2px 0;line-height:26px}
+.paper .dia{border:2px dashed #7a89a8;color:#5b6a8a;padding:13px 10px;display:inline-block;line-height:30px;margin:2px 0}
+.paper .in{padding-left:22px}
+/* pager */
+.pager{display:none}
+body.js .pager{display:flex;position:fixed;left:17rem;right:0;bottom:0;z-index:9;background:var(--card);border-top:1px solid var(--line);gap:.5rem;padding:.5rem max(4vw,1rem) calc(.5rem + env(safe-area-inset-bottom,0px));justify-content:space-between}
+.pager button{max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pager #nx{background:var(--acc);border-color:var(--acc);color:var(--card);margin-left:auto}
+@media(max-width:1099px){body.js .pager{left:0}}
+footer{padding:0 0 7rem;color:var(--mute);font-size:.82rem}
+@media print{nav,.top,.pager,.modes,.set,label.done,.fc,.v-tree{display:none!important}body.js{padding:0}main>section[hidden],header[hidden]{display:block!important}section{break-inside:avoid-page}}
+.row.nodef{display:block}
+h2:focus{outline:none}
+</style></head><body>
+
+<header><div class="wrap">
+  <p class="kick">ADS 6604 · End-term · closed book · 120 minutes · 50% of the grade</p>
+  <h1>IT Project Management, the whole subject in order</h1>
+  <p>Everything from your slides and the course outline, organised by topic: what to learn, how it connects, what to draw, how to solve the numericals and how to write it on paper.</p>
+  <div class="stats">
+    <div><b>5</b>questions tell the whole story</div>
+    <div><b>10</b>knowledge areas, one pattern</div>
+    <div><b>10</b>numerical types, all worked</div>
+    <div><b>18</b>diagrams you can copy</div>
+  </div>
+  <div class="calm"><b>Read this first.</b> The subject looks huge because it's 500 slides. Every knowledge area repeats the same pattern (plan it, do it, control it), so once you learn one, the other nine are the same shape with different words. An MBA exam marks structure and application: define it, draw the framework, apply it to the case, recommend. You can do that.</div>
+</div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahp" d="M0 0L10 5L0 10z"/></marker></defs></svg>
+
+<nav><div id="bar"><i></i></div><div class="wrap">
+  <span class="nh">Exam guide</span>
+  <a href="#plan">What to learn</a><a href="#map">Master tree</a><a href="#found">Foundations</a><a href="#case">Business case</a><a href="#model">Choosing the model</a><a href="#pg">Process groups</a><a href="#integ">Integration</a><a href="#scope">Scope</a><a href="#time">Time</a><a href="#cost">Cost</a><a href="#quality">Quality</a><a href="#hr">Resources</a><a href="#comms">Communications</a><a href="#risk">Risk</a><a href="#proc">Procurement</a><a href="#stake">Stakeholders</a><a href="#change">Change</a><a href="#num">Numericals</a><a href="#draw">Diagrams to draw</a><a href="#paper">Writing on paper</a><a href="#test">Self-test</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="plan">
+  <h2>What to learn, and in what order</h2>
+  <p class="one">The outline says the end-term tests two outcomes only: <b>CO1</b> (scope, time, resource and communication management) and <b>CO2</b> (choosing the right project management model for a situation). So not everything is equal.</p>
+  <div class="grid">
+    <div class="card must"><h3>Must know cold</h3><ul><li>Choosing the model: 4 quadrants, the 5 models, Scrum</li><li>Scope: 6 processes, WBS, creep / grope / leap, change control</li><li>Time: estimating, PERT, critical path, crashing vs fast tracking</li><li>Resources: RACI, loading, leveling, Brooks' law</li><li>Communications: the plan, channels formula</li><li>Every numerical type</li></ul></div>
+    <div class="card" style="border-left:5px solid var(--should)"><h3 style="color:var(--should)">Should know well</h3><ul><li>Foundations: project, triple constraint, life cycles</li><li>5 process groups and the knowledge-area grid</li><li>Cost: estimate types, earned value, portfolio</li><li>Quality: QA vs QC, cost of quality, CMMI</li><li>MOV and the business case</li><li>Integration: charter, change control</li></ul></div>
+    <div class="card" style="border-left:5px solid var(--skim)"><h3 style="color:var(--skim)">Skim the lists</h3><ul><li>Risk: 6 processes, 4 strategies, P × I</li><li>Procurement: make or buy, RFP vs RFQ</li><li>Stakeholders: power/interest grid</li><li>Change management: Lewin, 5 stages</li><li>HR theory: Maslow, Herzberg, Tuckman</li></ul></div>
+  </div>
+  <h3>Two-day plan</h3>
+  <div class="grid">
+    <div class="card"><h3>Day 1, first half</h3><p>Master tree, Foundations, Business case, then <b>Choosing the model</b> until you can draw the 4 quadrants and the 5 loops from memory.</p></div>
+    <div class="card"><h3>Day 1, second half</h3><p><b>Scope</b> and <b>Time</b>. Then do Numericals 1–5 with pen and paper and draw diagrams 1–8.</p></div>
+    <div class="card"><h3>Day 2, first half</h3><p><b>Cost</b> (Numericals 6–10 by hand), <b>Resources</b>, <b>Communications</b>, <b>Quality</b>. Process groups and Integration.</p></div>
+    <div class="card"><h3>Day 2, second half</h3><p>Skim Risk, Procurement, Stakeholders, Change. Do the Self-test. Copy one sample answer from "Writing on paper" by hand. Redo any numerical you got wrong.</p></div>
+    <div class="card tip"><h3>Exam morning</h3><p>Only three things: redraw the master tree on one sheet, write every formula once, read the answer skeletons. Nothing new.</p></div>
+  </div>
+  <h3>How to learn each topic</h3>
+  <ol class="steps"><li>Read mode: go through the one-line idea, the map and the notes once.</li><li>Recall mode: say each explanation out loud before you tap to check it.</li><li>Tree mode: copy the tree onto paper from memory. Then read "How it's asked".</li><li>Tick the topic done. Move on. Don't polish.</li></ol>
+</section>
+
+<section id="map">
+  <h2>The master tree</h2>
+  <p class="one">The course is one story. A company has an idea; these are the five questions it must answer, in order.</p>
+  <div class="flow">
+    <a href="#found"><b>What is a project?</b><span>Foundations</span></a>
+    <a href="#case"><b>Should we do it?</b><span>Business case, MOV</span></a>
+    <a href="#model"><b>How do we run it?</b><span>Model + process groups</span></a>
+    <a href="#integ"><b>What do we manage?</b><span>10 knowledge areas</span></a>
+    <a href="#change"><b>Will people use it?</b><span>Change management</span></a>
+  </div>
+  <script type="text/plain" class="tr" data-open="1">
+IT Project Management
+  1. What is a project? | Foundations
+    Project = temporary + unique; triple constraint = scope, time, cost
+    Project → program → portfolio
+    Organisation: functional, matrix, project
+    Life cycles: project life cycle and SDLC
+  2. Should we do it? | Business case
+    MOV: the measurable goal
+    Alternatives, feasibility, cost, benefit
+    Payback, ROI, NPV → select the project
+  3. How do we run it? | Method
+    Choose the model | linear, incremental, iterative, adaptive, extreme
+    Scrum | roles, artifacts, ceremonies
+    5 process groups | initiate → plan → execute → monitor & control → close
+  4. What do we manage? | 10 knowledge areas
+    The glue | Integration
+    The triple constraint | Scope · Time · Cost
+    What "good" means | Quality
+    The people | Human resources · Communications · Stakeholders
+    The uncertainty | Risk
+    The outsiders | Procurement
+  5. Will people use it? | Change management
+    Unfreeze → change → refreeze
+    Then close, capture lessons, check the MOV
+  </script>
+  <div class="card tip"><h3>The one pattern that saves you</h3><p>Every knowledge area has the same three beats: <b>Plan</b> how you'll manage it → <b>Do</b> the work → <b>Control</b> it against the plan. Scope: plan, define, control. Cost: plan, estimate and budget, control. Quality: plan, assure, control. If you blank on a process list in the exam, rebuild it from this pattern.</p></div>
+</section>
+
+<section id="found">
+  <h2>Foundations <span class="tag t-should">Should</span></h2>
+  <p class="one">A project is temporary and unique. Managing it means balancing scope, time and cost while keeping the sponsor satisfied.</p>
+  <script type="text/plain" class="tr" data-open="1">
+Foundations
+  Why IT project management matters
+    29% of software projects succeed, 57% are challenged, 14% fail | 2025 study, 50,000+ projects
+    Top 3 reasons tech projects succeed | adequate funding · staff expertise · engagement from all stakeholders
+    What helps | user involvement, executive support, clear business objectives, optimised scope, agile process, PM expertise
+  Project | "a temporary endeavor undertaken to create a unique product, service, or result"
+    Operations | ongoing work to sustain the business; the opposite of a project
+    6 attributes | unique purpose · temporary · progressive elaboration · needs resources · has a sponsor · involves uncertainty
+  Triple constraint | scope goal, time goal, cost goal; change one and the others move
+    Quality sits inside all three; the sponsor decides which matters most
+  Project management | applying knowledge, skills, tools and techniques to meet project requirements
+    Framework | stakeholders + 10 knowledge areas + tools and techniques → project success
+    Success means | met scope/time/cost · satisfied the sponsor · met the main objective such as ROI
+  Project → Program → Portfolio
+    Program | related projects managed together for benefits not available individually
+    Portfolio | projects and programs treated as investments for the whole enterprise
+    Project management asks | are we doing projects right? on time, on budget?
+    Portfolio management asks | are we doing the right projects? investing in the right areas?
+    Portfolio categories | core (run the business) → growth (grow it) → venture (transform it); risk and value rise as you go up
+  Context: projects don't run in isolation
+    Systems view | systems philosophy · systems analysis · systems management
+    Three-sphere model | business (cost, impact) · organisation (who is affected, who trains) · technology (platform, specs)
+    Organisational structures
+      Functional | PM has little authority, part-time; functional manager controls budget
+      Matrix | weak → balanced → strong; staff have two bosses; PM authority grows
+      Project | PM has high to total authority, full-time; PM controls budget
+  Life cycles
+    Project life cycle | concept → development → implementation → close-out
+      Early | cost low, uncertainty highest, stakeholders have most influence
+      Phase exits / kill points | management review after each phase: continue or stop
+    Marchewka's 5 phases | conceptualise & initialise → charter & plan → execute & control → close → evaluate
+      Deliverables | business case → charter & plan → information system → final report → lessons learned
+    SDLC (product life cycle) | planning → analysis → design → implementation → maintenance & support
+    Key idea | the SDLC sits inside the "execute & control" phase of the project life cycle
+  </script>
+  <div class="grid"><div class="card ask"><h3>How it's asked</h3><p>"Differentiate project, program and portfolio management." "How does organisational structure affect a project manager?" Answer with the definition, one example, and the authority row of the table: functional = little, matrix = shared, project = high.</p></div></div>
+  <label class="done"><input type="checkbox" data-k="found"> I can draw this tree</label>
+</section>
+
+<section id="case">
+  <h2>Business case and MOV <span class="tag t-should">Should</span></h2>
+  <p class="one">Before starting, prove the project is worth it. The MOV (Measurable Organisational Value) is the project's goal stated as a number with a deadline, and everything later is judged against it.</p>
+  <script type="text/plain" class="tr" data-open="1">
+Business case | analysis of value, feasibility, costs, benefits and risks
+  8 steps
+    1. Select the core team | credibility, alignment, real costs, ownership
+    2. Define the MOV
+    3. Identify alternatives | base case · change process without IT · adopt/adapt · reengineer · buy package · custom build
+    4. Define feasibility and assess risk | economic · technical · organisational
+    5. Total cost of ownership | direct/up-front · ongoing · indirect
+    6. Total benefits of ownership | high-value work, accuracy, better decisions, customer service
+    7. Analyse alternatives | payback · break-even · ROI · NPV · scoring models
+    8. Propose and support the recommendation
+  MOV: 6 steps to write one
+    1. Area of impact | strategic · customer · financial · operational · social
+    2. Desired value | better · faster · cheaper · do more
+    3. Metric | money, percentage or number
+    4. Time frame
+    5. Verify and get agreement from stakeholders
+    6. Summarise in one statement | "The website will provide a 20% ROI and 500 new customers within the first year"
+  A good MOV is | measurable · agreed · verifiable at the end · aligned with strategy
+  IT value chain | vision & mission → strategy → project MOV
+  Project selection | must map to organisational goals and give a verifiable MOV
+  </script>
+  <div class="grid"><div class="card ask"><h3>How it's asked</h3><p>"Write an MOV for this project." Use the one-line pattern: <b>This project will be successful if [metric] changes by [amount] within [time]</b>. Then name the area of impact and the value type.</p></div></div>
+  <label class="done"><input type="checkbox" data-k="case"> I can draw this tree</label>
+</section>
+
+<section id="model">
+  <h2>Choosing the right model <span class="tag t-must">Must · CO2</span></h2>
+  <p class="one">Projects fail when the method doesn't match the situation. Ask two questions: <b>is the goal clear?</b> and <b>is the solution clear?</b> The answers put the project in one of four quadrants, and each quadrant has its own method.</p>
+  <div class="q2">
+    <div></div><div class="ax">Solution NOT clear</div><div class="ax">Solution clear</div>
+    <div class="ax">Goal<br>clear</div>
+    <div class="c"><b>Q2 · Solution discovery</b><i>Iterative / Adaptive</i><br>About 75% of software projects. Risk = solution uncertainty. Needs a skilled, co-located team. Scrum fits here.<br><span class="mute">e.g. AI dropout early-warning system, fraud detection</span></div>
+    <div class="c"><b>Q1 · Defined project</b><i>Linear / Incremental</i><br>Familiar technology, low complexity, little change, skilled team. Low risk.<br><span class="mute">e.g. payroll or LMS upgrade, server migration</span></div>
+    <div class="ax">Goal<br>NOT clear</div>
+    <div class="c"><b>Q3 · Exploratory</b><i>Adaptive / Extreme</i><br>Pure R&amp;D. Run several probes at once to find a goal–solution pair. Risk = absolute ambiguity.<br><span class="mute">e.g. quantum computing applications</span></div>
+    <div class="c"><b>Q4 · Use-case discovery</b><i>Iterative + design thinking</i><br>"A solution searching for a problem" (technology push). Risk = solving the wrong problem. Use prototypes and pilots, then move to Q1.<br><span class="mute">e.g. a licensed GenAI platform, a drone fleet</span></div>
+  </div>
+  <h3>The five models: where does the loop go back to?</h3>
+  <div class="scroll"><table>
+    <tr><th>Model</th><th>Flow</th><th>What can change</th></tr>
+    <tr><td><b>Linear</b></td><td>Scope → Design → Build → Test → Deploy, once</td><td>Nothing. Standard waterfall; rapid development waterfall builds subsystems in parallel.</td></tr>
+    <tr><td><b>Incremental</b></td><td>Same, but Deploy loops back to Build for the next release</td><td>Delivered in stages. Staged waterfall; feature-driven development.</td></tr>
+    <tr><td><b>Iterative</b></td><td>After Test, a check: if not right, back to <b>Build</b></td><td>The build changes; design holds.</td></tr>
+    <tr><td><b>Adaptive</b></td><td>If not right, back to <b>Design</b></td><td>The design changes; scope holds.</td></tr>
+    <tr><td><b>Extreme</b></td><td>If not right, back to <b>Scope</b></td><td>Even the goal changes.</td></tr>
+  </table></div>
+  <p class="mute">Memory hook: the less you know, the further back the loop goes. Build → Design → Scope.</p>
+  <script type="text/plain" class="tr" data-open="1">
+Agile and Scrum | iterative and incremental; requirements and solutions evolve through collaboration
+  When agile fits | less rigid constraints · experienced, co-located team · smaller risks · unclear requirements · flexible schedule
+  Agile is not for everything | don't fall for the hype; ROI must still be shown
+  3 roles
+    Product owner | owns business value; decides what work and in what order (product backlog)
+    ScrumMaster | keeps the team productive, runs the daily Scrum, removes barriers
+    Team | 5–9 people, cross-functional, self-organising
+  3 artifacts
+    Product backlog | all features, prioritised by business value
+    Sprint backlog | top items chosen for this sprint
+    Burndown chart | work remaining, day by day
+  4 ceremonies
+    Sprint planning | choose work for the sprint
+    Daily Scrum | short meeting: progress, blockers, today's plan
+    Sprint review | demo to the product owner
+    Sprint retrospective | what went well, what to improve
+  The cycle | product backlog → sprint backlog → sprint (2–4 weeks, daily Scrum every 24 hours) → shippable increment → review → repeat
+  Scrum vs traditional
+    Same | scope statement, risk planning, acceptance, reflection
+    Different | backlogs instead of a fixed spec · velocity estimates · several releases instead of one · daily meetings · retrospective every sprint
+  </script>
+  <div class="grid">
+    <div class="card ask"><h3>How it's asked</h3><p>A short case, then "Which development approach would you recommend and why?"</p><ol><li><b>Diagnose:</b> goal clear or not? solution clear or not? Name the quadrant.</li><li><b>Recommend:</b> the model for that quadrant.</li><li><b>Justify:</b> two facts from the case (familiar tech? changing requirements? team experience?).</li><li><b>Operate:</b> how you'd run it. Linear: phases with kill points. Iterative: Scrum, sprints, backlog. Q4: prototypes and pilots first.</li><li><b>Risk:</b> name the quadrant's core risk and how you'd watch it.</li></ol></div>
+    <div class="card must"><h3>Don't mix these up</h3><ul><li>Incremental belongs to Q1 (solution known, delivered in pieces). Iterative belongs to Q2 (solution being discovered).</li><li>Q4's aim is to become Q1 once a valuable goal is validated.</li><li>Classification can change during the project. Diagnose first, then choose.</li></ul></div>
+  </div>
+  <label class="done"><input type="checkbox" data-k="model"> I can draw the quadrants and the five loops</label>
+</section>
+
+<section id="pg">
+  <h2>The 5 process groups <span class="tag t-should">Should</span></h2>
+  <p class="one">Whatever model you pick, the management work falls into five groups. Planning and controlling loop like Plan–Do–Check–Act between a start and an end.</p>
+  <script type="text/plain" class="tr" data-open="1">
+Process groups | a process = a series of actions directed toward a result
+  Pre-initiation | senior managers set constraints, pick sponsor and PM, write the business case
+  1. Initiating | formally recognise and start the project
+    Outputs | project charter · kick-off meeting · stakeholder register
+  2. Planning | the purpose of planning is to guide execution
+    Outputs | team contract · scope statement · WBS · Gantt schedule · prioritised risk list
+    Every knowledge area has a planning process
+  3. Executing | takes the most time and resources
+    Outputs | deliverables · milestone reports
+  4. Monitoring & controlling | measure progress, spot deviation, correct; runs through all phases
+    Outputs | performance reports · change requests · plan updates
+  5. Closing | acceptance, even if the project is cancelled
+    Outputs | final report and presentation · lessons learned · project files
+  Time spent | executing is largest; the best ("alpha") PMs plan about twice as much: 21% vs 11%
+  </script>
+  <h3>The grid: 10 knowledge areas × 5 process groups</h3>
+  <div class="scroll"><table>
+    <tr><th>Knowledge area</th><th>Initiating</th><th>Planning</th><th>Executing</th><th>Monitor &amp; control</th><th>Closing</th></tr>
+    <tr><td><b>Integration</b></td><td>Develop charter</td><td>Develop PM plan</td><td>Direct &amp; manage work</td><td>Monitor &amp; control work; integrated change control</td><td>Close project or phase</td></tr>
+    <tr><td><b>Scope</b></td><td></td><td>Plan scope; collect requirements; define scope; create WBS</td><td></td><td>Validate scope; control scope</td><td></td></tr>
+    <tr><td><b>Time</b></td><td></td><td>Plan schedule; define, sequence activities; estimate resources, durations; develop schedule</td><td></td><td>Control schedule</td><td></td></tr>
+    <tr><td><b>Cost</b></td><td></td><td>Plan cost; estimate costs; determine budget</td><td></td><td>Control costs</td><td></td></tr>
+    <tr><td><b>Quality</b></td><td></td><td>Plan quality</td><td>Perform quality assurance</td><td>Control quality</td><td></td></tr>
+    <tr><td><b>Human resources</b></td><td></td><td>Plan HR</td><td>Acquire, develop, manage team</td><td></td><td></td></tr>
+    <tr><td><b>Communications</b></td><td></td><td>Plan communications</td><td>Manage communications</td><td>Control communications</td><td></td></tr>
+    <tr><td><b>Risk</b></td><td></td><td>Plan risk; identify; qualitative; quantitative; plan responses</td><td></td><td>Control risks</td><td></td></tr>
+    <tr><td><b>Procurement</b></td><td></td><td>Plan procurement</td><td>Conduct procurements</td><td>Control procurements</td><td>Close procurements</td></tr>
+    <tr><td><b>Stakeholder</b></td><td>Identify stakeholders</td><td>Plan stakeholder management</td><td>Manage engagement</td><td>Control engagement</td><td></td></tr>
+  </table></div>
+  <p class="mute">Shortcuts: only Integration and Stakeholder have an initiating process. Only Integration and Procurement have a closing process. Scope, Time, Cost and Risk have nothing in executing. HR has nothing in control.</p>
+  <label class="done"><input type="checkbox" data-k="pg"> I can list the 5 groups and their outputs</label>
+</section>
+
+<section id="integ">
+  <h2>Integration management <span class="tag t-should">Should</span></h2>
+  <p class="one">The glue. It combines the plans from the other nine areas into one and controls every change. All six processes are the project manager's own job.</p>
+  <script type="text/plain" class="tr" data-open="1">
+Integration | one process in every process group
+  1. Develop project charter | the document that formally authorises the project
+    Inputs | statement of work (SOW) · business case · agreements
+    SOW contains | business need · product scope description · strategic plan
+    Charter contains | purpose/justification · measurable objectives · high-level requirements and risks · summary milestones and budget · stakeholder list · PM and sponsor authority
+  2. Develop project management plan | integrates all subsidiary plans into one
+  3. Direct and manage project work | do the work, including approved changes
+    Outputs | deliverables · work performance data · change requests
+  4. Monitor and control project work | track, review, report progress
+    Outputs | work performance reports · change requests
+  5. Perform integrated change control | review all change requests; approve or reject; manage them
+    Outputs | approved change requests · change log
+  6. Close project or phase | finalise everything; hand over the final product
+  The logical sequence | charter → plan → deliverables + data → control processes → reports → close
+  </script>
+  <label class="done"><input type="checkbox" data-k="integ"> I can list the 6 processes</label>
+</section>
+
+<section id="scope">
+  <h2>Scope management <span class="tag t-must">Must · CO1</span></h2>
+  <p class="one">Scope management makes sure the project includes <b>all the work required, and only the work required</b>. Define what's in, define what's out, break it down, and control changes.</p>
+  <script type="text/plain" class="tr" data-open="1">
+Scope
+  Two kinds of scope
+    Product scope | the features and functions; the "what"; measured against requirements
+    Project scope | the work to deliver it; the "how"; measured against the plan
+    Example | product: a house with 4 rooms · project: build it in 6 months for $65,000 with these resources
+  The 6 processes
+    1. Plan scope management | how scope will be defined, validated and controlled
+      Outputs | scope management plan · requirements management plan
+    2. Collect requirements | determine, document and manage stakeholder needs
+      Tools | interviews · focus groups · facilitated workshops · group creativity · group decision making · questionnaires & surveys · observation · prototypes
+      Outputs | requirements documentation · requirements traceability matrix (links each requirement to its deliverable and test)
+    3. Define scope | detailed description; which requirements are in and which are out
+      Output: project scope statement | scope description · acceptance criteria · deliverables · exclusions · constraints · assumptions
+      Scope boundary | work inside must support the MOV
+      Tools for deliverables | project side: deliverable definition table, deliverable structure chart · product side: context data flow diagram, use case diagram
+    4. Create WBS | subdivide deliverables into smaller, manageable components (decomposition)
+      Lowest level = work package | 8/80 rule: between 8 and 80 hours of work
+      WBS dictionary | describes each item: owner, dates, acceptance criteria, resources, cost
+      Scope baseline = 3 documents | scope statement + WBS + WBS dictionary
+    5. Validate (verify) scope | formal acceptance of deliverables by the sponsor
+      Checklist | MOV agreed · deliverables tangible and verifiable · quality standards · milestones · formal sign-off
+    6. Control scope | manage changes once scope is set
+      Tools | scope change request form (impact on scope, schedule, resources, cost) · scope change request log
+      Benefit | PM stays in control; approved changes update schedule and budget; team stays focused
+  Three scope problems
+    Scope grope | team can't define the scope; early in project · fix: a clear MOV
+    Scope creep | features added beyond agreed scope, without approval or adjusting time and cost · fix: change control
+    Scope leap | a strategic shift makes the MOV invalid · fix: revisit the business case
+  </script>
+  <div class="grid">
+    <div class="card ask"><h3>How it's asked</h3><p>"The client keeps adding features. What is happening and what should the PM do?"</p><ol><li>Name it: scope creep, and define it.</li><li>Causes from the case: vague spec, direct client–developer contact, no change process.</li><li>Fix: scope statement with exclusions, change request form and log, impact analysis on time and cost, sponsor sign-off.</li><li>Link to the triple constraint: more scope means more time or cost.</li></ol></div>
+    <div class="card must"><h3>Likely "draw it" asks</h3><ul><li>A WBS for a given project: 3 levels, numbered 1.0, 1.1, 1.1.1. Level 2 can be phases or deliverables. Always include "Project management" as a branch.</li><li>Charter vs scope statement: charter authorises (high level); scope statement details deliverables and exclusions.</li></ul></div>
+  </div>
+  <label class="done"><input type="checkbox" data-k="scope"> I can draw this tree</label>
+</section>
+
+<section id="time">
+  <h2>Time (schedule) management <span class="tag t-must">Must · CO1</span></h2>
+  <p class="one">Turn the WBS into a calendar: list the activities, put them in order, estimate resources and durations, build the schedule, then control it.</p>
+  <script type="text/plain" class="tr" data-open="1">
+Time
+  The processes in order
+    1. Plan schedule management | policies and procedures for the schedule
+    2. Define activities | break work packages into activities
+      Tools | decomposition · rolling wave planning (detail the near term, outline the rest)
+      Outputs | activity list · activity attributes · milestone list
+    3. Sequence activities | find the relationships between activities
+      3 dependency types | mandatory (hard logic) · discretionary (soft logic) · external
+      4 relationships | finish-to-start (most common) · start-to-start · finish-to-finish · start-to-finish
+      Lead and lag | lead = start early, before the predecessor finishes · lag = inserted waiting time
+      Network diagrams | AOA/ADM: activity on arrow, finish-to-start only · PDM: activity in box, all four relationships
+    4. Estimate activity resources | people, equipment, materials; resource breakdown structure
+    5. Estimate activity durations
+      Duration vs effort | duration = time worked + elapsed time · effort = work hours · they are rarely equal
+      Traditional techniques
+        Guesstimating | picking numbers out of the air; avoid
+        Delphi | anonymous experts estimate, compare, repeat until consensus
+        Time boxing | fix the time, fit the work
+        Top-down | managers set the total; lower levels break it down
+        Bottom-up | estimate each WBS activity, add up; most accurate, most effort
+        Analogous | use a similar past project
+        Parametric | a mathematical model, e.g. $50 per line of code
+        Three-point (PERT) | optimistic, most likely, pessimistic
+      Software size techniques | lines of code · function points · COCOMO · heuristics
+        Function points | size from 5 elements: ILF, EIF, EI, EO, EQ; technology independent
+        COCOMO | effort and duration from size; organic, semi-detached, embedded
+        Heuristic | 1/3 planning · 1/6 coding · 1/4 component test · 1/4 system test
+      Why estimates go wrong | scope changes, overlooked tasks, poor communication, no methodology, team changes
+    6. Develop schedule
+      Gantt chart | activities against a calendar; diamond = milestone, thick bar = summary, arrows = dependencies
+      Milestones | zero duration; SMART: specific, measurable, assignable, realistic, time-framed; binary: done or not
+      Tracking Gantt | planned vs actual bars
+      Critical path method | longest path = shortest project duration; least slack
+        Forward pass | early start and early finish
+        Backward pass | late start and late finish
+        Total slack | delay possible without delaying the project
+        Free slack | delay possible without delaying the next activity
+        Can be more than one; can change during the project
+      Shortening the schedule
+        Crashing | add resources to critical activities; costs more
+        Fast tracking | do activities in parallel; raises risk and rework
+      Output | schedule baseline
+    7. Control schedule | update with actuals; the critical path may change; if the end date will slip, negotiate with the sponsor
+  Brooks' law | adding people to a late software project makes it later
+    Why | repartitioning work · training new people · more communication channels
+  </script>
+  <div class="grid">
+    <div class="card ask"><h3>How it's asked</h3><p>"The project is three weeks behind. What are the PM's options?"</p><ol><li>Check the critical path: only delays there move the end date.</li><li>Crash (add resources: more cost) or fast track (overlap: more risk).</li><li>Warn against simply adding people: Brooks' law.</li><li>Otherwise reduce scope or renegotiate the date with the sponsor.</li></ol></div>
+    <div class="card must"><h3>Numericals from this topic</h3><p>PERT, critical path, function points, COCOMO. All four are worked in the <a href="#num">Numericals</a> section.</p></div>
+  </div>
+  <label class="done"><input type="checkbox" data-k="time"> I can draw this tree</label>
+</section>
+
+<section id="cost">
+  <h2>Cost management <span class="tag t-should">Should</span></h2>
+  <p class="one">Finish within the approved budget: plan, estimate, set the budget baseline, then control with earned value.</p>
+  <script type="text/plain" class="tr" data-open="1">
+Cost
+  4 processes
+    1. Plan cost management | accuracy level, units, control thresholds, reporting formats
+    2. Estimate costs | output: activity cost estimates
+    3. Determine budget | output: cost baseline
+    4. Control costs | output: cost forecasts, change requests
+  Basic terms
+    Profit | revenue minus expenditure
+    Life cycle costing | total cost of ownership = development + support
+    Cash flow analysis | annual costs and benefits
+    Tangible vs intangible | easy vs hard to measure in money
+    Direct vs indirect | traceable to the project or not
+    Sunk cost | already spent; ignore it when deciding to continue
+  3 types of estimate | they get more accurate as the project progresses
+    Rough order of magnitude | very early, for selection · −50% to +100%
+    Budgetary | 1–2 years out, for budget plans · −10% to +25%
+    Definitive | under 1 year, for purchases · −5% to +10%
+  Estimating techniques | analogous (top-down) · bottom-up · parametric
+  Why IT cost estimates fail | done too quickly · little experience · bias to underestimate · management wants accuracy
+  Earned value management | measures performance by integrating scope, time and cost against a baseline
+    PV planned value | budgeted cost of work scheduled
+    EV earned value | budgeted cost of work actually performed
+    AC actual cost | what the work actually cost
+    CV = EV − AC · SV = EV − PV | negative is bad
+    CPI = EV ÷ AC · SPI = EV ÷ PV | below 1 is bad
+  Portfolio management for cost control | choose and fund the right projects; core, growth, venture
+  </script>
+  <div class="grid"><div class="card ask"><h3>How it's asked</h3><p>Three numbers (PV, EV, AC), then "comment on the project's health". Compute CV, SV, CPI, SPI. Then write one sentence each: "CPI of 0.89 means we get 89 paise of work for every rupee spent, so the project is over budget."</p></div></div>
+  <label class="done"><input type="checkbox" data-k="cost"> I can draw this tree</label>
+</section>
+
+<section id="quality">
+  <h2>Quality management <span class="tag t-should">Should</span></h2>
+  <p class="one">Quality means the product meets requirements and is fit for use, as the customer sees it. Plan the standards, assure the process, control the product.</p>
+  <script type="text/plain" class="tr" data-open="1">
+Quality | ISO: "the degree to which a set of inherent characteristics fulfils requirements"
+  Two tests | conformance to requirements · fitness for use
+  Everyone is responsible, not just the PM; understand stated and hidden needs
+  3 processes
+    Plan quality | set standards and how to meet them
+      Scope aspects for IT | functionality · features · system outputs · performance · reliability · maintainability
+      Tools | cost-benefit analysis · cost of quality · benchmarking · seven basic tools
+    Perform quality assurance | is the PROCESS being followed? audits, continuous improvement
+      Tools | quality audits · benchmarking · process analysis
+    Control quality | does the PRODUCT meet the standard? inspection, defect repair
+      Outputs | acceptance decisions · rework · process adjustments
+  Cost of quality
+    Cost of conformance | money spent to avoid failures
+      Prevention | training, documentation, doing it right
+      Appraisal | testing, inspections
+    Cost of non-conformance | money spent because of failures
+      Internal failure | found before release: rework, scrap
+      External failure | found by the customer: warranty, liability, lost business
+    Optimal quality | where the extra cost of quality equals the extra revenue from it
+  Terms | grade = category of features · precision = fineness of measurement · accuracy = closeness to the true value
+  Testing | unit → integration → system → user acceptance; test in every phase, and testing alone is not enough
+  7 basic tools | cause-and-effect (fishbone) · control chart · check sheet · scatter diagram · Pareto chart · flowchart · histogram
+  Concepts
+    Six Sigma | 3.4 defects per million opportunities; 99.99966% yield
+    TQM | organisation-wide quality and continuous improvement
+    Kaizen | small, continuous improvements
+    Deming cycle | plan–do–check–act
+    Kanban | pull-based, just-in-time
+  Maturity models: CMMI levels | incomplete → performed → managed → defined → quantitatively managed → optimising
+    Level 3 is often required to bid on government projects
+  ISO 9126 software quality | functionality · reliability · usability · efficiency · maintainability · portability
+  </script>
+  <div class="grid"><div class="card ask"><h3>How it's asked</h3><p>"Distinguish quality assurance from quality control." QA is about the process, is preventive, and uses audits during execution. QC is about the product, is detective, and uses inspection and testing. Add one example of each.</p></div></div>
+  <label class="done"><input type="checkbox" data-k="quality"> I can draw this tree</label>
+</section>
+
+<section id="hr">
+  <h2>Resources and the team <span class="tag t-must">Must · CO1</span></h2>
+  <p class="one">People decide whether projects succeed. Plan the roles, get the people, build them into a team, and manage them, without overloading anyone.</p>
+  <script type="text/plain" class="tr" data-open="1">
+Human resource management
+  4 processes
+    1. Plan HR | roles, responsibilities, reporting lines
+      Outputs | organisation chart · responsibility assignment matrix · staffing management plan · resource histogram
+      Work definition flow | finalise requirements → decide approach → break down work (WBS) → assign work (OBS)
+      RAM | maps WBS work to the people in the OBS
+      RACI | responsible · accountable (only one per task) · consulted · informed
+      Staffing management plan | when and how people join and leave
+      Resource histogram | column chart of people needed over time
+    2. Acquire the team | right type and number of people at the right time; work with HR; track skills and availability
+    3. Develop the team | help people work together
+      Tuckman | forming → storming → norming → performing → adjourning
+      Tools | training · team building · DISC (dominance, influence, steadiness, compliance) · social styles · team rewards
+    4. Manage the team | observe, appraise, resolve conflict
+  Resource loading | how much of each resource the schedule demands in each period
+    Overallocation | more work assigned than the person has time for
+  Resource leveling | resolve overallocation by delaying tasks that have slack
+    Result | smoother usage, fewer problems, better morale; the end date may move
+    Example | A (2 workers, 3 days slack), B (4 workers), C (2 workers): start A and C together and you need 8 people; delay C until A ends and you need only 6
+  Motivation
+    Intrinsic vs extrinsic | enjoyment vs reward or penalty
+    Maslow | physiological → safety → social → esteem → self-actualisation; a satisfied need no longer motivates
+    Herzberg | motivators: achievement, recognition, work itself, responsibility, growth · hygiene: salary, supervision, environment (only prevent dissatisfaction)
+    McClelland | achievement · affiliation · power
+  Influence and power
+    Works | expertise and work challenge
+    Fails | authority, money, penalty
+    5 power types | coercive · legitimate · expert · reward · referent
+  Conflict: 6 modes
+    Confrontation / problem-solving | high task, high relationship; usually best
+    Collaborating | combine viewpoints for consensus
+    Compromise | give and take; medium on both
+    Smoothing | play down differences; relationship over task
+    Forcing | win-lose; task over relationship
+    Withdrawal | avoid; low on both
+    Task conflict can improve performance; emotional conflict hurts it
+  Lencioni's 5 dysfunctions | absence of trust → fear of conflict → lack of commitment → avoidance of accountability → inattention to results
+  </script>
+  <div class="grid">
+    <div class="card ask"><h3>How it's asked</h3><p>"One developer is assigned 14 hours a day in week 3. What should the PM do?" Name it (overallocation, seen on a resource histogram), then level: delay a non-critical task using its slack, reassign, or split the task. Mention the trade-off with the end date.</p></div>
+    <div class="card must"><h3>Likely "draw it" ask</h3><p>A RACI chart: tasks down the side, people across the top, one letter per cell, exactly one A in each row.</p></div>
+  </div>
+  <label class="done"><input type="checkbox" data-k="hr"> I can draw this tree</label>
+</section>
+
+<section id="comms">
+  <h2>Communications management <span class="tag t-must">Must · CO1</span></h2>
+  <p class="one">The greatest threat to a project is failure to communicate. Decide who needs what information, when and how; deliver it; check it's working.</p>
+  <script type="text/plain" class="tr" data-open="1">
+Communications | PMs spend up to 90% of their time communicating
+  3 processes
+    1. Plan communications | work out stakeholders' information needs
+    2. Manage communications | create, distribute, store, retrieve information
+    3. Control communications | check needs are met; fix the plan if not
+  Communications management plan: 8 contents
+    1. Stakeholder communication requirements
+    2. Information to be communicated | format, content, level of detail
+    3. Who receives it and who produces it
+    4. Methods or technologies
+    5. Frequency
+    6. Escalation procedures
+    7. Revision procedures for the plan
+    8. Glossary of common terms
+    Size | small project: part of the team contract · large project: a separate document
+  Channels | n(n − 1) ÷ 2; complexity grows fast with team size
+  Keys to good communication
+    Fit the person | introvert/extrovert · big picture/detail · logic/feelings · deadline-driven/flexible
+    Short, frequent, face-to-face meetings; stand-ups
+    Don't bury crucial information; report bad news early
+    Geography and culture add complexity | time zones, language, norms
+  Choosing the medium
+    Meeting is best for | assessing commitment · building consensus · mediating conflict · complex instructions
+    E-mail is best for | simple information · simple requests · permanent record
+    Phone is best for | resolving a misunderstanding · confidentiality
+    Web site or hard copy for | reference documents · addressing many people
+    Collaboration matrix | same time/different place: call, video, chat · different time: e-mail, discussion threads · same time and place: meetings
+  Performance reporting
+    Status report | where the project stands now
+    Progress report | what was done in a period
+    Forecast | prediction from past trends
+    Burndown chart | work remaining over time
+  A good metric is | understandable · quantifiable · cost-effective · proven · high impact
+  </script>
+  <div class="grid"><div class="card ask"><h3>How it's asked</h3><p>"Prepare a communications plan for this project." Draw a table with columns: stakeholder, information needed, format/medium, frequency, sender. Fill 4–5 rows from the case (sponsor: monthly status report; team: daily stand-up; users: demo each sprint). Add an escalation line.</p></div></div>
+  <label class="done"><input type="checkbox" data-k="comms"> I can draw this tree</label>
+</section>
+
+<section id="risk">
+  <h2>Risk management <span class="tag t-skim">Skim</span></h2>
+  <p class="one">A risk is an uncertain event that can help or hurt the project. Find them, rank them by probability × impact, decide a response for the big ones, keep watching.</p>
+  <script type="text/plain" class="tr" data-open="1">
+Risk | the least mature knowledge area in IT projects
+  6 processes
+    1. Plan risk management
+    2. Identify risks
+      Framework | protect the MOV → via scope, quality, schedule, budget → sources: people, process, technology, product, legal, environment, organisation → internal or external → known, unknown-known, unknown-unknown
+      Tools | learning cycles · brainstorming · nominal group technique · Delphi · interviews · checklists · SWOT · fishbone · past projects
+    3. Qualitative analysis | risk score = probability × impact; rank; respond to the top ones
+      Tools | payoff tables · decision trees · risk impact table
+    4. Quantitative analysis | probability distributions (normal, PERT, triangular) · Monte Carlo simulation
+    5. Plan risk responses: 4 strategies
+      Accept | do nothing now; keep contingency reserves (in budget) and management reserves (held by senior management)
+      Avoid | change the plan to remove the risk
+      Mitigate | reduce probability or impact
+      Transfer | shift it to someone else, e.g. insurance, a contract
+    6. Monitor and control | risk audits (external) · risk reviews (internal) · status meetings
+  Risk response plan has | a trigger · an owner · a strategy · resources
+  Over the life cycle | chance of a risk falls with time, but the cost to fix rises
+  Key idea | IT project risk is not technology risk alone; a project can be on time and on budget and still miss its MOV
+  </script>
+  <label class="done"><input type="checkbox" data-k="risk"> Skimmed</label>
+</section>
+
+<section id="proc">
+  <h2>Procurement management <span class="tag t-skim">Skim</span></h2>
+  <p class="one">Buying goods or services from outside. If you don't buy anything, you skip the whole area.</p>
+  <script type="text/plain" class="tr" data-open="1">
+Procurement
+  1. Plan | what to buy, when, how
+    Make-or-buy analysis | do it in-house or outsource?
+    Contract statement of work | describes the work for the seller; a type of scope statement
+    RFP (request for proposal) | when sellers may solve it in different ways
+    RFQ (request for quote) | price for clearly defined standard items
+    Source selection criteria | decide them before issuing the RFP
+  2. Conduct | get responses, select, award
+    Bidders' conference → short list → best and final offer (BAFO) → signed contract
+  3. Control | check the seller meets the contract; changes reviewed, approved and written down
+  4. Close | verify work, update records, archive
+  </script>
+  <label class="done"><input type="checkbox" data-k="proc"> Skimmed</label>
+</section>
+
+<section id="stake">
+  <h2>Stakeholder management <span class="tag t-skim">Skim</span></h2>
+  <p class="one">Find everyone the project touches, work out what each one wants and how much power they hold, and keep them engaged.</p>
+  <script type="text/plain" class="tr" data-open="1">
+Stakeholders | anyone involved in or affected by the project
+  4 processes | identify → plan → manage engagement → control engagement
+  Stakeholder register | identification · assessment (expectations, influence) · classification (internal/external, supporter/resister)
+  Power/interest grid
+    High power, high interest | manage closely
+    High power, low interest | keep satisfied
+    Low power, high interest | keep informed
+    Low power, low interest | monitor
+  Engagement levels | unaware → resistant → neutral → supportive → leading
+  Tools | expectations management matrix (sponsor ranks scope, time, cost) · issue log
+  The stakeholder management plan is sensitive | keep it out of public project documents
+  You can't control stakeholders, only their level of engagement
+  </script>
+  <label class="done"><input type="checkbox" data-k="stake"> Skimmed</label>
+</section>
+
+<section id="change">
+  <h2>Change management <span class="tag t-skim">Skim</span></h2>
+  <p class="one">A system nobody uses delivers no value. Compliance is not acceptance, so manage the human side of the change.</p>
+  <script type="text/plain" class="tr" data-open="1">
+Change management | aligning the organisation and its people with the change
+  Change is | an impact · a process · emotional
+  Lewin's model | unfreeze → change (transition) → refreeze; driving forces vs resisting forces
+  Kübler-Ross 5 stages | denial → anger → bargaining → depression → acceptance
+  Change management plan: 4 steps
+    1. Assess willingness, readiness, ability | sponsor · change agents · targets
+    2. Choose a strategy
+      Rational-empirical | explain: picture, purpose, part to play
+      Normative-reeducation | work on values and culture
+      Power-coercive | compliance through authority
+      Environmental-adaptive | people adapt to the new environment
+    3. Implement and track | communication both ways; watch the rumour mill
+    4. Evaluate and capture lessons learned
+  Best practices | WIIFM (what's in it for me) · quick wins · burning platform · visible sponsorship · let people vent
+  </script>
+  <label class="done"><input type="checkbox" data-k="change"> Skimmed</label>
+</section>
+
+<section id="num">
+  <h2>Numericals: every type, worked <span class="tag t-must">Must</span></h2>
+  <p class="one">Your professor said numericals are coming. These are the ten types the course can produce. Each one is laid out the way you should write it: <b>given → formula → working → answer → one line on what it means</b>. That last line is where the marks are.</p>
+  <div class="card tip"><h3>Before the exam</h3><p>COCOMO needs powers like 10.6<sup>1.12</sup>, so carry a scientific calculator and find its x<sup>y</sup> key tonight. Always write the formula before the numbers: if the arithmetic slips, the formula still earns marks.</p></div>
+
+  <h3>1. PERT three-point estimate</h3>
+  <div class="eq">Expected time = (O + 4M + P) ÷ 6</div>
+  <div class="sol"><div><i>Given</i> Optimistic 2, most likely 5, pessimistic 14 days</div><div><i>Working</i> (2 + 4×5 + 14) ÷ 6 = 36 ÷ 6</div><div class="ans"><i>Answer</i> 6 days</div><div class="say"><i>Say</i> The weighted estimate is above the most likely value because the pessimistic case is far out.</div></div>
+  <p class="note">If asked for spread, the textbook's standard deviation is (P − O) ÷ 6, here 2 days.</p>
+
+  <h3>2. Critical path, forward and backward pass, slack</h3>
+  <div class="eq">ES = largest EF of predecessors · EF = ES + duration</div>
+  <div class="eq">LF = smallest LS of successors · LS = LF − duration</div>
+  <div class="eq">Total slack = LS − ES &nbsp;·&nbsp; Free slack = ES of next activity − EF</div>
+  <p>Slide example, Project X. A, B, C start the project. D follows A. E and F follow B. G follows C. H follows D and E. I follows G. J follows F, H and I.</p>
+  <div class="scroll"><table>
+    <tr><th>Activity</th><th class="c">Duration</th><th class="c">ES</th><th class="c">EF</th><th class="c">LS</th><th class="c">LF</th><th class="c">Total slack</th></tr>
+    <tr><td>A</td><td class="c">1</td><td class="c">0</td><td class="c">1</td><td class="c">2</td><td class="c">3</td><td class="c">2</td></tr>
+    <tr class="hot"><td>B</td><td class="c">2</td><td class="c">0</td><td class="c">2</td><td class="c">0</td><td class="c">2</td><td class="c">0</td></tr>
+    <tr><td>C</td><td class="c">3</td><td class="c">0</td><td class="c">3</td><td class="c">2</td><td class="c">5</td><td class="c">2</td></tr>
+    <tr><td>D</td><td class="c">4</td><td class="c">1</td><td class="c">5</td><td class="c">3</td><td class="c">7</td><td class="c">2</td></tr>
+    <tr class="hot"><td>E</td><td class="c">5</td><td class="c">2</td><td class="c">7</td><td class="c">2</td><td class="c">7</td><td class="c">0</td></tr>
+    <tr><td>F</td><td class="c">4</td><td class="c">2</td><td class="c">6</td><td class="c">9</td><td class="c">13</td><td class="c">7</td></tr>
+    <tr><td>G</td><td class="c">6</td><td class="c">3</td><td class="c">9</td><td class="c">5</td><td class="c">11</td><td class="c">2</td></tr>
+    <tr class="hot"><td>H</td><td class="c">6</td><td class="c">7</td><td class="c">13</td><td class="c">7</td><td class="c">13</td><td class="c">0</td></tr>
+    <tr><td>I</td><td class="c">2</td><td class="c">9</td><td class="c">11</td><td class="c">11</td><td class="c">13</td><td class="c">2</td></tr>
+    <tr class="hot"><td>J</td><td class="c">3</td><td class="c">13</td><td class="c">16</td><td class="c">13</td><td class="c">16</td><td class="c">0</td></tr>
+  </table></div>
+  <div class="sol"><div><i>Paths</i> A-D-H-J = 14 · B-E-H-J = 16 · B-F-J = 9 · C-G-I-J = 14</div><div class="ans"><i>Answer</i> Critical path B-E-H-J, project duration 16 days</div><div class="say"><i>Say</i> Any delay in B, E, H or J delays the project. F can slip 7 days without harm.</div></div>
+  <p class="note">Quick method if only the critical path is asked: list every path, add the durations, pick the longest. Slack of a path = longest − its length. Total vs free slack: A has total slack 2 but free slack 0, because delaying A immediately delays D.</p>
+
+  <h3>3. Crashing</h3>
+  <div class="eq">Crash cost per day = (crash cost − normal cost) ÷ (normal time − crash time)</div>
+  <div class="sol"><div><i>Given</i> Critical activities: B normal 5 days ₹500, crash 3 days ₹700. E normal 6 days ₹600, crash 4 days ₹1,000. Cut 2 days.</div><div><i>Working</i> B: 200 ÷ 2 = ₹100 per day. E: 400 ÷ 2 = ₹200 per day.</div><div class="ans"><i>Answer</i> Crash B by 2 days for ₹200 extra</div><div class="say"><i>Say</i> Crash only critical activities, cheapest first, and recheck: another path may become critical.</div></div>
+  <p class="note">The slides define crashing but give no worked example; this is the standard method.</p>
+
+  <h3>4. Function point analysis</h3>
+  <div class="eq">UAF = Σ (count × weight) &nbsp;·&nbsp; VAF = 0.65 + 0.01 × TDI &nbsp;·&nbsp; FP = UAF × VAF</div>
+  <div class="scroll"><table>
+    <tr><th>Element</th><th class="c">Low</th><th class="c">Average</th><th class="c">High</th><th>Slide example</th><th class="c">Total</th></tr>
+    <tr><td>Internal logical file (ILF)</td><td class="c">7</td><td class="c">10</td><td class="c">15</td><td>3×7 + 2×10 + 1×15</td><td class="c">56</td></tr>
+    <tr><td>External interface file (EIF)</td><td class="c">5</td><td class="c">7</td><td class="c">10</td><td>2×7</td><td class="c">14</td></tr>
+    <tr><td>External input (EI)</td><td class="c">3</td><td class="c">4</td><td class="c">6</td><td>3×3 + 5×4 + 4×6</td><td class="c">53</td></tr>
+    <tr><td>External output (EO)</td><td class="c">4</td><td class="c">5</td><td class="c">7</td><td>4×4 + 2×5 + 1×7</td><td class="c">33</td></tr>
+    <tr><td>External inquiry (EQ)</td><td class="c">3</td><td class="c">4</td><td class="c">6</td><td>2×3 + 5×4 + 3×6</td><td class="c">44</td></tr>
+    <tr class="hot"><td colspan="5">Unadjusted function points (UAF)</td><td class="c">200</td></tr>
+  </table></div>
+  <div class="sol"><div><i>Given</i> Total degrees of influence (14 characteristics, each 0–5) = 40</div><div><i>Working</i> VAF = 0.65 + 0.01 × 40 = 1.05. FP = 200 × 1.05</div><div class="ans"><i>Answer</i> 210 function points. In Java (53 LOC per FP) = 11,130 lines of code</div><div class="say"><i>Say</i> Function points measure size independently of technology; the language factor converts size to code.</div></div>
+  <p class="note">Memory aid for weights: files are heavy (ILF 7/10/15, EIF 5/7/10), transactions are light (EI and EQ 3/4/6, EO 4/5/7). Other language factors from the slides: C 128, COBOL 107, C++ 53, Visual Basic 29.</p>
+
+  <h3>5. COCOMO</h3>
+  <div class="eq">Effort (person-months) = a × KDSI<sup>b</sup></div>
+  <div class="eq">Duration (months) = 2.5 × Effort<sup>c</sup> &nbsp;·&nbsp; People = Effort ÷ Duration</div>
+  <div class="scroll"><table>
+    <tr><th>Project type</th><th>When</th><th class="c">a</th><th class="c">b</th><th class="c">c</th></tr>
+    <tr><td>Organic</td><td>Routine, easy, experienced team</td><td class="c">2.4</td><td class="c">1.05</td><td class="c">0.38</td></tr>
+    <tr><td>Semi-detached</td><td>In between</td><td class="c">3.0</td><td class="c">1.12</td><td class="c">0.35</td></tr>
+    <tr><td>Embedded</td><td>Challenging, new ground</td><td class="c">3.6</td><td class="c">1.20</td><td class="c">0.32</td></tr>
+  </table></div>
+  <div class="sol"><div><i>Given</i> 200 FP in Java, medium difficulty → 200 × 53 = 10,600 LOC = 10.6 KDSI, semi-detached</div><div><i>Working</i> Effort = 3.0 × 10.6<sup>1.12</sup> = 42.21. Duration = 2.5 × 42.21<sup>0.35</sup> = 9.26. People = 42.21 ÷ 9.26</div><div class="ans"><i>Answer</i> 42.21 person-months, 9.26 months, about 4.55 (so 5) people</div><div class="say"><i>Say</i> KDSI is thousands of lines, so divide LOC by 1,000 first. One person-month = 152 hours.</div></div>
+
+  <h3>6. Earned value</h3>
+  <div class="eq">CV = EV − AC &nbsp;·&nbsp; SV = EV − PV &nbsp;·&nbsp; CPI = EV ÷ AC &nbsp;·&nbsp; SPI = EV ÷ PV &nbsp;·&nbsp; CR = CPI × SPI</div>
+  <div class="eq">EV = % complete × budget &nbsp;·&nbsp; PV = % planned × budget</div>
+  <div class="sol"><div><i>Given</i> Budget ₹200 lakh, 12 months. Today: planned 50% done, actually 40% done, spent ₹90 lakh</div><div><i>Working</i> PV = 100, EV = 80, AC = 90. CV = −10. SV = −20. CPI = 80 ÷ 90 = 0.89. SPI = 80 ÷ 100 = 0.80. CR = 0.71</div><div class="ans"><i>Answer</i> Over budget and behind schedule</div><div class="say"><i>Say</i> Every rupee spent earns 89 paise of work, and work is moving at 80% of the planned rate.</div></div>
+  <p class="note">Names on the slides: PV = BCWS, EV = BCWP, AC = ACWP. Negative variance or index below 1 is bad. If asked to forecast (textbook, not on the slides): estimate at completion = budget ÷ CPI = 200 ÷ 0.889 = ₹225 lakh; estimated time = 12 ÷ SPI = 15 months.</p>
+
+  <h3>7. Payback, ROI and NPV</h3>
+  <div class="eq">Payback = time until cumulative benefits ≥ cumulative costs</div>
+  <div class="eq">ROI = (total benefits − total costs) ÷ total costs</div>
+  <div class="eq">NPV = Σ (benefit − cost)<sub>t</sub> ÷ (1 + r)<sup>t</sup></div>
+  <div class="sol"><div><i>Given</i> Cost ₹100 lakh now. Benefit ₹40 lakh a year for 4 years. Discount rate 10%</div><div><i>Working</i> Payback: 40, 80, 120 → 2 + 20 ÷ 40 = 2.5 years. ROI = (160 − 100) ÷ 100 = 60%. NPV = −100 + 40 × (0.909 + 0.826 + 0.751 + 0.683) = −100 + 126.8</div><div class="ans"><i>Answer</i> Payback 2.5 years · ROI 60% · NPV ≈ +₹26.8 lakh</div><div class="say"><i>Say</i> Positive NPV means the project earns more than the 10% required return, so it is worth selecting.</div></div>
+  <p class="note">The slides name these as the business case models without formulas; these are the textbook versions. With discounting, ROI = NPV ÷ discounted costs = 26.8%.</p>
+
+  <h3>8. Risk score, expected value, decision tree</h3>
+  <div class="eq">Risk score = probability × impact &nbsp;·&nbsp; Expected value = Σ (probability × outcome)</div>
+  <div class="sol"><div><i>Given</i> Full testing costs $10,000 with a 5% chance of failure costing $2,000. Limited testing costs $8,000 with a 70% chance of failure costing $8,000</div><div><i>Working</i> Full = 10,000 + 0.05 × 2,000 = 10,100. Limited = 8,000 + 0.70 × 8,000 = 13,600</div><div class="ans"><i>Answer</i> Choose full testing: expected cost $10,100 against $13,600</div><div class="say"><i>Say</i> The cheaper option up front is the costlier one once the risk is priced in.</div></div>
+  <p class="note">Risk ranking from the slides: 80% × 6 = 4.8 ranks first, 60% × 7 = 4.2 second, 50% × 6 = 3.0 third. Respond to the top of the list; you can't respond to everything.</p>
+
+  <h3>9. Communication channels</h3>
+  <div class="eq">Channels = n(n − 1) ÷ 2</div>
+  <div class="sol"><div><i>Working</i> 4 people → 4×3 ÷ 2 = 6. 8 people → 8×7 ÷ 2 = 28</div><div class="say"><i>Say</i> Doubling the team more than quadruples the channels, which is why adding people to a late project slows it down.</div></div>
+
+  <h3>10. Resource loading and leveling</h3>
+  <div class="sol"><div><i>Given</i> A: 2 days, 2 workers, 3 days slack. B: 5 days, 4 workers, critical. C: 3 days, 2 workers, 2 days slack. All can start on day 0</div><div><i>Working</i> All together: days 0–2 need 2 + 4 + 2 = 8 workers. Delay C by 2 days (its slack): days 0–2 need A + B = 6, days 2–5 need B + C = 6</div><div class="ans"><i>Answer</i> Peak falls from 8 to 6 workers; the 5-day finish is unchanged</div><div class="say"><i>Say</i> Leveling uses slack on non-critical tasks to smooth demand without moving the end date.</div></div>
+  <p class="note">Also know the estimate ranges: rough order of magnitude −50% to +100%, budgetary −10% to +25%, definitive −5% to +10%. A ROM of ₹10 lakh could really be ₹5–20 lakh.</p>
+
+  <h3>Practice: do these on paper, then open</h3>
+  <details class="qa"><summary>PERT: O = 4, M = 7, P = 16 days. Expected duration?</summary><p>(4 + 28 + 16) ÷ 6 = 48 ÷ 6 = <b>8 days</b>.</p></details>
+  <details class="qa"><summary>Network: A (3) starts. B (4) and C (2) follow A. D (5) follows B. E (6) follows C. F (2) follows D and E. Find the critical path, duration, and slack of C and E.</summary><p>A-B-D-F = 3 + 4 + 5 + 2 = 14. A-C-E-F = 3 + 2 + 6 + 2 = 13. <b>Critical path A-B-D-F, 14 days.</b> C and E share <b>1 day</b> of total slack.</p></details>
+  <details class="qa"><summary>Earned value: budget ₹500 lakh, 10 months. At month 4: planned 40%, actual 30% complete, spent ₹180 lakh. Assess and forecast.</summary><p>PV = 200, EV = 150, AC = 180. CV = −30, SV = −50. CPI = 0.83, SPI = 0.75. <b>Over budget and behind schedule.</b> Forecast: cost 500 ÷ 0.833 = ₹600 lakh; time 10 ÷ 0.75 = 13.3 months.</p></details>
+  <details class="qa"><summary>Earned value: PV = 50, EV = 60, AC = 55. Healthy?</summary><p>CV = +5, SV = +10, CPI = 1.09, SPI = 1.20. <b>Under budget and ahead of schedule.</b></p></details>
+  <details class="qa"><summary>Function points: 2 average ILF, 1 low EIF, 4 average EI, 3 low EO, 2 high EQ. TDI = 30. Find FP and Java LOC.</summary><p>UAF = 2×10 + 1×5 + 4×4 + 3×4 + 2×6 = 20 + 5 + 16 + 12 + 12 = 65. VAF = 0.65 + 0.30 = 0.95. FP = 65 × 0.95 = <b>61.75</b>. LOC = 61.75 × 53 ≈ <b>3,273</b>.</p></details>
+  <details class="qa"><summary>COCOMO: an organic project of 20 KDSI. Effort, duration, team size?</summary><p>Effort = 2.4 × 20<sup>1.05</sup> ≈ <b>55.8 person-months</b>. Duration = 2.5 × 55.8<sup>0.38</sup> ≈ <b>11.5 months</b>. People ≈ 4.8, so <b>5</b>.</p></details>
+  <details class="qa"><summary>COCOMO: an embedded project of 50 KDSI.</summary><p>Effort = 3.6 × 50<sup>1.20</sup> ≈ <b>394 person-months</b>. Duration = 2.5 × 394<sup>0.32</sup> ≈ <b>16.9 months</b>. People ≈ <b>23</b>.</p></details>
+  <details class="qa"><summary>A team grows from 5 to 10 people. How many channels were added?</summary><p>5 → 10 channels. 10 → 45 channels. <b>35 added.</b></p></details>
+  <details class="qa"><summary>Rank these risks: A 40% × 4, B 50% × 6, C 10% × 9, D 80% × 6.</summary><p>A 1.6, B 3.0, C 0.9, D 4.8. Order: <b>D, B, A, C</b>. Note that C has the highest impact but ranks last because it is unlikely.</p></details>
+  <details class="qa"><summary>A project costs ₹60 lakh now and returns ₹25 lakh a year for 3 years. Payback and simple ROI?</summary><p>Cumulative 25, 50, 75 → payback = 2 + 10 ÷ 25 = <b>2.4 years</b>. ROI = (75 − 60) ÷ 60 = <b>25%</b>.</p></details>
+  <label class="done"><input type="checkbox" data-k="num"> I did the practice on paper</label>
+</section>
+
+<section id="draw">
+  <h2>Diagrams to draw <span class="tag t-must">Must</span></h2>
+  <p class="one">A labelled diagram earns marks faster than a paragraph. These are the ones worth knowing, drawn the way you can copy them with a pen and ruler in under a minute. Practise the first eight; recognise the rest.</p>
+  <div class="dgs" id="dgs"></div>
+  <h3>Tables to draw</h3>
+  <div class="grid">
+    <div class="card"><h3>RACI chart</h3>
+      <div class="scroll"><table><tr><th>Task</th><th class="c">PM</th><th class="c">Analyst</th><th class="c">Dev</th><th class="c">Sponsor</th></tr>
+      <tr><td>Requirements</td><td class="c">A</td><td class="c">R</td><td class="c">C</td><td class="c">I</td></tr>
+      <tr><td>Build</td><td class="c">A</td><td class="c">C</td><td class="c">R</td><td class="c">I</td></tr>
+      <tr><td>Sign-off</td><td class="c">R</td><td class="c">I</td><td class="c">I</td><td class="c">A</td></tr></table></div>
+      <p class="mute">Rule: exactly one A in every row. Use it for any "who does what" or resource question.</p></div>
+    <div class="card"><h3>Communications plan</h3>
+      <div class="scroll"><table><tr><th>Who</th><th>What</th><th>How</th><th>When</th></tr>
+      <tr><td>Sponsor</td><td>Status report</td><td>E-mail + meeting</td><td>Monthly</td></tr>
+      <tr><td>Team</td><td>Progress, blockers</td><td>Stand-up</td><td>Daily</td></tr>
+      <tr><td>Users</td><td>Demo</td><td>Review meeting</td><td>Each sprint</td></tr></table></div>
+      <p class="mute">Add a line below it for escalation. Use it for any communications question.</p></div>
+    <div class="card"><h3>Conflict modes grid</h3>
+      <div class="scroll"><table><tr><th>Relationship ↓ / Task →</th><th class="c">Low</th><th class="c">Medium</th><th class="c">High</th></tr>
+      <tr><td>High</td><td class="c">Smoothing</td><td></td><td class="c">Confrontation, collaborating</td></tr>
+      <tr><td>Medium</td><td></td><td class="c">Compromise</td><td></td></tr>
+      <tr><td>Low</td><td class="c">Withdrawal</td><td></td><td class="c">Forcing</td></tr></table></div></div>
+    <div class="card"><h3>QA vs QC</h3>
+      <div class="scroll"><table><tr><th></th><th>Quality assurance</th><th>Quality control</th></tr>
+      <tr><td>Focus</td><td>Process</td><td>Product</td></tr>
+      <tr><td>Nature</td><td>Preventive</td><td>Detective</td></tr>
+      <tr><td>Tool</td><td>Audits</td><td>Inspection, testing</td></tr>
+      <tr><td>Group</td><td>Executing</td><td>Monitor &amp; control</td></tr></table></div></div>
+  </div>
+  <h3>Chains: just boxes and arrows</h3>
+  <div class="chain"><b>Process groups</b>&nbsp;<span>Initiate</span><span>Plan</span><span>Execute</span><span>Monitor &amp; control</span><span>Close</span></div>
+  <div class="chain"><b>SDLC</b>&nbsp;<span>Planning</span><span>Analysis</span><span>Design</span><span>Implementation</span><span>Maintenance</span></div>
+  <div class="chain"><b>Project life cycle</b>&nbsp;<span>Conceptualise</span><span>Charter &amp; plan</span><span>Execute &amp; control</span><span>Close</span><span>Evaluate</span></div>
+  <div class="chain"><b>Scope</b>&nbsp;<span>Plan</span><span>Collect requirements</span><span>Define</span><span>WBS</span><span>Validate</span><span>Control</span></div>
+  <div class="chain"><b>Risk</b>&nbsp;<span>Plan</span><span>Identify</span><span>Qualitative</span><span>Quantitative</span><span>Respond</span><span>Monitor</span></div>
+  <div class="chain"><b>Tuckman</b>&nbsp;<span>Forming</span><span>Storming</span><span>Norming</span><span>Performing</span><span>Adjourning</span></div>
+  <div class="chain"><b>Lewin</b>&nbsp;<span>Unfreeze</span><span>Change</span><span>Refreeze</span></div>
+  <div class="chain"><b>Grief curve</b>&nbsp;<span>Denial</span><span>Anger</span><span>Bargaining</span><span>Depression</span><span>Acceptance</span></div>
+  <div class="chain"><b>Testing</b>&nbsp;<span>Unit</span><span>Integration</span><span>System</span><span>User acceptance</span></div>
+  <div class="chain"><b>Value chain</b>&nbsp;<span>Vision &amp; mission</span><span>Strategy</span><span>MOV</span></div>
+  <label class="done"><input type="checkbox" data-k="draw"> I drew the first eight from memory</label>
+</section>
+
+<section id="paper">
+  <h2>How to write it on paper</h2>
+  <p class="one">Examiners mark fast. Make the structure visible at a glance: a heading, a definition, a diagram, numbered points with the key terms underlined, and a closing line.</p>
+
+  <h3>The first five minutes</h3>
+  <ol class="steps">
+    <li>Read every question once. Mark the ones you're sure of.</li>
+    <li>Work out your pace: <b>minutes per mark = 110 ÷ total marks</b>. That leaves 10 minutes to review. For a 50-mark paper it is about 2 minutes a mark.</li>
+    <li>Start with your strongest question, numericals included if you're confident. Early marks calm you down.</li>
+    <li>When a question's time is up, leave space and move on. Come back at the end.</li>
+  </ol>
+
+  <h3>How much to write</h3>
+  <div class="scroll"><table>
+    <tr><th>Marks</th><th>What goes on the page</th><th>Length</th></tr>
+    <tr><td>2</td><td>Definition + one example</td><td>3–4 lines</td></tr>
+    <tr><td>5</td><td>Definition + small diagram or list + 4 points</td><td>Half a page</td></tr>
+    <tr><td>10</td><td>Definition + diagram + 6–8 points + application to the case + conclusion</td><td>1.5 pages</td></tr>
+    <tr><td>Case</td><td>Diagnose + framework + apply with facts from the case + recommend + risk</td><td>1.5–2 pages</td></tr>
+    <tr><td>Numerical</td><td>Given + formula + working + boxed answer with units + one line of meaning</td><td>As needed</td></tr>
+  </table></div>
+
+  <h3>Page rules</h3>
+  <div class="grid">
+    <div class="card"><ul><li>Underline the question number and the key term in your first line.</li><li>Numbered points, one idea each. No long paragraphs.</li><li>Underline 1–2 key words per point: the examiner's eye goes there.</li><li>Leave a line between points and half a page between answers.</li></ul></div>
+    <div class="card"><ul><li>Diagrams in pencil with a ruler, in a box, with a title under it and every part labelled.</li><li>Tables for any comparison ("distinguish between…").</li><li>Use the names and facts from the case in your sentences.</li><li>End with one line starting "Therefore" or "Recommendation:".</li></ul></div>
+    <div class="card"><ul><li>Numericals: formula first, then substitute, one step per line.</li><li>Box the final answer and write the unit (days, ₹ lakh, person-months).</li><li>State any assumption in one line.</li><li>Never leave a blank: a definition and a diagram alone earn something.</li></ul></div>
+  </div>
+
+  <h3>Sample: a case question on choosing the model (10 marks)</h3>
+  <p class="mute">Question: "A college has licensed a GenAI platform but has not decided what to use it for. Recommend a development approach."</p>
+  <div class="paper">
+    <div class="h"><span class="u">Q3. Approach for the GenAI platform project</span></div>
+    <div><span class="u">1. Diagnosis:</span> Goal is <span class="u">not clear</span> (no use case chosen yet).</div>
+    <div class="in">Solution is <span class="u">clear</span> (platform already licensed).</div>
+    <div class="in">→ <span class="u">Quadrant 4: use-case discovery</span> ("solution searching for a problem")</div>
+    <div><span class="dia">draw the 2 × 2 goal / solution matrix here, shade Q4</span></div>
+    <div><span class="u">2. Recommended model:</span> <span class="u">Iterative + design thinking</span>. Waterfall is unsuitable</div>
+    <div class="in">because requirements cannot be fixed up front.</div>
+    <div><span class="u">3. How to run it:</span></div>
+    <div class="in">a) Discovery workshops with faculty, students and admin staff</div>
+    <div class="in">b) 2–3 <span class="u">prototypes / pilots</span>, not a full-scale build</div>
+    <div class="in">c) Short sprints; demo and feedback after each</div>
+    <div><span class="u">4. Core risk:</span> <span class="u">solving the wrong problem</span> → low adoption.</div>
+    <div class="in">Control: involve business users, validate value before scaling.</div>
+    <div><span class="u">5. Conclusion:</span> Once a valuable use case is validated the project</div>
+    <div class="in">moves to <span class="u">Quadrant 1</span> and can follow a linear / incremental plan.</div>
+  </div>
+
+  <h3>Sample: a short note (5 marks)</h3>
+  <p class="mute">Question: "Write a short note on scope creep."</p>
+  <div class="paper">
+    <div class="h"><span class="u">Q5(a). Scope creep</span></div>
+    <div><span class="u">Definition:</span> Adding features or work <span class="u">beyond the agreed scope</span> without</div>
+    <div class="in">customer approval or adjusting time, cost and resources.</div>
+    <div><span class="u">Causes:</span> 1) vague requirements &nbsp; 2) direct client–developer contact</div>
+    <div class="in">3) no change process &nbsp; 4) design started before analysis</div>
+    <div><span class="u">Effect:</span> <span class="dia">triple-constraint triangle: scope ↑ so time ↑ or cost ↑</span></div>
+    <div><span class="u">Control:</span> 1) scope statement with <span class="u">exclusions</span></div>
+    <div class="in">2) <span class="u">change request form</span> + log, with impact analysis</div>
+    <div class="in">3) sponsor sign-off before any change is built</div>
+    <div><span class="u">Related:</span> scope grope (can't define) · scope leap (strategy shifts)</div>
+  </div>
+
+  <h3>Sample: a numerical</h3>
+  <div class="paper">
+    <div class="h"><span class="u">Q2. Earned value analysis</span></div>
+    <div><span class="u">Given:</span> PV = 100, &nbsp;EV = 80, &nbsp;AC = 90 &nbsp;(₹ lakh)</div>
+    <div><span class="u">Formulae:</span> CV = EV − AC &nbsp;&nbsp; SV = EV − PV</div>
+    <div class="in">CPI = EV / AC &nbsp;&nbsp; SPI = EV / PV</div>
+    <div><span class="u">Working:</span> CV = 80 − 90 = −10 &nbsp;&nbsp;&nbsp; SV = 80 − 100 = −20</div>
+    <div class="in">CPI = 80 / 90 = 0.89 &nbsp;&nbsp; SPI = 80 / 100 = 0.80</div>
+    <div><span class="box">CV = −₹10 lakh, SV = −₹20 lakh, CPI = 0.89, SPI = 0.80</span></div>
+    <div><span class="u">Interpretation:</span> CPI &lt; 1 → <span class="u">over budget</span>. SPI &lt; 1 → <span class="u">behind schedule</span>.</div>
+    <div><span class="u">Action:</span> find the cause, check the critical path, raise a change request.</div>
+  </div>
+
+  <h3>Question → what to write</h3>
+  <div class="grid">
+    <div class="card ask"><h3>"Which approach?"</h3><p>Quadrant → model → why → how to run it → core risk. Draw the 2 × 2 matrix.</p></div>
+    <div class="card ask"><h3>"Requirements keep changing"</h3><p>Scope creep → change control → effect on time and cost. If change is the nature of the project, the model is wrong: go iterative.</p></div>
+    <div class="card ask"><h3>"The project is late"</h3><p>Critical path → crash or fast track → Brooks' law → talk to the sponsor. Draw a small network.</p></div>
+    <div class="card ask"><h3>"Over budget"</h3><p>Earned value numbers → interpret → cause → corrective action through change control.</p></div>
+    <div class="card ask"><h3>"Team overloaded or in conflict"</h3><p>Resource histogram → leveling. Or Tuckman's storming stage → confrontation / problem-solving mode.</p></div>
+    <div class="card ask"><h3>"Nobody knew / stakeholders upset"</h3><p>Communications plan table → right medium → power/interest grid → issue log.</p></div>
+    <div class="card ask"><h3>"Users won't adopt it"</h3><p>Change management → Lewin's three steps → WIIFM, quick wins, visible sponsor.</p></div>
+    <div class="card tip"><h3>If you blank</h3><p>Fall back on two universal structures: the <b>triple constraint</b> (what does this do to scope, time, cost?) and <b>plan → do → control</b>. Almost any question can be answered through one of them.</p></div>
+  </div>
+  <label class="done"><input type="checkbox" data-k="paper"> I wrote one sample answer by hand</label>
+</section>
+
+<section id="test">
+  <h2>Self-test: 22 quick ones</h2>
+  <p class="one">Answer out loud before opening. If you get 16, you're in good shape.</p>
+  <div id="qs"></div>
+</section>
+
+</main>
+<footer><div class="wrap">Built from your seven slide decks, your notes file and the ADS 6604 course outline. Priority tags follow the outline's course outcomes. Practice problems, the crashing example and the payback / ROI / NPV example are my own, using standard textbook methods. Session 20 ("Project knowledge management") has no slides in what you sent, so it isn't covered beyond lessons learned.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+document.body.classList.add('js');
+let st={};try{st=JSON.parse(localStorage.getItem('itpm-v3')||'{}')||{}}catch(e){}
+st.done=st.done||{};
+const save=()=>{try{localStorage.setItem('itpm-v3',JSON.stringify(st))}catch(e){}};
+let nid=0;const INDEX=[],SEC={};
+const noteHTML=nt=>{const p=nt.split(' · ');return p.length>=3?'<ul>'+p.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':esc(nt)};
+const rows=(kids,sec,path)=>'<div class="rows">'+kids.map(k=>{k.id='n'+(nid++);INDEX.push({sec,id:k.id,lb:k.lb,nt:k.nt});
+  const has=k.kids.length;
+  const r=(k.nt||has)?`<div class="row${has?' par':''}${k.nt?'':' nodef'}" id="${k.id}"><div class="term">${esc(k.lb)}</div>${k.nt?`<div class="def" tabindex="0">${noteHTML(k.nt)}</div>`:''}</div>`:`<div class="row solo" id="${k.id}"><div class="term">${esc(k.lb)}</div></div>`;
+  return r+(has?`<div class="sub">${rows(k.kids,sec,k.lb)}</div>`:'')}).join('')+'</div>';
+const treeHTML=root=>{const lab=n=>`<span class="lb">${esc(n.lb)}</span>${n.nt?`<span class="nt">${esc(n.nt)}</span>`:''}`;
+  const node=(n,d)=>n.kids.length?`<li><details${d<=1?' open':''}><summary>${lab(n)}</summary><ul>${n.kids.map(k=>node(k,d+1)).join('')}</ul></details></li>`:`<li class="leaf">${lab(n)}</li>`;
+  return `<div class="tree"><ul>${root.kids.map(n=>node(n,0)).join('')}</ul></div>`};
+for(const src of $$('script.tr')){
+  const sec=src.closest('section'),sid=sec.id;
+  const lines=src.textContent.split('\n').filter(l=>l.trim());
+  const base=lines[0].match(/^ */)[0].length;
+  const root={kids:[]},stack=[{d:-1,n:root}];
+  for(const l of lines){
+    const d=(l.match(/^ */)[0].length-base)/2,i=l.indexOf(' | ');
+    const n={lb:(i<0?l:l.slice(0,i)).trim(),nt:i<0?'':l.slice(i+3).trim(),kids:[]};
+    while(stack[stack.length-1].d>=d)stack.pop();
+    stack[stack.length-1].n.kids.push(n);stack.push({d,n});
+  }
+  const top=root.kids.length===1?root.kids[0]:{lb:sid,nt:'',kids:root.kids};
+  const S=SEC[sid]||(SEC[sid]={cards:[],trees:[]});
+  const walk=(n,path)=>{for(const k of n.kids){
+    if(k.nt)S.cards.push({p:path,q:k.lb,a:noteHTML(k.nt)});
+    else if(k.kids.length)S.cards.push({p:path,q:'List: '+k.lb,a:'<ul>'+k.kids.map(c=>`<li>${esc(c.lb)}</li>`).join('')+'</ul>'});
+    walk(k,k.lb)}};
+  walk(top,top.lb);
+  let html='',loose=[];const br=[];
+  const flush=()=>{if(loose.length){html+=`<article class="br">${rows(loose,sid,top.lb)}</article>`;loose=[]}};
+  for(const b of top.kids){
+    if(!b.kids.length){loose.push(b);continue}
+    flush();b.id='n'+(nid++);INDEX.push({sec:sid,id:b.id,lb:b.lb,nt:b.nt});br.push(b);
+    html+=`<article class="br" id="${b.id}"><h3>${esc(b.lb)}</h3>${b.nt?`<div class="bnt" tabindex="0">${noteHTML(b.nt)}</div>`:''}${rows(b.kids,sid,b.lb)}</article>`;
+  }
+  flush();
+  const map=br.length>1?`<div class="tmap"><div class="troot">${esc(top.lb)}</div><ol>${br.map(b=>`<li><button type="button" data-go="${b.id}">${esc(b.lb)}</button></li>`).join('')}</ol></div>`:'';
+  const box=document.createElement('div');
+  box.innerHTML=`<div class="v-notes">${map}${html}</div><div class="v-tree"></div>`;
+  src.after(box);S.trees.push({box,root});
+}
+for(const sid in SEC){const first=SEC[sid].trees[0].box;
+  const m=document.createElement('div');
+  m.innerHTML=`<div class="modes" role="group" aria-label="Study mode"><span>Study mode</span><button type="button" data-m="notes">Read</button><button type="button" data-m="recall">Recall</button><button type="button" data-m="cards">Flashcards</button><button type="button" data-m="tree">Tree</button></div><p class="hint" aria-live="polite"></p><div class="fc"></div>`;
+  first.before(m);}
+const fcDraw=sec=>{const S=SEC[sec.id],c=S.cards[S.order[S.i]],el=S.fc;$('.fpath',el).textContent=c.p;$('.fq',el).textContent=c.q;const a=$('.fa',el);a.innerHTML=c.a;a.hidden=true;$('[data-f=flip]',el).textContent='Show answer';$('.fcount',el).textContent=(S.i+1)+' of '+S.cards.length};
+const fcInit=sec=>{const S=SEC[sec.id];if(S.fc)return;S.i=0;S.order=S.cards.map((_,i)=>i);
+  const el=$('.fc',sec);el.innerHTML=`<div class="fcard" tabindex="0" role="button" aria-label="Flashcard. Activate to show or hide the answer"><div class="fpath"></div><div class="fq"></div><div class="fa" hidden></div></div><div class="fbtn"><button type="button" data-f="prev">← Back</button><button type="button" class="go" data-f="flip">Show answer</button><button type="button" data-f="next">Next →</button><button type="button" data-f="mix">Shuffle</button><span class="fcount"></span></div>`;
+  S.fc=el;fcDraw(sec)};
+const fcAct=(sec,f)=>{const S=SEC[sec.id];if(!S||!S.fc)return;
+  if(f==='flip'){const a=$('.fa',S.fc);a.hidden=!a.hidden;$('[data-f=flip]',S.fc).textContent=a.hidden?'Show answer':'Hide answer';return}
+  if(f==='mix'){for(let i=S.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[S.order[i],S.order[j]]=[S.order[j],S.order[i]]}S.i=0}
+  else S.i=(S.i+(f==='next'?1:-1)+S.cards.length)%S.cards.length;
+  fcDraw(sec)};
+const tx=(x,y,t,c='',an='middle')=>{const L=String(t).split('|');return `<text class="${c}" x="${x}" y="${y-(L.length-1)*7.5}" text-anchor="${an}">${L.map((s,i)=>`<tspan x="${x}" dy="${i?15:0}">${s}</tspan>`).join('')}</text>`};
+const ts=(x,y,t,c='')=>tx(x,y,t,c,'start');
+const B=(x,y,w,h,t,c='')=>`<rect class="bx ${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`+tx(x+w/2,y+h/2+4.5,t);
+const A=(x1,y1,x2,y2,c='')=>`<line class="ar ${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#ah)"/>`;
+const P=(d,c='')=>`<path class="ar ${c}" d="${d}" marker-end="url(#ah)"/>`;
+const L=(x1,y1,x2,y2,c='')=>`<line class="ln ${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+const C=(x,y,r)=>`<circle class="bx" cx="${x}" cy="${y}" r="${r}"/>`;
+const grid4=(a,b,c,d,y1,y2,x1,x2)=>B(92,14,148,96,a)+B(246,14,148,96,b,'fill')+B(92,116,148,96,c)+B(246,116,148,96,d)+tx(46,62,y1,'b')+tx(46,164,y2,'b')+tx(166,234,x1,'b')+tx(320,234,x2,'b');
+const DG=[
+{t:'1. Goal / solution matrix',h:246,s:grid4('Q2|Iterative /|Adaptive','Q1|Linear /|Incremental','Q3|Adaptive /|Extreme','Q4|Iterative +|design thinking','Goal|clear','Goal|not clear','Solution not clear','Solution clear'),
+ d:'A square split in four. Label the two axes, then write quadrant number and method in each box.',u:'Any "which methodology" case. Shade the quadrant the case falls in.'},
+{t:'2. The five models',h:190,s:[8,88,168,248,328].map((x,i)=>B(x,44,66,32,['Scope','Design','Build','Test','Deploy'][i])).join('')+[74,154,234,314].map(x=>A(x,60,x+13,60)).join('')+P('M361 44 V22 H201 V42')+tx(281,15,'Incremental: next release','sm')+P('M272 76 V100 H208 V78')+tx(240,113,'Iterative','sm')+P('M281 76 V128 H121 V78')+tx(200,141,'Adaptive','sm')+P('M290 76 V156 H41 V78')+tx(165,169,'Extreme','sm')+tx(200,186,'Linear: straight through, no loop','sm'),
+ d:'Five boxes in a row. Add return arrows from Test: to Build (iterative), Design (adaptive), Scope (extreme).',u:'Comparing models. The less you know, the further back the loop goes.'},
+{t:'3. Scrum cycle',h:196,s:B(8,60,92,40,'Product|backlog')+A(100,80,123,80)+B(124,60,92,40,'Sprint|backlog')+A(216,80,244,80)+C(285,80,40)+tx(285,84,'Sprint|2–4 weeks')+C(350,36,16)+tx(322,12,'Daily Scrum, 24 h','sm')+A(285,120,285,150)+B(225,151,120,38,'Shippable|increment')+P('M225 170 H54 V102')+tx(140,163,'Sprint review + retrospective','sm'),
+ d:'Two backlog boxes, a big sprint loop with a small daily loop on it, an output box, and a feedback arrow.',u:'Any agile or Scrum question. Add the three roles in a line underneath.'},
+{t:'4. Work breakdown structure',h:200,s:B(150,8,100,30,'1.0 Website')+L(200,38,200,54)+L(50,54,350,54)+[50,150,250,350].map(x=>L(x,54,x,68)).join('')+B(6,68,88,30,'1.1 Analysis')+B(106,68,88,30,'1.2 Design')+B(206,68,88,30,'1.3 Build')+B(306,68,88,30,'1.4 Proj. mgmt')+L(116,98,116,170)+L(116,128,128,128)+L(116,170,128,170)+B(128,113,124,30,'1.2.1 Wireframes')+B(128,155,124,30,'1.2.2 Visual design')+tx(326,140,'Lowest level =|work package|(8–80 hours)','sm'),
+ d:'Project at the top, 4–5 deliverables or phases below, then break one or two down. Number every box.',u:'Scope questions, "prepare a WBS for…". Always include project management as a branch.'},
+{t:'5. Network diagram with critical path',h:238,s:B(4,100,44,30,'Start')+B(80,20,44,30,'A 1')+B(80,100,44,30,'B 2','crit')+B(80,180,44,30,'C 3')+B(165,20,44,30,'D 4')+B(165,72,44,30,'E 5','crit')+B(165,126,44,30,'F 4')+B(165,180,44,30,'G 6')+B(250,45,44,30,'H 6','crit')+B(250,180,44,30,'I 2')+B(336,100,44,30,'J 3','crit')+A(48,108,79,40)+A(48,115,79,115,'crit')+A(48,122,79,190)+A(124,35,164,35)+A(124,110,164,90,'crit')+A(124,120,164,140)+A(124,195,164,195)+A(209,35,249,55)+A(209,84,249,65,'crit')+A(209,195,249,195)+A(294,62,345,99,'crit')+A(209,141,335,118)+A(294,192,350,131)+tx(200,230,'Critical path B → E → H → J = 16 days','r'),
+ d:'One box per activity with its duration, arrows for "must finish before". Go over the longest path twice with the pen.',u:'Every critical path numerical. Draw it even if not asked; it shows your working.'},
+{t:'6. Activity node for the two passes',h:146,s:`<rect class="bx" x="110" y="20" width="180" height="96" rx="4"/>`+L(110,52,290,52)+L(110,84,290,84)+L(170,20,170,52)+L(230,20,230,52)+L(170,84,170,116)+L(230,84,230,116)+tx(140,41,'ES')+tx(200,41,'Duration')+tx(260,41,'EF')+tx(200,73,'Activity','b')+tx(140,105,'LS')+tx(200,105,'Slack')+tx(260,105,'LF')+tx(200,136,'Forward pass fills the top, backward pass the bottom','sm'),
+ d:'A box in three rows. Top: ES, duration, EF. Bottom: LS, slack, LF.',u:'When the question asks for early/late dates or float. A table works too.'},
+{t:'7. Gantt chart',h:190,s:['Analysis','Design','Build','Test','Go-live'].map((t,i)=>tx(42,43+i*30,t)).join('')+L(84,20,84,172)+[0,1,2,3,4,5].map(i=>tx(110+i*52,14,'W'+(i+1),'sm')).join('')+`<rect class="bar" x="84" y="32" width="70" height="14" rx="3"/><rect class="bar" x="162" y="62" width="72" height="14" rx="3"/><rect class="bar" x="242" y="92" width="82" height="14" rx="3"/><rect class="bar" x="332" y="122" width="34" height="14" rx="3"/><path class="ahp" d="M374 149l9 9-9 9-9-9z"/>`+P('M154 39 h14 v21')+P('M234 69 h14 v21')+P('M324 99 h14 v21')+P('M366 129 h8 v18')+tx(200,186,'Bar = duration · arrow = dependency · diamond = milestone','sm'),
+ d:'Tasks down the left, weeks across the top, a bar for each task, arrows between dependent bars.',u:'Schedule questions. A tracking Gantt adds a second bar per task for actual progress.'},
+{t:'8. Triple constraint',h:214,s:`<path class="bx" d="M200 16L46 190H354z"/>`+tx(200,130,'Quality','b')+tx(92,98,'Scope','b')+tx(308,98,'Time','b')+tx(200,208,'Cost','b'),
+ d:'A triangle with scope, time and cost on the sides and quality in the middle.',u:'Scope creep, trade-offs, "what happens if the deadline moves". Works in almost any answer.'},
+{t:'9. Process groups and PDCA',h:190,s:B(5,20,84,30,'Initiating')+A(89,35,172,31)+B(175,20,70,30,'Plan')+B(272,73,60,30,'Do')+B(175,126,70,30,'Check')+B(98,73,60,30,'Act')+P('M245 35 Q302 35 302 71')+P('M302 103 Q302 141 247 141')+P('M175 141 Q128 141 128 105')+P('M128 73 Q132 50 173 44')+A(332,88,345,88)+B(346,73,50,30,'Close')+tx(210,92,'repeat','sm')+tx(200,180,'Monitoring &amp; controlling runs through every phase','sm'),
+ d:'Initiating on the left, a Plan–Do–Check–Act loop in the middle, Closing on the right.',u:'Process group questions and integration management.'},
+{t:'10. Waterfall',h:196,s:['Requirements','Design','Build','Test','Deploy'].map((t,i)=>B(8+i*62,10+i*36,110,28,t)+(i<4?P(`M${118+i*62} ${24+i*36} h20 v20`):'')).join(''),
+ d:'A staircase of boxes going down to the right, one arrow per step.',u:'Linear model. For staged waterfall, repeat the last three steps for each release.'},
+{t:'11. Resource histogram and leveling',h:190,s:L(40,40,40,150)+L(40,150,180,150)+`<rect class="bar" x="40" y="54" width="52" height="96"/><rect class="bar" x="92" y="78" width="26" height="72"/><rect class="bar" x="118" y="102" width="52" height="48"/>`+L(40,78,180,78,'dash')+tx(66,48,'8')+tx(105,72,'6')+tx(144,96,'4')+tx(110,168,'Before: peak 8','b')+L(230,40,230,150)+L(230,150,370,150)+`<rect class="bar2" x="230" y="78" width="130" height="72"/>`+tx(295,72,'6')+tx(295,168,'After leveling: flat 6','b')+tx(200,186,'Workers needed per day','sm'),
+ d:'Two bar charts side by side: uneven bars before, flat bars after. Mark the capacity line.',u:'Overallocation and resource leveling questions.'},
+{t:'12. Power / interest grid',h:246,s:grid4('Keep|satisfied','Manage|closely','Monitor','Keep|informed','High|power','Low|power','Low interest','High interest'),
+ d:'A square split in four with power up the side and interest along the bottom.',u:'Stakeholder questions. Place the people from the case in the boxes.'},
+{t:'13. Cost of quality',h:196,s:B(140,8,120,30,'Cost of quality')+L(200,38,200,52)+L(100,52,300,52)+L(100,52,100,64)+L(300,52,300,64)+B(30,64,140,34,'Conformance|(avoid failures)')+B(230,64,140,34,'Non-conformance|(due to failures)')+L(100,98,100,112)+L(52,112,148,112)+L(52,112,52,124)+L(148,112,148,124)+B(8,124,88,44,'Prevention|training')+B(104,124,88,44,'Appraisal|testing')+L(300,98,300,112)+L(252,112,348,112)+L(252,112,252,124)+L(348,112,348,124)+B(208,124,88,44,'Internal|rework')+B(304,124,88,44,'External|warranty')+tx(200,188,'Spend on the left to save on the right','sm'),
+ d:'A three-level tree: one box, two boxes, four boxes, with an example in each.',u:'Quality questions; the outline names cost of quality specifically.'},
+{t:'14. Fishbone (cause and effect)',h:196,s:A(20,100,318,100)+B(320,82,76,36,'Problem')+[90,180,270].map(x=>L(x-36,34,x,100)+L(x-36,166,x,100)).join('')+tx(54,26,'People')+tx(144,26,'Methods')+tx(234,26,'Management')+tx(54,184,'Technology')+tx(144,184,'Measurement')+tx(234,184,'Environment'),
+ d:'A spine pointing at the problem, three bones above and three below, a cause category on each.',u:'Quality tools and risk identification. Write the case\u2019s problem in the head.'},
+{t:'15. Earned value curves',h:206,s:L(40,20,40,180)+L(40,180,385,180)+`<path class="ln blue" d="M40 180 C150 176 210 70 370 40"/><path class="ln red" d="M40 180 C120 172 170 100 230 62"/><path class="ln grn" d="M40 180 C130 178 180 150 230 128"/>`+L(230,30,230,180,'dash')+tx(380,34,'PV','b')+tx(246,60,'AC','b')+tx(246,132,'EV','b')+tx(230,196,'Today','sm')+tx(340,196,'Time','sm')+tx(22,100,'Cost','sm')+tx(312,148,'EV below PV = behind','sm')+tx(312,163,'AC above EV = over budget','sm'),
+ d:'Cost against time. One planned curve to the end; actual cost and earned value curves up to today.',u:'After any earned value calculation, to show you understand the picture.'},
+{t:'16. Maslow\u2019s hierarchy',h:200,s:`<path class="bx" d="M150 10L10 190H290z"/>`+L(122,46,178,46)+L(94,82,206,82)+L(66,118,234,118)+L(38,154,262,154)+ts(182,34,'Self-actualisation')+ts(210,70,'Esteem')+ts(238,106,'Social')+ts(266,142,'Safety')+ts(294,178,'Physiological')+tx(150,70,'4')+tx(150,106,'3')+tx(150,142,'2')+tx(150,178,'1')+tx(150,40,'5','sm'),
+ d:'A triangle cut into five layers, labelled from the bottom up.',u:'Motivation questions. Add: a satisfied need no longer motivates.'},
+{t:'17. Communication channels',h:170,s:[[140,30,260,30],[260,30,260,130],[260,130,140,130],[140,130,140,30],[140,30,260,130],[260,30,140,130]].map(p=>L(...p)).join('')+[[140,30],[260,30],[260,130],[140,130]].map(p=>C(p[0],p[1],13)).join('')+tx(200,162,'n = 4 → 4 × 3 ÷ 2 = 6 channels','b'),
+ d:'Four dots in a square, every dot joined to every other.',u:'Communications questions and Brooks\u2019 law.'},
+{t:'18. Decision tree',h:200,s:`<rect class="bx" x="14" y="88" width="22" height="22"/>`+L(36,99,120,50)+L(36,99,120,150)+C(128,50,8)+C(128,150,8)+ts(8,40,'Full testing $10,000','sm')+ts(8,170,'Limited testing $8,000','sm')+L(136,50,200,30)+L(136,50,200,70)+ts(206,34,'Pass 95% · $0')+ts(206,74,'Fail 5% · $2,000')+ts(318,54,'→ $10,100','r')+L(136,150,200,130)+L(136,150,200,170)+ts(206,134,'Pass 30% · $0')+ts(206,174,'Fail 70% · $8,000')+ts(318,154,'→ $13,600','r')+tx(200,196,'Square = decision · circle = chance','sm'),
+ d:'A square for the decision, a circle for each option, branches with probability and cost, expected value at the end.',u:'Risk numericals that ask you to choose between options.'}
+];
+document.getElementById('dgs').innerHTML=DG.map(g=>`<figure class="dg"><h3>${g.t}</h3><svg viewBox="0 0 400 ${g.h}" role="img" aria-label="${g.t}">${g.s}</svg><p><b>Draw it:</b> ${g.d}</p><p><b>Use it for:</b> ${g.u}</p></figure>`).join('');
+const QA=[
+['Define a project in one line.','A temporary endeavor undertaken to create a unique product, service or result.'],
+['What is the triple constraint?','Scope, time and cost. Changing one affects the others; quality is affected by all three.'],
+['Project vs portfolio management in one phrase each?','Doing projects right vs doing the right projects.'],
+['What is an MOV?','Measurable Organisational Value: the project\u2019s goal as a measurable, agreed, verifiable target with a time frame.'],
+['Goal clear, solution unclear: which quadrant and model?','Quadrant 2, solution discovery. Iterative or adaptive, for example Scrum.'],
+['Goal unclear, solution clear?','Quadrant 4, use-case discovery. Iterative with design thinking, prototypes and pilots; the aim is to move to Quadrant 1.'],
+['Where does the loop return in iterative, adaptive and extreme?','Build, Design and Scope respectively.'],
+['Name the 3 Scrum roles and 3 artifacts.','Product owner, ScrumMaster, team. Product backlog, sprint backlog, burndown chart.'],
+['Name the 5 process groups.','Initiating, planning, executing, monitoring and controlling, closing.'],
+['What does the project charter do?','Formally authorises the project and gives the project manager authority.'],
+['Product scope vs project scope?','Product scope is the features and functions (what). Project scope is the work needed to deliver them (how).'],
+['What three documents form the scope baseline?','Scope statement, WBS and WBS dictionary.'],
+['Scope creep vs scope grope vs scope leap?','Creep: unapproved additions. Grope: can\u2019t define scope. Leap: strategy shifts and the MOV no longer holds.'],
+['What is the critical path?','The longest path through the network; it gives the shortest possible project duration and has the least slack.'],
+['Crashing vs fast tracking?','Crashing adds resources to critical tasks (more cost). Fast tracking overlaps tasks (more risk).'],
+['State Brooks\u2019 law and why it holds.','Adding people to a late software project makes it later, because of training, repartitioning and extra communication channels.'],
+['CPI = 0.8 and SPI = 1.1. Meaning?','Over budget but ahead of schedule.'],
+['QA vs QC?','QA checks the process (audits, preventive). QC checks the product (inspection and testing, detective).'],
+['Four categories of cost of quality?','Prevention and appraisal (conformance); internal failure and external failure (non-conformance).'],
+['Resource leveling in one line?','Resolving overallocation by delaying tasks that have slack, to smooth resource use.'],
+['Four risk response strategies?','Accept, avoid, mitigate, transfer.'],
+['Channels for a team of 6?','6 \u00d7 5 \u00f7 2 = 15.']
+];
+document.getElementById('qs').innerHTML=QA.map(([q,a],i)=>`<details class="qa"><summary>${i+1}. ${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+const main=$('main'),header=$('header'),nav=$('nav'),navw=$('.wrap',nav);
+const pages=$$('main>section'),links=$$('a',navw);
+pages.forEach(p=>{const h=$('h2',p);if(h)h.tabIndex=-1});
+const skip=document.createElement('button');skip.className='skip';skip.type='button';skip.textContent='Skip to content';skip.dataset.skip='1';document.body.prepend(skip);
+const top=document.createElement('div');top.className='top';top.innerHTML='<button type="button" id="mb" aria-expanded="false">☰ Topics</button><span id="tt"></span><span id="pc"></span>';
+header.before(top);
+const back=document.createElement('button');back.className='back';back.type='button';back.setAttribute('aria-label','Close topics');document.body.append(back);
+const pager=document.createElement('div');pager.className='pager';pager.innerHTML='<button type="button" id="pv"></button><button type="button" id="nx"></button>';document.body.append(pager);
+const set=document.createElement('div');set.className='set';
+set.innerHTML='<input id="q" type="search" placeholder="Find a term" aria-label="Find a term"><div id="res"></div><div class="r"><span id="pt"></span></div><div class="r">Text <button type="button" data-fs="-1" aria-label="Smaller text">A−</button><button type="button" data-fs="1" aria-label="Larger text">A+</button><button type="button" id="th"></button></div>';
+$('.nh',navw).after(set);
+const START=['tonight','plan','map'],SKILL=['num','draw','paper','test'];let lastG='';
+const pc={'t-must':'var(--must)','t-should':'var(--should)','t-skim':'var(--skim)'};
+for(const a of links){const id=a.getAttribute('href').slice(1),g=START.includes(id)?'Start here':SKILL.includes(id)?'Exam skills':'Topics';
+  if(g!==lastG){const s=document.createElement('span');s.className='ng';s.textContent=g;a.before(s);lastG=g}
+  const t=$('#'+id+' .tag');if(t)for(const k in pc)if(t.classList.contains(k))a.style.setProperty('--pc',pc[k])}
+const linkFor=i=>pages[i]?links.find(a=>a.getAttribute('href')==='#'+pages[i].id):null;
+const nameOf=i=>{const l=linkFor(i);return l?l.textContent:''};
+const boxes=$$('input[data-k]'),bar=$('#bar i');
+const upd=()=>{const n=boxes.filter(b=>b.checked).length;bar.style.width=(100*n/boxes.length)+'%';
+  $('#pt').textContent=n+' of '+boxes.length+' topics done';$('#pc').textContent=n+'/'+boxes.length;
+  for(const a of links){const b=$(a.getAttribute('href')+' input[data-k]');a.classList.toggle('ok',!!(b&&b.checked))}};
+boxes.forEach(b=>{b.checked=!!st.done[b.dataset.k];b.addEventListener('change',()=>{st.done[b.dataset.k]=b.checked;save();upd()})});
+const SIZES=[100,112.5,125,137.5,150],THEMES=['auto','light','dark','sepia'];
+const applySet=()=>{if(st.fs==null)st.fs=1;document.documentElement.style.fontSize=SIZES[st.fs]+'%';
+  const t=st.theme||'auto';if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=t;
+  $('#th').textContent='Theme: '+t[0].toUpperCase()+t.slice(1)};
+const HINT={notes:'Read each term, then its explanation.',recall:'Explanations are covered. Say the answer out loud, then tap to check. Press Recall again to cover them all.',cards:'One term at a time. Tap the card to see the answer. Arrow keys move between cards.',tree:'The whole topic as one tree. Copy it onto paper from memory.'};
+let cur=0,boot=true;
+const applyMode=sec=>{const S=SEC[sec.id];if(!S)return;const m=st.mode||'notes';sec.dataset.mode=m;
+  $$('.modes button',sec).forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));$('.hint',sec).textContent=HINT[m];
+  if(m==='tree')for(const t of S.trees)if(!t.done){t.done=1;$('.v-tree',t.box).innerHTML=treeHTML(t.root)}
+  if(m==='cards')fcInit(sec)};
+const setMode=m=>{st.mode=m;save();const sec=pages[cur];if(m==='recall')$$('.shown',sec).forEach(x=>x.classList.remove('shown'));applyMode(sec)};
+const closeNav=()=>{document.body.classList.remove('navopen');$('#mb').setAttribute('aria-expanded','false')};
+const show=(i,target,focus)=>{cur=Math.max(0,Math.min(pages.length-1,i));pages.forEach((p,j)=>p.hidden=j!==cur);header.hidden=cur!==0;
+  const p=pages[cur];links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p.id));
+  $('#tt').textContent=nameOf(cur);
+  const pv=$('#pv'),nx=$('#nx');pv.hidden=cur===0;nx.hidden=cur===pages.length-1;pv.textContent='← '+nameOf(cur-1);nx.textContent=nameOf(cur+1)+' →';
+  applyMode(p);closeNav();
+  if(!boot)try{history.replaceState(null,'','#'+p.id)}catch(e){}
+  if(target)target.scrollIntoView({block:'start'});else scrollTo(0,0);
+  const on=$('a.on',navw);if(on)nav.scrollTop=on.offsetTop-nav.clientHeight/2;
+  if(focus){const h=$('h2',p);if(h)h.focus({preventScroll:true})}};
+const go=h=>{const id=(h||'').replace('#','');if(!id){show(0);return}
+  const el=document.getElementById(id);if(!el){show(0);return}
+  const s=el.closest('section');const i=pages.indexOf(s);if(i<0)return;show(i,el===s?null:el,true)};
+const q=$('#q'),res=$('#res');
+q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();if(v.length<2){res.innerHTML='';return}
+  const a=INDEX.filter(x=>x.lb.toLowerCase().includes(v)),b=INDEX.filter(x=>!x.lb.toLowerCase().includes(v)&&x.nt&&x.nt.toLowerCase().includes(v));
+  const hit=a.concat(b).slice(0,10);
+  res.innerHTML=hit.length?hit.map(x=>`<button type="button" data-hit="${x.id}" data-sec="${x.sec}">${esc(x.lb)}<small>${esc(nameOf(pages.findIndex(p=>p.id===x.sec)))}</small></button>`).join(''):'<small>No match</small>'});
+document.addEventListener('click',e=>{const t=e.target;
+  const a=t.closest('a[href^="#"]');if(a){e.preventDefault();go(a.getAttribute('href'));return}
+  const d=t.closest('.def,.bnt');if(d&&d.closest('section').dataset.mode==='recall'){d.classList.toggle('shown');return}
+  const b=t.closest('button');
+  if(!b){if(t.closest('.fcard'))fcAct(pages[cur],'flip');return}
+  if(b.dataset.m)setMode(b.dataset.m);
+  else if(b.dataset.f)fcAct(pages[cur],b.dataset.f);
+  else if(b.dataset.go)document.getElementById(b.dataset.go).scrollIntoView({block:'start'});
+  else if(b.dataset.hit){if(st.mode==='tree'||st.mode==='cards'){st.mode='notes';save()}
+    const el=document.getElementById(b.dataset.hit);show(pages.findIndex(p=>p.id===b.dataset.sec),el);
+    el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2500)}
+  else if(b.dataset.fs){st.fs=Math.max(0,Math.min(SIZES.length-1,(st.fs==null?1:st.fs)+(+b.dataset.fs)));save();applySet()}
+  else if(b.id==='th'){st.theme=THEMES[(THEMES.indexOf(st.theme||'auto')+1)%THEMES.length];save();applySet()}
+  else if(b.id==='mb'){const o=document.body.classList.toggle('navopen');b.setAttribute('aria-expanded',o);if(o)q.focus({preventScroll:true})}
+  else if(b===back)closeNav();
+  else if(b.id==='pv')show(cur-1,null,true);
+  else if(b.id==='nx')show(cur+1,null,true);
+  else if(b.dataset.skip){const h=$('h2',pages[cur]);if(h)h.focus()}
+});
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const t=e.target;
+  if(e.key==='Escape'){closeNav();return}
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;
+  if((e.key==='Enter'||e.key===' ')&&t.matches&&t.matches('.def,.bnt,.fcard')){e.preventDefault();t.click();return}
+  const sec=pages[cur],inFc=sec.dataset.mode==='cards';
+  if(e.key==='ArrowRight'){if(inFc)fcAct(sec,'next');else show(cur+1,null,true)}
+  else if(e.key==='ArrowLeft'){if(inFc)fcAct(sec,'prev');else show(cur-1,null,true)}});
+addEventListener('hashchange',()=>go(location.hash));
+applySet();upd();go(location.hash);boot=false;
+}
+</script>
+</body></html>

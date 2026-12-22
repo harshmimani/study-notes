@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cyber Security exam guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f7,#0f1318);--card:light-dark(#ffffff,#181e26);--bg2:light-dark(#f3f4f7,#1f2733);--bg3:light-dark(#e6e9ef,#2a3442);--ink:light-dark(#10161f,#f1f4f8);--soft:light-dark(#333d4b,#cfd7e2);--mute:light-dark(#5c6878,#98a5b6);--line:light-dark(#dfe3ea,#2d3846);--acc:light-dark(#4338b8,#b0a8ff);--accbg:light-dark(#ecebff,#231f4d);--hero:light-dark(#1b1740,#15112f);--must:light-dark(#c01f45,#ff93a6);--mustbg:light-dark(#fdecef,#3a1620);--should:light-dark(#8f5400,#ffc56b);--shouldbg:light-dark(#fdf3df,#33260d);--skim:light-dark(#566375,#a3b0c0);--skimbg:light-dark(#eceff3,#232d39);--ok:light-dark(#0a7a4e,#62d9a2);--okbg:light-dark(#e3f5ec,#10301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=sepia]{color-scheme:light;--bg:#f1e7d3;--card:#fbf5e6;--bg2:#f1e7d3;--bg3:#e6d9bf;--ink:#2a2317;--soft:#463c2b;--mute:#6f6350;--line:#dccfb3}
+html{font-size:112.5%;scroll-padding-top:4.5rem}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.7 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.wrap{max-width:47rem;margin:0 auto;padding:0 max(4vw,1rem)}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.12;margin:0;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,4vw,1.9rem);line-height:1.2;margin:0 0 .4rem;font-weight:700}
+h3{font-size:1.12rem;line-height:1.35;margin:1.8rem 0 .5rem;font-weight:700}
+p{margin:.6rem 0}a{color:var(--acc);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+.skip{position:absolute;left:-999px;top:0;background:var(--acc);color:var(--card);padding:.5rem 1rem;z-index:50;border:0}.skip:focus{left:.5rem;top:.5rem}
+/* hero */
+header{background:var(--hero);color:#fff;padding:2.2rem 0 1.8rem}
+header .kick{color:#fff;opacity:.8;font-weight:700;margin:0 0 .5rem;font-size:.9rem}
+header p{color:#fff;opacity:.92;max-width:38rem}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:1.2rem 0 .4rem}
+.stats div{background:rgba(255,255,255,.1);border-radius:.8rem;padding:.7rem .8rem;font-size:.82rem;line-height:1.35}
+.stats b{display:block;font-size:1.9rem;line-height:1;margin-bottom:.25rem}
+.calm{background:rgba(255,255,255,.1);border-left:5px solid #7fe6b4;border-radius:.6rem;padding:.8rem 1rem;margin-top:1rem;max-width:40rem}
+.calm b{color:#9af0c6}
+@media(max-width:640px){.stats{display:none}header{padding:1.4rem 0 1.2rem}}
+/* nav */
+nav{background:var(--card)}
+#bar{height:5px;background:var(--bg3)}#bar i{display:block;height:5px;width:0;background:var(--ok);transition:width .3s}
+nav .wrap{display:flex;flex-direction:column;gap:1px;padding:.8rem .7rem 6rem;max-width:none}
+nav a{text-decoration:none;color:var(--soft);font-size:.92rem;font-weight:700;padding:.5rem .65rem;border-radius:.55rem;display:flex;align-items:center;gap:.6rem;line-height:1.3}
+nav a::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:var(--pc,var(--bg3));flex:none}
+nav a:hover{background:var(--bg2)}
+nav a.on{background:var(--accbg);color:var(--acc)}
+nav a.ok::after{content:"✓";margin-left:auto;color:var(--ok);font-weight:700}
+nav .nh{font-weight:700;font-size:1.05rem;padding:.3rem .65rem .2rem}
+nav .ng{font-size:.78rem;font-weight:700;color:var(--mute);padding:1rem .65rem .25rem}
+.set{padding:.2rem .65rem .4rem;display:grid;gap:.5rem}
+.set .r{display:flex;gap:.35rem;flex-wrap:wrap;align-items:center;font-size:.82rem;color:var(--mute)}
+.set button,.modes button,.fbtn button,.pager button,.top button{background:var(--bg2);border:1px solid var(--line);border-radius:.55rem;min-height:2.5rem;padding:0 .8rem;font-size:.88rem;font-weight:700}
+.set button:hover,.modes button:hover,.fbtn button:hover,.pager button:hover{border-color:var(--acc);color:var(--acc)}
+#q{font:inherit;font-size:1rem;width:100%;min-height:2.6rem;padding:0 .8rem;border-radius:.55rem;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
+#res{display:grid;gap:2px}
+#res button{text-align:left;background:none;border:0;padding:.4rem .5rem;border-radius:.4rem;font-size:.86rem;line-height:1.3}
+#res button:hover{background:var(--bg2)}#res small{display:block;color:var(--mute)}
+.top{display:none}
+body.js nav{position:fixed;left:0;top:0;bottom:0;width:17rem;overflow-y:auto;border-right:1px solid var(--line);z-index:20}
+body.js{padding-left:17rem}
+.back{display:none}
+@media(max-width:1099px){
+ body.js{padding-left:0}
+ body.js nav{transform:translateX(-102%);transition:transform .2s;width:min(20rem,88vw)}
+ body.js.navopen nav{box-shadow:0 0 40px rgba(0,0,0,.3)}
+ body.js.navopen nav{transform:none}
+ body.js.navopen .back{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:15;border:0}
+ body.js .top{display:flex;position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);align-items:center;gap:.6rem;padding:.45rem max(4vw,1rem)}
+ .top #tt{font-weight:700;font-size:.95rem;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .top #pc{font-size:.82rem;color:var(--mute);flex:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* sections */
+main.wrap{padding-block:1.6rem 6rem}
+section{margin:0 0 3rem}
+body.js header[hidden]{display:none}
+.one{font-size:1.1rem;color:var(--soft);max-width:40rem;margin-bottom:1rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:.15rem .7rem;margin-left:.4rem;vertical-align:.3rem;white-space:nowrap}
+.t-must{background:var(--mustbg);color:var(--must)}.t-should{background:var(--shouldbg);color:var(--should)}.t-skim{background:var(--skimbg);color:var(--skim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.9rem;margin:1rem 0}
+.card{background:var(--card);border-radius:1rem;padding:1rem 1.15rem}
+.card h3{margin:0 0 .4rem;font-size:1.02rem}
+.card ul,.card ol{margin:.4rem 0 0;padding-left:1.2rem}.card li{margin:.3rem 0}
+.must{border-left:5px solid var(--must)}.ask{border-left:5px solid var(--acc)}.tip{border-left:5px solid var(--ok)}
+.ask h3{color:var(--acc)}.must h3{color:var(--must)}.tip h3{color:var(--ok)}
+/* modes */
+.modes{display:flex;gap:.4rem;flex-wrap:wrap;margin:1.2rem 0 .4rem;align-items:center}
+.modes span{font-size:.85rem;color:var(--mute);margin-right:.2rem}
+.modes button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.hint{font-size:.88rem;color:var(--mute);margin:.2rem 0 .6rem}
+/* topic map */
+.tmap{display:flex;gap:1.3rem;align-items:center;background:var(--card);border-radius:1rem;padding:1rem 1.15rem;margin:.8rem 0 1rem}
+.troot{flex:none;background:var(--hero);color:#fff;font-weight:700;border-radius:.7rem;padding:.6rem .9rem;max-width:11rem;line-height:1.3;position:relative}
+.troot::after{content:"";position:absolute;right:-1.3rem;top:50%;width:1.3rem;border-top:2px solid var(--mute)}
+.tmap ol{list-style:none;margin:0;padding:0 0 0 1.1rem;border-left:2px solid var(--mute);display:grid;gap:.4rem}
+.tmap li{position:relative}
+.tmap li::before{content:"";position:absolute;left:-1.1rem;top:50%;width:.8rem;border-top:2px solid var(--mute)}
+.tmap li button{background:var(--accbg);color:var(--acc);border:0;border-radius:.5rem;padding:.35rem .7rem;font-weight:700;font-size:.92rem;text-align:left;line-height:1.3}
+.tmap li button:hover{outline:2px solid var(--acc)}
+@media(max-width:560px){.tmap{flex-direction:column;align-items:flex-start;gap:.8rem}.troot{max-width:none}.troot::after{right:auto;left:1.1rem;top:100%;width:0;height:.8rem;border-top:0;border-left:2px solid var(--mute)}.tmap ol{margin-left:1.1rem}}
+/* branch cards */
+.br{background:var(--card);border-radius:1rem;padding:1rem 1.2rem .5rem;margin:.9rem 0;scroll-margin-top:4.5rem}
+.br>h3{margin:0 0 .1rem;font-size:1.18rem;color:var(--acc)}
+.br>.bnt{color:var(--soft);margin:.1rem 0 .5rem}
+.row{display:grid;grid-template-columns:minmax(0,13.5rem) minmax(0,1fr);gap:.15rem 1.2rem;padding:.65rem 0;border-top:1px solid var(--line);scroll-margin-top:5rem}
+.rows>.row:first-child{border-top:0}
+.br>h3+.rows>.row:first-child,.br>.bnt+.rows>.row:first-child{border-top:1px solid var(--line)}
+.term{font-weight:700}
+.def{color:var(--soft)}
+.def ul,.bnt ul,.fa ul{margin:0;padding-left:1.15rem}.def li,.fa li{margin:.1rem 0}
+.row.solo{display:block}.row.solo .term{font-weight:400;color:var(--soft);padding-left:1rem;position:relative}.row.solo .term::before{content:"";position:absolute;left:0;top:.75em;width:.4rem;height:.4rem;border-radius:50%;background:var(--acc)}
+.row.par .term{color:var(--ink)}
+.sub{margin:0 0 .5rem .3rem;padding-left:1rem;border-left:3px solid var(--accbg)}
+.sub .row{grid-template-columns:minmax(0,11.5rem) minmax(0,1fr);padding:.5rem 0}
+.row.flash{background:var(--accbg);border-radius:.5rem;box-shadow:0 0 0 .4rem var(--accbg)}
+@media(max-width:640px){.row,.sub .row{grid-template-columns:minmax(0,1fr)}}
+/* recall */
+[data-mode=recall] .def:not(.shown),[data-mode=recall] .bnt:not(.shown){position:relative;color:transparent;background:var(--bg3);border-radius:.45rem;cursor:pointer;min-height:1.9rem;user-select:none}
+[data-mode=recall] .def:not(.shown) *,[data-mode=recall] .bnt:not(.shown) *{visibility:hidden}
+[data-mode=recall] .def:not(.shown)::after,[data-mode=recall] .bnt:not(.shown)::after{content:"Tap to check";position:absolute;inset:0;display:flex;align-items:center;padding-left:.7rem;color:var(--mute);font-size:.85rem;font-weight:700}
+[data-mode=recall] .def.shown,[data-mode=recall] .bnt.shown{cursor:pointer}
+section:not([data-mode=tree]) .v-tree,section[data-mode=tree] .v-notes,section:not([data-mode=cards]) .fc,section[data-mode=cards] .v-notes{display:none}
+/* full tree */
+.tree{background:var(--card);border-radius:1rem;padding:1rem 1rem 1rem .4rem;margin:.8rem 0;overflow-x:auto}
+.tree ul{list-style:none;margin:0 0 0 .8rem;padding-left:1.2rem;border-left:2px solid var(--line)}
+.tree>ul{border:0;margin:0;padding-left:.4rem}
+.tree li{position:relative;margin:.1rem 0}
+.tree ul ul>li::before{content:"";position:absolute;left:-1.2rem;top:1.05rem;width:.9rem;border-top:2px solid var(--line)}
+.tree summary{cursor:pointer;list-style:none;padding:.25rem .5rem;border-radius:.4rem}
+.tree summary::-webkit-details-marker{display:none}
+.tree summary::before{content:"▸";display:inline-block;width:1.1rem;color:var(--acc)}
+.tree details[open]>summary::before{content:"▾"}
+.tree summary:hover{background:var(--bg2)}
+.tree .leaf{padding:.25rem .5rem .25rem 1.6rem}
+.tree .lb{font-weight:700}.tree .nt{display:block;color:var(--soft);font-size:.92rem;padding-left:1.1rem}.tree .leaf .nt{padding-left:0}
+/* flashcards */
+.fc{background:var(--card);border-radius:1rem;padding:1.1rem 1.2rem;margin:.8rem 0}
+.fcard{min-height:13rem;border:2px solid var(--line);border-radius:1rem;padding:1.2rem;display:flex;flex-direction:column;justify-content:center;cursor:pointer;background:var(--bg2)}
+.fpath{font-size:.82rem;color:var(--mute);font-weight:700;margin-bottom:.4rem}
+.fq{font-size:1.4rem;font-weight:700;line-height:1.3}
+.fa{margin-top:.9rem;padding-top:.9rem;border-top:2px dashed var(--line);color:var(--soft);font-size:1.05rem}
+.fbtn{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.8rem;align-items:center}
+.fbtn .go{background:var(--acc);border-color:var(--acc);color:var(--card);flex:1}
+.fcount{font-size:.85rem;color:var(--mute);margin-left:auto}
+/* flow */
+.flow{display:grid;gap:.5rem;margin:1rem 0}
+.flow a{background:var(--card);border-left:5px solid var(--acc);border-radius:.7rem;padding:.7rem 1rem;text-decoration:none;color:inherit;display:flex;gap:.8rem;align-items:baseline;flex-wrap:wrap;position:relative}
+.flow b{font-size:1.05rem}.flow span{color:var(--mute);font-size:.88rem}
+.flow a:not(:last-child)::after{content:"↓";position:absolute;left:1.2rem;bottom:-1.25rem;color:var(--mute);font-weight:700;z-index:1;font-size:.9rem}
+/* tables */
+.scroll{overflow-x:auto;margin:.8rem 0;border-radius:.8rem;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.5}
+th,td{border-bottom:1px solid var(--line);padding:.6rem .75rem;text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{background:var(--bg3);font-weight:700}
+td.c,th.c{text-align:center}.hot td{background:var(--mustbg);font-weight:700}
+.q2{display:grid;grid-template-columns:auto 1fr 1fr;gap:.5rem;margin:1rem 0;font-size:.9rem;line-height:1.5}
+.q2 .ax{color:var(--mute);font-weight:700;font-size:.8rem;display:flex;align-items:center;justify-content:center;text-align:center;padding:.2rem}
+.q2 .c{border-radius:.9rem;padding:.8rem;background:var(--card)}
+.q2 .c b{display:block;font-size:1rem}.q2 .c i{font-style:normal;color:var(--acc);font-weight:700;display:block}
+.eq{font-weight:700;background:var(--card);border-left:5px solid var(--acc);border-radius:.5rem;padding:.55rem .9rem;margin:.45rem 0;font-size:.98rem;line-height:1.5}
+.sol{background:var(--card);border-radius:.8rem;padding:.7rem 1rem;margin:.6rem 0 0;font-size:.95rem}
+.sol div{padding:.3rem 0;display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:.6rem}
+.sol div+div{border-top:1px solid var(--line)}
+.sol i{font-style:normal;font-weight:700;color:var(--acc)}
+.sol .ans{font-weight:700}.sol .say{color:var(--ok)}
+details.qa{background:var(--card);border-radius:.8rem;padding:.75rem 1rem;margin:.5rem 0}
+details.qa summary{cursor:pointer;font-weight:700}
+details.qa p,details.qa ul{color:var(--soft)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:.6rem 0}
+.steps li{counter-increment:s;position:relative;padding:.4rem 0 .4rem 2.6rem}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.35rem;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--acc);color:var(--card);font-weight:700;display:grid;place-items:center;font-size:.9rem}
+label.done{display:inline-flex;gap:.6rem;align-items:center;margin-top:1.2rem;font-weight:700;color:var(--ok);cursor:pointer;background:var(--okbg);border-radius:999px;padding:.6rem 1.1rem}
+label.done input{width:1.2rem;height:1.2rem;accent-color:var(--ok)}
+small,.mute{color:var(--mute)}
+.note{font-size:.86rem;color:var(--mute);margin:.3rem 0 1rem}
+.tools{display:none}
+/* diagrams */
+.dgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.9rem;margin:1rem 0}
+figure.dg{margin:0;background:var(--card);border-radius:1rem;padding:1rem}
+figure.dg h3{margin:0 0 .5rem;font-size:1.02rem}
+figure.dg svg{display:block;width:100%;height:auto;background:var(--bg2);border-radius:.6rem}
+figure.dg p{font-size:.88rem;color:var(--soft);margin:.5rem 0 0;line-height:1.5}
+.dg text{font:12.5px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--ink)}.dg text.sm{font-size:11px;fill:var(--mute)}.dg text.b{font-weight:700}.dg text.r{fill:var(--must);font-weight:700}
+.bx{fill:var(--card);stroke:var(--ink);stroke-width:1.4}.bx.crit{stroke:var(--must);stroke-width:3}.bx.fill{fill:var(--accbg)}
+.ar,.ln{stroke:var(--ink);stroke-width:1.4;fill:none}.ar.crit{stroke:var(--must);stroke-width:3}.ln.dash{stroke-dasharray:5 4}.ln.red{stroke:var(--must);stroke-width:2.2}.ln.blue{stroke:var(--acc);stroke-width:2.2}.ln.grn{stroke:var(--ok);stroke-width:2.2}
+.ahp{fill:var(--ink)}.bar{fill:var(--acc)}.bar2{fill:var(--ok)}
+.cg{fill:#bfe8cf}.cy{fill:#ffe7a3}.cr{fill:#ffb3bd}.dg text.k{fill:#16264a;font-weight:700}
+.chain{display:flex;flex-wrap:wrap;gap:.4rem .3rem;align-items:center;margin:.4rem 0 .9rem;font-size:.9rem}
+.chain b{flex-basis:100%}
+.chain span{border:1.5px solid var(--ink);border-radius:.5rem;padding:.15rem .6rem;background:var(--card)}
+.chain span+span{position:relative;margin-left:1.1rem}.chain span+span::before{content:"→";position:absolute;left:-1.15rem;top:.1rem;color:var(--mute)}
+/* paper */
+.paper{background:#fffdf3;color:#16264a;border:1px solid #e3dcc4;border-radius:6px;padding:14px 18px 16px 54px;margin:.8rem 0;font:21px/30px Caveat,"Segoe Print","Bradley Hand",cursive;background-image:linear-gradient(90deg,transparent 40px,#f0a3a3 40px,#f0a3a3 42px,transparent 42px),repeating-linear-gradient(#fffdf3 0 29px,#cfdcf2 29px 30px);background-position:0 0,0 14px;box-shadow:0 6px 18px rgba(10,30,60,.10);overflow-x:auto}
+.paper div{min-height:30px}.paper .u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.paper .h{font-weight:700;font-size:23px}
+.paper .box{display:inline-block;border:2px solid #16264a;padding:0 10px;margin:2px 0;line-height:26px}
+.paper .dia{border:2px dashed #7a89a8;color:#5b6a8a;padding:13px 10px;display:inline-block;line-height:30px;margin:2px 0}
+.paper .in{padding-left:22px}
+/* pager */
+.pager{display:none}
+body.js .pager{display:flex;position:fixed;left:17rem;right:0;bottom:0;z-index:9;background:var(--card);border-top:1px solid var(--line);gap:.5rem;padding:.5rem max(4vw,1rem) calc(.5rem + env(safe-area-inset-bottom,0px));justify-content:space-between}
+.pager button{max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pager #nx{background:var(--acc);border-color:var(--acc);color:var(--card);margin-left:auto}
+@media(max-width:1099px){body.js .pager{left:0}}
+footer{padding:0 0 7rem;color:var(--mute);font-size:.82rem}
+@media print{nav,.top,.pager,.modes,.set,label.done,.fc,.v-tree{display:none!important}body.js{padding:0}main>section[hidden],header[hidden]{display:block!important}section{break-inside:avoid-page}}
+.row.nodef{display:block}
+h2:focus{outline:none}
+</style></head><body>
+<header><div class="wrap">
+  <p class="kick">ADS 6704 · Quiz 3 on Tue 22 Dec · End-term: closed book, 120 minutes, 50%</p>
+  <h1>Cyber Security, the whole subject in order</h1>
+  <p>Five units from four professors, organised as one story: what to learn, how it connects, what to draw, how to solve the numericals and how to write it on paper.</p>
+  <div class="stats">
+    <div><b>5</b>questions tell the whole story</div>
+    <div><b>1</b>unit carries the quiz and most of the end-term</div>
+    <div><b>10</b>numerical types, all worked</div>
+    <div><b>18</b>diagrams you can copy</div>
+  </div>
+  <div class="calm"><b>Read this first.</b> The course outline says the end-term tests one outcome: building cyber risk management frameworks using cryptography, access controls, incident response and business continuity. That is Unit 5 plus the fundamentals. Networks, web security and ethical hacking mostly show up as the cause inside a case. So one unit, learned well, covers tomorrow's quiz and the heart of the exam.</div>
+</div></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahp" d="M0 0L10 5L0 10z"/></marker></defs></svg>
+
+<nav><div id="bar"><i></i></div><div class="wrap">
+  <span class="nh">Cyber Security guide</span>
+  <a href="#tonight">Tonight: the quiz</a><a href="#plan">What to learn</a><a href="#map">Master tree</a><a href="#risk">Risk management</a><a href="#itrisk">IT risk, ERM, 4A</a><a href="#bcp">BCP and DRP</a><a href="#law">Cyber law</a><a href="#iso">ISO 27001, NIST, controls</a><a href="#fund">Security fundamentals</a><a href="#crypto">Cryptography</a><a href="#hack">Ethical hacking</a><a href="#web">Web security</a><a href="#net">Networks</a><a href="#num">Numericals</a><a href="#draw">Diagrams to draw</a><a href="#paper">Writing on paper</a><a href="#test">Self-test</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="tonight">
+  <h2>Tonight: Prof. Gurudutt's quiz <span class="tag t-must">Must</span></h2>
+  <p class="one">The quiz covers his four sessions: risk management, IT risk and continuity, cyber law, and ISO 27001 / NIST. It is mostly definitions, lists and numbers, plus an FMEA calculation. Learn his wording: where his slide differs from the textbook, the quiz follows his slide.</p>
+  <div class="grid">
+    <div class="card must"><h3>Order for tonight (about 3 hours)</h3><ol><li>Risk management section: tree, then the FMEA tables by hand.</li><li>IT risk, ERM, 4A. Short.</li><li>BCP and DRP: RTO vs RPO, sites, tests.</li><li>Cyber law: sections and numbers.</li><li>ISO 27001, NIST: versions, PDCA, 5 functions.</li><li>The "his numbers" card on the right, twice.</li><li>The 52-question quiz drill in your own prep file.</li></ol></div>
+    <div class="card"><h3>His numbers and lists</h3><ul><li><b>4</b> steps of risk management · <b>4</b> responses · <b>4A</b></li><li><b>3</b> broad areas (who, what, how) · <b>3</b> core disciplines</li><li><b>11</b> ISO 31000 principles · <b>11</b> steps to implement ISO 27001</li><li>ISO 27001:2005 on his slide: <b>11</b> domains, <b>39</b> objectives, <b>133</b> controls</li><li>2013: <b>114</b> controls · 2022: <b>93</b> controls in <b>4</b> themes</li><li>NIST CSF: <b>5</b> functions · PR.PT <b>1–5</b></li><li>FMEA scale <b>1–5</b>, maximum <b>125</b></li><li>GDPR: <b>72</b> hours, <b>€20m or 4%</b> · DPDPA: under <b>18</b>, <b>22</b> languages, assent <b>11 Aug 2023</b></li></ul></div>
+    <div class="card" style="border-left:5px solid var(--should)"><h3 style="color:var(--should)">Where his slide differs</h3><ul><li><b>Risk formula:</b> he uses three factors (impact × probability × detection). Other professors use two (likelihood × impact).</li><li><b>Risk definition:</b> ISO 31000, "effect of uncertainty on objectives", which can be positive or negative.</li><li><b>ISO 27001 numbers:</b> his slide shows the 2005 version. Always state the version.</li><li><b>DPDPA penalty:</b> his slide says "minimum ₹50 crore". The Act lists maximums up to ₹250 crore. In the quiz pick his option; in the end-term write "up to ₹250 crore".</li><li><b>FMEA detection:</b> harder to detect = higher score.</li></ul></div>
+  </div>
+  <label class="done"><input type="checkbox" data-k="tonight"> Quiz prep done</label>
+</section>
+
+<section id="plan">
+  <h2>What to learn, and in what order</h2>
+  <p class="one">After the quiz, the end-term. The outline lists only CO3 for it, so the weight sits on risk management and the security fundamentals. There is no past paper in your material, so the exact pattern is unknown; expect short concept questions, a few numericals and one or two management cases.</p>
+  <div class="grid">
+    <div class="card must"><h3>Must know cold</h3><ul><li>Risk management: ISO 31000, FMEA, 4 responses</li><li>BCP and DRP: RTO, RPO, sites, BIA</li><li>ISO 27001 vs 27002, PDCA, NIST CSF</li><li>CIA, authentication vs authorisation, access control</li><li>Controls: preventive, detective, corrective</li><li>Cryptosystem: symmetric vs asymmetric, hash, signature</li><li>The case-answer template</li></ul></div>
+    <div class="card" style="border-left:5px solid var(--should)"><h3 style="color:var(--should)">Should know well</h3><ul><li>Cyber law: IT Act sections, DPDPA vs GDPR</li><li>IT risk, ERM, 4A</li><li>Threat vs vulnerability vs risk</li><li>Attack types and malware</li><li>Ethical hacking phases, social engineering</li><li>Web attacks: SQL injection, XSS, and their fixes</li></ul></div>
+    <div class="card" style="border-left:5px solid var(--skim)"><h3 style="color:var(--skim)">Skim the lists</h3><ul><li>Networks: OSI table, ports, ARP / DHCP / DNS</li><li>Devices and topologies</li><li>Tools (Nmap, Wireshark, Metasploit)</li><li>Hacker types</li><li>Security models (Bell–LaPadula, Biba)</li></ul></div>
+  </div>
+  <div class="card tip"><h3>The one template that answers most questions</h3><p><b>Incident → threat type → which of C, I, A is hit → root cause → controls (preventive, detective, corrective) → law triggered → recommendation with a metric.</b> Every unit feeds one step of this chain. That is how the subject fits together.</p></div>
+</section>
+
+<section id="map">
+  <h2>The master tree</h2>
+  <p class="one">The course is one story told bottom-up: how machines talk, what can go wrong, how attackers work, and how a business manages all of it.</p>
+  <div class="flow">
+    <a href="#net"><b>How do systems talk?</b><span>Unit 1 · Networks</span></a>
+    <a href="#fund"><b>What are we protecting?</b><span>Unit 2 · Fundamentals</span></a>
+    <a href="#web"><b>Where are we exposed?</b><span>Unit 3 · Web security</span></a>
+    <a href="#hack"><b>How do attackers work?</b><span>Unit 4 · Ethical hacking</span></a>
+    <a href="#risk"><b>How does the business manage it?</b><span>Unit 5 · Risk management</span></a>
+  </div>
+  <script type="text/plain" class="tr" data-open="1">
+Cyber Security
+  1. How do systems talk? | Networks
+    Network, LAN to WAN, devices, topologies
+    OSI 7 layers and TCP/IP
+    Addresses: port, IP, MAC · helpers: ARP, DHCP, DNS
+  2. What are we protecting, and from what? | Fundamentals
+    CIA: confidentiality, integrity, availability
+    Asset, threat, vulnerability, risk, control
+    Attacks: passive and active, malware, social
+    Controls: preventive, detective, corrective
+    Cryptosystem: keys, encryption, hash, signature
+  3. Where are we most exposed? | Web security
+    How the web works: HTTP, cookies, three tiers
+    Attacks: SQL injection, XSS, CSRF, broken access
+    Controls: validation, MFA, TLS, WAF, patching
+  4. How do attackers work, and how do we test ourselves? | Ethical hacking
+    Permission + scope make it legal
+    Phases: recon → scan → gain access → maintain → clear tracks → report
+    Sniffing, social engineering
+    Vulnerability assessment → risk assessment → exploitation
+  5. How does the business manage it? | Cyber risk management
+    Risk: identify → assess → respond → control
+    IT risk, ERM, 4A
+    Continuity: BCP and DRP
+    Law: IT Act, DPDPA, GDPR
+    Frameworks: ISO 27001, NIST CSF
+  </script>
+</section>
+
+<section id="risk">
+  <h2>Risk management <span class="tag t-must">Must · quiz</span></h2>
+  <p class="one">You can never remove every risk. The job is to see risks early, rank them so money goes to the worst first, and decide for each one: reduce it, avoid it, pass it on, or live with it.</p>
+  <script type="text/plain" class="tr" data-open="1">
+Risk management
+  Definitions
+    Risk (ISO 31000) | the effect of uncertainty on objectives; can be positive (opportunity) or negative (threat)
+    Uncertainty | deficiency of information about an event, its consequence or likelihood
+    Risk statement | cause + probability + consequence
+      Example | "Customer data leakage caused by defective system changes, resulting in fraud losses of £1 million"
+    Risk management | a proactive attempt to recognise and manage events that affect the likelihood of success
+  The 4-step process
+    1. Risk identification | brainstorming, risk profiling, risk breakdown structure; macro risks first
+      Methods | evidence-based (checklists, past data) · team (interviews, Delphi) · scenario analysis · statistical (Monte Carlo)
+      Risk breakdown structure | technical · external · organisational · project management
+    2. Risk assessment | severity of impact, likelihood, controllability
+      Tools | scenario analysis · risk matrix · FMEA · probability analysis (decision trees, NPV, PERT)
+    3. Risk response development | choose a strategy and a contingency plan
+    4. Risk response control | execute, monitor triggers, start contingency plans, watch for new risks, assign responsibility
+  ISO 31000 process
+    Establish context → identify → analyse → evaluate → treat
+    Identify + analyse + evaluate = risk assessment
+    Alongside every step | communication & consultation · monitoring & review
+    11 principles | creates value · integral to processes · part of decision making · addresses uncertainty · systematic and timely · best available information · tailored · human and cultural factors · transparent and inclusive · dynamic and responsive · continual improvement
+    It does NOT give | detailed instructions · a complete framework or process · templates · how to identify risks · domain-specific advice
+  FMEA | risk value = impact × probability × detection, each scored 1–5, maximum 125
+    Detection | harder to detect = higher score
+    Highest risk value is treated first
+  5 × 5 risk matrix | probability against impact; 15–25 red (act now) · 6–12 yellow (plan, monitor) · 1–5 green (accept)
+  4 responses
+    Mitigate | reduce likelihood or impact: patch, MFA, backups
+    Avoid | change the plan to remove the cause: don't store card data
+    Transfer | shift the financial impact: insurance, outsourcing, BOOT
+    Retain | consciously accept, often with a contingency plan
+    Contingency plan | Plan B, used only if the risk happens
+    Mitigation vs contingency | leave early for the airport (Plan A) vs take the train if stuck (Plan B)
+  Impact categories | people · operational · reputational · legal and regulatory · financial
+  3 broad areas
+    Risk architecture | roles and responsibilities: who
+    Risk strategy | appetite and philosophy: what
+    Risk procedure | rules, tools, methods: how
+  </script>
+  <div class="grid">
+    <div class="card ask"><h3>How it's asked</h3><p>"Write a risk statement for X, assess it and recommend a response." Write cause + probability + consequence in one sentence, score it with FMEA, place it on the matrix, pick one of the four responses and add a contingency line.</p></div>
+    <div class="card must"><h3>Don't mix these up</h3><ul><li>Transfer moves the money impact, not the reputation damage.</li><li>FMEA has three factors; the matrix has two and ignores detection.</li><li>ISO 31000 gives principles and guidelines; it is not a step-by-step method.</li></ul></div>
+  </div>
+  <label class="done"><input type="checkbox" data-k="risk"> I can draw this tree</label>
+</section>
+
+<section id="itrisk">
+  <h2>IT risk, ERM and the 4A framework <span class="tag t-should">Should · quiz</span></h2>
+  <p class="one">IT risk is business risk. The board doesn't care that a server failed; it cares that orders stopped, the wrong people saw data, the numbers were wrong, or the firm couldn't change fast enough.</p>
+  <script type="text/plain" class="tr" data-open="1">
+IT risk and ERM
+  IT risk | "the business risk associated with the use, ownership, operation, involvement, influence and adoption of IT", including partners and service providers
+  IT risk management | applying risk management to the risks of using IT for business
+  ERM (COSO) | a process by the board, management and staff, applied in strategy setting and across the enterprise, to identify events and manage risk within risk appetite, giving reasonable assurance on objectives
+    8 components | internal environment · objective setting · event identification · risk assessment · risk response · control activities · information & communication · monitoring
+    4 objectives | strategic · operations · reporting · compliance
+  The 4A framework
+    Availability | keep systems running and recover from failure
+    Access | right people get the right information; wrong people don't
+    Accuracy | information is correct, timely and complete
+    Agility | IT can change quickly at acceptable cost
+    4A is not CIA | access ≈ confidentiality · accuracy ≈ integrity · availability = availability · agility has no twin
+  3 core disciplines
+    Foundation | a simple, well-structured base of IT assets
+    Risk governance process | an enterprise view: identify, prioritise, assign owners, track
+    Risk-aware culture | people talk about risk openly, from the top down
+  Bow-tie one-pager | causes → preventive controls → risk event → recovery controls → consequences
+  </script>
+  <label class="done"><input type="checkbox" data-k="itrisk"> I can draw this tree</label>
+</section>
+
+<section id="bcp">
+  <h2>Business continuity and disaster recovery <span class="tag t-must">Must · quiz</span></h2>
+  <p class="one">The continuity plan keeps the business running: people, offices, suppliers, customers. The disaster recovery plan brings IT back. Recovery is the IT part of continuity.</p>
+  <script type="text/plain" class="tr" data-open="1">
+BCP and DRP
+  Definitions
+    Business continuity | continuing business functions during an emergency
+    Disaster recovery | recovering systems, applications and processing
+    BCP | a documented, tested, rehearsed plan to minimise financial loss, serve customers with minimal disruption and mitigate the effects of disruption
+    DRP | the IT component of the BCP, owned by IT
+  BCP vs DRP
+    Scope | whole business, all functions vs data centre and IT infrastructure
+    Owner | business, top management vs IT
+    Organised by | function vs technology
+  Two numbers that drive everything
+    RTO, recovery time objective | maximum permissible outage time: how long can we be down? Drives the choice of site
+    RPO, recovery point objective | furthest point to which data loss is permitted: how much data can we lose? Drives backup frequency
+    MTD | maximum tolerable downtime; RTO must fit inside it
+  Business impact analysis | finds the essential activities and sets RTO and RPO
+  BCP process | top management support → assess risks → protect people and assets → BIA → essential activities → resources → who invokes the plan → communicate → train → test → document → audit → one senior person accountable
+  BCP team | committee → leader, spokesperson, internal auditor → emergency action · damage assessment & salvage · relocation · IT · admin/security · operations
+  Recovery sites, cheapest to costliest
+    Cold | space, power, cooling; no equipment · days to weeks
+    Warm | some equipment; data loaded on demand · hours to days
+    Hot | fully equipped, near-current data · minutes to hours
+    Mirrored | identical and live in parallel · about zero · most expensive
+  Data recovery techniques | backup · RAID · remote journaling · electronic vaulting · replication · clustering
+  Cost trade-off | shorter RTO/RPO costs more; longer outage loses more; the optimum is where the two curves cross
+  Testing, least to most realistic | tabletop → simulation → full dress rehearsal
+  Standards | ISO 22301 (certifiable) · NIST SP 800-34 · FFIEC · NFPA 1600
+  When disaster strikes | protect people → contain damage → inform and assign roles → communicate → execute recovery → verify correctness → resume → restore the original site → document learnings
+  </script>
+  <div class="grid"><div class="card ask"><h3>How it's asked</h3><p>"Design a continuity and recovery approach for X." Start with BIA, state RTO and RPO as numbers, choose a site type that fits the RTO and a backup method that fits the RPO, name the team, and say how you'll test. Draw the RTO/RPO timeline.</p></div></div>
+  <label class="done"><input type="checkbox" data-k="bcp"> I can draw this tree</label>
+</section>
+
+<section id="law">
+  <h2>Cyber law <span class="tag t-should">Should · quiz</span></h2>
+  <p class="one">Laws turn security from optional to mandatory. After a breach, the question is whether you followed "reasonable security practices".</p>
+  <script type="text/plain" class="tr" data-open="1">
+Cyber law
+  IT Act 2000, amended 2008
+    Section 43 | unauthorised access, damage, disruption · compensation
+    Section 43A | company negligent in protecting sensitive personal data · compensation to the person affected
+    Section 66 | computer offences done dishonestly · up to 3 years
+    66C | identity theft
+    66D | cheating by personation (phishing)
+    66F | cyber terrorism · up to life imprisonment
+    Section 79 | safe harbour for intermediaries who exercise due diligence
+    Section 85 | offences by companies: the company, directors and responsible managers are liable
+  SPDI Rules 2011 | sensitive personal data: passwords, financial, health, medical records, sexual orientation, biometrics
+    Rule 8 | ISO 27001 counts as reasonable security practice
+  IT Rules 2021 | intermediaries must appoint a Grievance Redressal Officer resident in India
+  DPDPA 2023
+    Assent | 11 August 2023
+    Covers | digital personal data
+    Roles | data fiduciary · data principal · data processor · consent manager · Data Protection Board
+    Basis | consent, plus legitimate uses
+    Children | under 18 need verifiable parental consent; no tracking or targeted ads
+    Rights | access · correction and erasure · withdraw consent · grievance redressal · nominate
+    Notice | in English or any of 22 scheduled languages
+    Penalty | up to ₹250 crore (his slide: "minimum ₹50 crore")
+    Criticisms | cross-border transfer · offline data excluded · government exemptions · privacy-verdict mismatch · child age checks
+  GDPR
+    Regulation 2016/679 | adopted 14 April 2016, in force 25 May 2018
+    Covers | all personal data, digital and paper
+    Breach notice | within 72 hours
+    Penalty | up to €20 million or 4% of global turnover, whichever is higher
+    Children | under 16
+  </script>
+  <label class="done"><input type="checkbox" data-k="law"> I can draw this tree</label>
+</section>
+
+<section id="iso">
+  <h2>ISO 27001, NIST and security controls <span class="tag t-must">Must · quiz</span></h2>
+  <p class="one">ISO 27001 is the management system you get certified against. ISO 27002 is the catalogue of guidance for each control. NIST CSF is the board-friendly language: identify, protect, detect, respond, recover.</p>
+  <script type="text/plain" class="tr" data-open="1">
+Frameworks and controls
+  ISO 27001 vs 27002
+    27001 | requirements for an information security management system (ISMS); certifiable
+    27002 | code of practice, guidance on controls; not certifiable
+    Evolution | BS 7799 → ISO 17799 → 27001:2005 (11 domains, 39 objectives, 133 controls) → 2013 (14 domains, 114 controls) → 2022 (4 themes, 93 controls)
+    2022 themes | organisational 37 · people 8 · physical 14 · technological 34
+    Why adopt it | covers legal requirements · independent assurance · shows management commitment · fewer audit hours
+  PDCA for the ISMS
+    Plan | establish: scope, policy, assess risks, select controls
+    Do | implement and operate the controls
+    Check | monitor, review, internal audit
+    Act | maintain and improve: corrective and preventive action
+  11 steps to implement | business objective → management support → scope → ISMS policy → risk assessment method → risk treatment plan → policies and procedures → resources and training → monitor → internal audit → management review
+  NIST Cybersecurity Framework
+    Identify | assets, business environment, governance, risk assessment
+    Protect | access control · awareness and training · data security · protective technology
+    Detect | anomalies and events · continuous monitoring
+    Respond | planning · communications · analysis · mitigation · improvements
+    Recover | recovery planning · improvements · communications
+    Tiers | 1 partial · 2 risk-informed · 3 repeatable · 4 adaptive
+    PR.PT 1–5 | logs reviewed · removable media protected · least functionality · networks protected · resilience (failsafe, load balancing, hot swap)
+  CIA triad
+    Confidentiality | no unauthorised disclosure; privacy
+    Integrity | changed only in an authorised way; system works unimpaired
+    Availability | prompt service, not denied to authorised users
+    Also | non-repudiation · accountability · auditability
+  Access control: three words
+    Authentication | who you are: password, card, PIN
+    Authorisation | what you may do: role-based access
+    Access control | enforcing it and logging attempts
+  Basic security model | owners value assets and impose countermeasures to reduce risk; threat agents give rise to threats that increase risk
+  Attack surface | network · software · human
+  4 design pillars
+    Architectural integrity | simplicity · open design · modularity · layering (defence in depth)
+    Access and privilege governance | fail-safe defaults · complete mediation · separation of privilege · least privilege
+    Isolation and encapsulation | isolation · encapsulation · least common mechanism
+    User experience and adoption | psychological acceptability · least astonishment
+  10 essential practices | risk-aware culture · manage incidents · defend the workplace · security by design · keep it clean · control network access · security in the cloud · patrol the neighbourhood · protect the company jewels · track who's who
+  Asset management | keep an inventory, automate it, assign owners, know authorised vs unauthorised, cover the whole lifecycle
+  </script>
+  <div class="grid"><div class="card ask"><h3>How it's asked</h3><p>"Map these controls to the NIST functions" or "How would a bank implement ISO 27001?" For the first, draw the five functions as a row and place each control under one. For the second, list the 11 steps and wrap them in PDCA.</p></div></div>
+  <label class="done"><input type="checkbox" data-k="iso"> I can draw this tree</label>
+</section>
+<section id="fund">
+  <h2>Security fundamentals <span class="tag t-must">Must</span></h2>
+  <p class="one">Security protects three properties of information: confidentiality, integrity and availability. A threat exploits a vulnerability to create risk; a control reduces it.</p>
+  <script type="text/plain" class="tr" data-open="1">
+Fundamentals
+  Why security is needed | protect assets · comply with law · keep the business running · keep trust
+  Five words to keep apart
+    Asset | anything of value: system, data, account, people
+    Threat | something that can cause harm; it is introduced (a virus, a social engineer)
+    Vulnerability | a weakness that can be exploited; it is already there (a bug, a missing policy)
+    Risk | likelihood × impact of a threat exploiting a vulnerability
+    Control | a countermeasure that reduces risk
+    Exploit | code or commands that take advantage of a vulnerability
+  Principles | CIA, plus authentication, authorisation, non-repudiation, accountability
+  Types of attack
+    Passive | eavesdropping, traffic analysis; hits confidentiality; hard to detect; prevent with encryption
+    Active | modification, masquerade, replay, denial of service; hits integrity and availability; detectable
+    Network attacks | DoS and DDoS (botnets) · spoofing · man-in-the-middle · ARP poisoning · DNS poisoning · MAC flooding · brute force · session hijacking · buffer overflow
+    Malware
+      Virus | self-copying code that corrupts files
+      Worm | self-replicating across networks, no host file needed
+      Trojan | disguised as a useful program
+      Ransomware | encrypts data for ransom
+      Others | spyware · adware · rootkit · keylogger · logic bomb · backdoor · bot
+      Zero-day | a flaw attackers know and the vendor has not fixed
+    Human attacks | phishing, vishing, smishing, pretexting, baiting, tailgating
+  Controls
+    Preventive | stop it: firewall, MFA, encryption, patching, least privilege, training
+    Detective | notice it: IDS, log monitoring (SIEM), audits, CCTV
+    Corrective (remedial) | fix and recover: restore from backup, patch, incident response, BCP/DRP
+    Defence in depth | several overlapping layers, so one failure is not fatal
+  Incident response | report promptly → escalate → respond → collect evidence (chain of custody) → root cause analysis → update controls
+  Security models
+    Bell–LaPadula | confidentiality: no read up, no write down
+    Biba | integrity: no read down, no write up
+    Clark–Wilson | integrity through well-formed transactions and separation of duties
+    Access control models | DAC (owner decides) · MAC (labels decide) · RBAC (role decides)
+  </script>
+  <p class="note">There were no slides for this unit in your material. The models above are standard textbook content; the rest matches what the other professors taught.</p>
+  <div class="grid"><div class="card ask"><h3>How it's asked</h3><p>"Classify these controls" or "Which principle is violated?" Use a three-column table (preventive, detective, corrective). For CIA: disclosure = confidentiality, tampering = integrity, outage = availability.</p></div></div>
+  <label class="done"><input type="checkbox" data-k="fund"> I can draw this tree</label>
+</section>
+
+<section id="crypto">
+  <h2>Cryptography <span class="tag t-must">Must</span></h2>
+  <p class="one">Cryptography disguises information so you can trust data you can't physically guard. A cryptosystem has five parts: plaintext, an encryption algorithm, a key, ciphertext, and a decryption algorithm.</p>
+  <script type="text/plain" class="tr" data-open="1">
+Cryptosystem
+  Definition | "the principles, means and methods of disguising information to ensure its integrity, confidentiality and authenticity"
+  Components | plaintext → encryption algorithm + key → ciphertext → decryption algorithm + key → plaintext
+    Key management | generate, distribute, store, rotate, revoke
+    Cryptanalyst | the attacker trying to break it
+  Symmetric | one shared secret key; fast; AES, DES
+    Problem | how to share the key safely
+  Asymmetric | a public and private key pair; slower; RSA, Diffie–Hellman
+    Solves key exchange and enables digital signatures
+  Hash | one-way, fixed-length fingerprint; SHA-256; proves integrity; stores passwords
+  Digital signature | a hash signed with the sender's private key, verified with the public key
+    Gives | integrity · authentication · non-repudiation
+  PKI | certifying authorities issue certificates binding a public key to an identity; this is how HTTPS works
+  Where to use it
+    Data at rest | access control and encryption
+    Data in transit | TLS, VPN, IPsec, SSH
+  Attacks | brute force · ciphertext-only · known-plaintext · man-in-the-middle on key exchange
+  Related | steganography hides that a message exists
+  </script>
+  <label class="done"><input type="checkbox" data-k="crypto"> I can draw this tree</label>
+</section>
+
+<section id="hack">
+  <h2>Ethical hacking <span class="tag t-should">Should</span></h2>
+  <p class="one">Ethical hacking is authorised testing that finds weaknesses before attackers do. Permission and scope are what make it legal. A penetration test is a fire inspection, not a fire.</p>
+  <script type="text/plain" class="tr" data-open="1">
+Ethical hacking
+  Basics
+    Ethical hacking | locating weaknesses by replicating an attacker's actions, with permission; also called penetration testing or red teaming
+    Pen test vs security test | pen test only reports findings; security test also reviews policy and offers solutions
+    Testing models | white box (told everything) · black box (told nothing; realistic, slow, costly) · grey box (partial)
+    Hacker types | white hat (ethical) · black hat (criminal) · grey hat (no malice, no permission) · script kiddie · hacktivist
+  The 6 phases
+    1. Reconnaissance | gather information
+    2. Scanning | find live hosts, open ports, services
+    3. Gaining access | exploit a weakness
+    4. Maintaining access | backdoors
+    5. Clearing tracks | deleting logs; never done ethically
+    6. Reporting | findings and fixes
+  Information gathering
+    Passive vs active | no direct contact (whois, search) vs direct interaction (scans; accurate but detectable)
+    Footprinting | domain names, IP ranges, employee details, emails, job posts
+    Scanning | Nmap; a port is open, closed or filtered
+    Fingerprinting | identifying the operating system
+    Enumeration | listing DNS records, users, services
+    7 recon steps | initial info → network range → active machines → open ports → OS → services → map the network
+  Sniffing | capturing packets on a network; the network card is put in promiscuous mode
+    Passive | just listen; works on hubs
+    Active | inject packets on a switched network: MAC flooding, ARP poisoning, DNS poisoning
+    Clear-text protocols at risk | HTTP, FTP, Telnet, SMTP, POP, IMAP
+    ARP poisoning | forged ARP replies route traffic through the attacker: man-in-the-middle
+    Defences | encryption (SSH, TLS, VPN) · switched networks · port security · DHCP snooping
+    Tool | Wireshark
+  Social engineering | manipulating people; relies on human error, not system flaws
+    Levers | emotion, urgency, authority
+    Cycle | prepare → infiltrate → exploit → disengage
+    Types | phishing · spear phishing · whaling (executives) · vishing (voice) · smishing (SMS) · baiting (infected USB) · pretexting · tailgating · quid pro quo
+    Controls | awareness training · verify by an independent channel · MFA · least privilege · no-blame reporting
+  Vulnerability to exploitation
+    Vulnerability assessment | finds and scores weaknesses technically
+    Risk assessment | asks the business question: likelihood × impact; owned by management
+    Exploitation | authorised, controlled proof that a weakness is usable
+    Vulnerability management | detection → assessment → remediation, as a cycle
+    Types of vulnerability | misconfiguration · unpatched software · weak credentials · malicious insider · weak encryption · zero-day
+  The management view
+    Each phase has a manager's question | do we know our own assets as well as an attacker could?
+    Commissioning a test | scope, rules of engagement, sign-off, escalation, retest
+    GRC | governance, risk, compliance: NIST CSF, ISO 27001, COBIT, CIS Controls
+    Board metrics | mean time to detect · mean time to respond · % critical fixes within deadline · phishing click rate
+    AI risks | data poisoning · model theft · adversarial examples · prompt injection · data leakage · bias
+  </script>
+  <div class="grid"><div class="card ask"><h3>How it's asked</h3><p>"Explain the phases of hacking" or a breach case such as Target, Star Health or Samsung–ChatGPT from your assignment. For a case, use the template: incident, threat type, CIA impact, root cause, controls, law, recommendation.</p></div></div>
+  <label class="done"><input type="checkbox" data-k="hack"> I can draw this tree</label>
+</section>
+
+<section id="web">
+  <h2>Web security <span class="tag t-should">Should</span></h2>
+  <p class="one">Your website is the one system you deliberately expose to everyone. Web attacks hide inside normal-looking requests, so a firewall that only checks ports and addresses cannot see them.</p>
+  <script type="text/plain" class="tr" data-open="1">
+Web security
+  How the web works
+    Client–server | browser sends an HTTP request; server returns a response
+    Three tiers | web server → application code → database
+    HTTP vs HTTPS | port 80, readable vs port 443, encrypted with TLS
+    Cookies and sessions | HTTP is stateless, so a cookie identifies the user; steal the cookie and you hijack the session
+  Attacks
+    SQL injection | malicious SQL typed into an input runs on the database, e.g. ' OR '1'='1 · fix: parameterised queries, input validation
+    Cross-site scripting (XSS) | attacker's script runs in other users' browsers and steals cookies · fix: output encoding, HttpOnly cookies
+    CSRF | a logged-in user's browser is tricked into sending a request · fix: anti-CSRF tokens
+    Broken authentication | weak passwords, stolen session IDs · fix: MFA, lockout, timeouts
+    Broken access control | changing ?roll=108 to ?roll=109 shows someone else's record · fix: check authorisation on every request
+    Misconfiguration | default passwords, unpatched components · fix: hardening, patching
+    Denial of service | flooding · fix: rate limiting, anti-DDoS
+  Controls and best practice
+    Secure coding | validate input, encode output
+    Strong authentication | MFA, password policy
+    TLS everywhere | HTTPS with certificates from trusted authorities
+    Web application firewall | works at layer 7, inspects HTTP content
+    DMZ | public servers sit in a buffer zone, the database stays inside
+    Patching and least functionality
+    Testing and logging | vulnerability scans, code review, monitoring
+  </script>
+  <p class="note">There were no slides for this unit in your material either; this follows the outline's topic list and standard content.</p>
+  <label class="done"><input type="checkbox" data-k="web"> I can draw this tree</label>
+</section>
+
+<section id="net">
+  <h2>Networks <span class="tag t-skim">Skim</span></h2>
+  <p class="one">Every attack travels over a network. Know the seven layers, what address lives at each, and what ARP, DHCP and DNS do. That is enough to explain the "how" in any case.</p>
+  <script type="text/plain" class="tr" data-open="1">
+Networks
+  Basics
+    Network | two or more connected hosts sharing data
+    Internet is not the web | the web is one service on the internet
+    Circuit vs packet switching | dedicated path (old telephone) vs data split into packets routed hop by hop (internet)
+    By size | PAN → LAN → CAN → MAN (a city) → WAN
+    Mbps vs MBps | megabits (speed) vs megabytes (size); 1 byte = 8 bits
+  Devices
+    Hub | layer 1; repeats to everyone
+    Switch | layer 2; uses MAC addresses; traffic within a network
+    Router | layer 3; uses IP addresses; traffic between networks; the default gateway
+  Topologies | bus · ring · star (centre is a single point of failure) · mesh (fault tolerant, many links) · hybrid
+  Protocols | rules for communication: syntax, semantics, timing
+    De facto vs de jure | by widespread use vs by an official body
+  OSI model, top to bottom
+    7 Application | HTTP, FTP, SMTP, DNS, DHCP
+    6 Presentation | translation, compression, encryption
+    5 Session | start, keep and end sessions
+    4 Transport | TCP (reliable) and UDP (fast) · unit: segment · address: port
+    3 Network | routing · unit: packet · address: IP · device: router
+    2 Data link | framing · unit: frame · address: MAC · device: switch
+    1 Physical | bits on a wire · device: hub, cable
+    TCP/IP model | 4 layers: application (OSI 5–7) · transport · internet · network access (OSI 1–2)
+    Memory hook | All People Seem To Need Data Processing
+  Addresses
+    Port | 0–65535; well-known 0–1023 · registered 1024–49151 · dynamic 49152–65535
+    Common ports | FTP 21 · SSH 22 · Telnet 23 · SMTP 25 · DNS 53 · HTTP 80 · HTTPS 443
+    IP | 32 bits (IPv4), end to end; stays the same across hops
+    MAC | 48 bits, hop to hop; rewritten at every router
+  Helper protocols
+    ARP | finds the MAC address for an IP; can be spoofed
+    DHCP | hands out IP address, mask, gateway and DNS server automatically
+    DNS | the address book: names to IP addresses; can be poisoned
+  Switching functions | learn source MAC → forward to the right port → flood if unknown
+  </script>
+  <label class="done"><input type="checkbox" data-k="net"> Skimmed</label>
+</section>
+
+<section id="num">
+  <h2>Numericals: every type, worked <span class="tag t-must">Must</span></h2>
+  <p class="one">Ten types. The first four are the risk and continuity ones the end-term leans on; the rest come from networks and cryptography. Lay each one out as <b>given → formula → working → answer → one line on what it means</b>.</p>
+
+  <h3>1. FMEA risk value</h3>
+  <div class="eq">Risk value = Impact × Probability × Detection &nbsp;(each 1–5, maximum 125)</div>
+  <div class="scroll"><table>
+    <tr><th>Risk (his slide, core banking rollout)</th><th class="c">Likelihood</th><th class="c">Impact</th><th class="c">Detection</th><th class="c">Risk value</th></tr>
+    <tr><td>Hardware and software installation</td><td class="c">4</td><td class="c">5</td><td class="c">3</td><td class="c">60</td></tr>
+    <tr><td>Software: ATM, DBMS, internet banking</td><td class="c">3</td><td class="c">5</td><td class="c">4</td><td class="c">60</td></tr>
+    <tr class="hot"><td>Information security</td><td class="c">4</td><td class="c">5</td><td class="c">4</td><td class="c">80</td></tr>
+    <tr><td>Regulatory compliance</td><td class="c">3</td><td class="c">4</td><td class="c">4</td><td class="c">48</td></tr>
+  </table></div>
+  <div class="sol"><div class="ans"><i>Answer</i> Information security ranks first with 80; treat it first</div><div class="say"><i>Say</i> Detection is scored so that a risk you won't notice in time scores higher.</div></div>
+  <p class="note">His other table: interface problems 4×4×4 = 64 · system freezing 2×5×5 = 50 · user backlash 4×3×3 = 36 · hardware malfunction 1×5×5 = 25.</p>
+
+  <h3>2. Risk matrix</h3>
+  <div class="eq">Risk = Likelihood × Impact</div>
+  <div class="sol"><div><i>Given</i> Likelihood 4, impact 5 on a 5 × 5 matrix</div><div><i>Working</i> 4 × 5 = 20</div><div class="ans"><i>Answer</i> 20, red zone: act now</div><div class="say"><i>Say</i> Bands: 1–5 accept, 6–12 plan and monitor, 15–25 act now. The matrix ignores detection, so say which tool you used.</div></div>
+
+  <h3>3. Annual loss expectancy</h3>
+  <div class="eq">SLE = Asset value × Exposure factor &nbsp;·&nbsp; ALE = SLE × ARO</div>
+  <div class="eq">Value of a control = ALE before − ALE after − annual cost of control</div>
+  <div class="sol"><div><i>Given</i> Database worth ₹50 lakh. A breach destroys 40%. Expected once in 2 years. A control costs ₹3 lakh a year and cuts the rate to 0.1</div><div><i>Working</i> SLE = 50 × 0.40 = 20. ALE before = 20 × 0.5 = 10. ALE after = 20 × 0.1 = 2. Value = 10 − 2 − 3</div><div class="ans"><i>Answer</i> The control saves ₹5 lakh a year net, so it is justified</div><div class="say"><i>Say</i> Spend on a control only while it costs less than the loss it prevents.</div></div>
+  <p class="note">This is standard textbook content, not on the slides. ARO = expected incidents per year, so once in 2 years = 0.5.</p>
+
+  <h3>4. RTO and RPO</h3>
+  <div class="eq">Data lost = failure time − last good backup (must be ≤ RPO)</div>
+  <div class="eq">Downtime = restore time − failure time (must be ≤ RTO)</div>
+  <div class="sol"><div><i>Given</i> Backups every 6 hours at 00:00, 06:00, 12:00, 18:00. Server fails at 17:30, restored at 21:30</div><div><i>Working</i> Data lost = 17:30 − 12:00 = 5.5 hours. Downtime = 21:30 − 17:30 = 4 hours</div><div class="ans"><i>Answer</i> 5.5 hours of data lost, 4 hours down. Worst case for this schedule is 6 hours of data</div><div class="say"><i>Say</i> If the business needs an RPO of 1 hour, 6-hourly backup fails: move to replication or remote journaling, at higher cost.</div></div>
+
+  <h3>5. Data transfer time</h3>
+  <div class="eq">Time (seconds) = file size in bits ÷ speed in bits per second &nbsp;·&nbsp; 1 byte = 8 bits</div>
+  <div class="sol"><div><i>Given</i> 10 MB file on a 16 Mbps link</div><div><i>Working</i> 10 × 8 = 80 megabits. 80 ÷ 16</div><div class="ans"><i>Answer</i> 5 seconds</div><div class="say"><i>Say</i> Convert bytes to bits first. Capital B is bytes, small b is bits.</div></div>
+
+  <h3>6. Mesh topology links</h3>
+  <div class="eq">Duplex links = n(n − 1) ÷ 2 &nbsp;·&nbsp; Simplex links = n(n − 1) &nbsp;·&nbsp; Ports per device = n − 1</div>
+  <div class="sol"><div><i>Given</i> 10 devices in a full mesh</div><div><i>Working</i> 10 × 9 ÷ 2 = 45 duplex. 10 × 9 = 90 simplex. 9 ports each</div><div class="ans"><i>Answer</i> 45 cables, 9 ports per device</div></div>
+
+  <h3>7. Ports and address sizes</h3>
+  <div class="sol"><div><i>Ports</i> 0–1023 well-known · 1024–49151 registered · 49152–65535 dynamic</div><div><i>IPv4</i> 32 bits = 4 numbers of 0–255, about 4.29 billion addresses</div><div><i>MAC</i> 48 bits = 12 hex digits</div><div class="say"><i>Say</i> Port 1433 (MS SQL) is registered; port 443 (HTTPS) is well-known.</div></div>
+
+  <h3>8. Caesar cipher</h3>
+  <div class="eq">Encrypt: C = (P + k) mod 26 &nbsp;·&nbsp; Decrypt: P = (C − k) mod 26 &nbsp;(A = 0 … Z = 25)</div>
+  <div class="sol"><div><i>Given</i> HELLO, key 3</div><div><i>Working</i> H→K, E→H, L→O, L→O, O→R</div><div class="ans"><i>Answer</i> KHOOR</div><div class="say"><i>Say</i> Only 25 possible keys, so it falls to brute force.</div></div>
+
+  <h3>9. RSA with small numbers</h3>
+  <div class="eq">n = p × q &nbsp;·&nbsp; φ = (p − 1)(q − 1) &nbsp;·&nbsp; choose e coprime to φ &nbsp;·&nbsp; d with e × d mod φ = 1</div>
+  <div class="eq">Encrypt: C = M<sup>e</sup> mod n &nbsp;·&nbsp; Decrypt: M = C<sup>d</sup> mod n</div>
+  <div class="sol"><div><i>Given</i> p = 3, q = 11, e = 3, message M = 4</div><div><i>Working</i> n = 33. φ = 2 × 10 = 20. d = 7, because 3 × 7 = 21 = 20 + 1. C = 4³ mod 33 = 64 mod 33</div><div class="ans"><i>Answer</i> Public key (3, 33), private key (7, 33), ciphertext 31</div><div class="say"><i>Say</i> Anyone can encrypt with the public key; only the private key holder can decrypt.</div></div>
+
+  <h3>10. Diffie–Hellman key exchange</h3>
+  <div class="eq">A = g<sup>a</sup> mod p &nbsp;·&nbsp; B = g<sup>b</sup> mod p &nbsp;·&nbsp; Shared key = B<sup>a</sup> mod p = A<sup>b</sup> mod p</div>
+  <div class="sol"><div><i>Given</i> p = 23, g = 5, private values a = 6 and b = 15</div><div><i>Working</i> A = 5⁶ mod 23 = 8. B = 5¹⁵ mod 23 = 19. Key = 19⁶ mod 23 = 2 (and 8¹⁵ mod 23 = 2)</div><div class="ans"><i>Answer</i> Shared key 2</div><div class="say"><i>Say</i> Both sides reach the same key without ever sending it. It does not authenticate, so it needs certificates to stop a man-in-the-middle.</div></div>
+  <p class="note">Types 8–10 are standard textbook content, not on the slides in your material. Take big powers in steps: square, reduce mod p, repeat.</p>
+
+  <h3>Practice: do these on paper, then open</h3>
+  <details class="qa"><summary>FMEA: risk A is impact 5, probability 2, detection 4. B is 3, 4, 2. C is 4, 4, 3. Rank them.</summary><p>A = 40, B = 24, C = 48. Order: <b>C, A, B</b>.</p></details>
+  <details class="qa"><summary>An asset worth ₹80 lakh loses 25% per incident, twice a year. A ₹6 lakh control cuts the rate to 0.5. Worth it?</summary><p>SLE = 20. ALE before = 40. ALE after = 10. Value = 40 − 10 − 6 = <b>₹24 lakh a year saved. Yes.</b></p></details>
+  <details class="qa"><summary>Backups every 4 hours from midnight. Failure at 10:30, restored at 13:00. Data lost? Downtime? Worst-case data loss?</summary><p>Last backup 08:00 → <b>2.5 hours</b> lost. Downtime <b>2.5 hours</b>. Worst case <b>4 hours</b>.</p></details>
+  <details class="qa"><summary>How long to send a 45 MB file over a 30 Mbps link?</summary><p>45 × 8 = 360 megabits. 360 ÷ 30 = <b>12 seconds</b>.</p></details>
+  <details class="qa"><summary>Full mesh of 7 devices: duplex links, simplex links, ports each?</summary><p>7 × 6 ÷ 2 = <b>21</b> duplex. <b>42</b> simplex. <b>6</b> ports each.</p></details>
+  <details class="qa"><summary>Encrypt SECURE with a Caesar key of 4.</summary><p>S→W, E→I, C→G, U→Y, R→V, E→I. <b>WIGYVI</b>.</p></details>
+  <details class="qa"><summary>RSA: p = 5, q = 11, e = 3. Find n, φ, d and encrypt M = 2.</summary><p>n = 55. φ = 4 × 10 = 40. d = <b>27</b>, since 3 × 27 = 81 = 2 × 40 + 1. C = 2³ mod 55 = <b>8</b>.</p></details>
+  <details class="qa"><summary>Diffie–Hellman: p = 11, g = 2, a = 3, b = 4. Find A, B and the shared key.</summary><p>A = 2³ mod 11 = <b>8</b>. B = 2⁴ mod 11 = 16 mod 11 = <b>5</b>. Key = 5³ mod 11 = 125 mod 11 = <b>4</b> (check: 8⁴ mod 11 = 4).</p></details>
+  <label class="done"><input type="checkbox" data-k="num"> I did the practice on paper</label>
+</section>
+
+<section id="draw">
+  <h2>Diagrams to draw <span class="tag t-must">Must</span></h2>
+  <p class="one">Each one is drawn the way you can copy it with a pen and ruler in under a minute. Practise the first eight; they belong to the unit the end-term leans on.</p>
+  <div class="dgs" id="dgs"></div>
+  <h3>Tables to draw</h3>
+  <div class="grid">
+    <div class="card"><h3>BCP vs DRP</h3><div class="scroll"><table><tr><th></th><th>BCP</th><th>DRP</th></tr><tr><td>Scope</td><td>Whole business</td><td>IT systems and data</td></tr><tr><td>Owner</td><td>Business leaders</td><td>IT</td></tr><tr><td>Goal</td><td>Keep operating</td><td>Restore IT</td></tr><tr><td>Link</td><td colspan="2">DRP is a component of the BCP</td></tr></table></div></div>
+    <div class="card"><h3>ISO 27001 vs 27002</h3><div class="scroll"><table><tr><th></th><th>27001</th><th>27002</th></tr><tr><td>What</td><td>Requirements for an ISMS</td><td>Guidance on controls</td></tr><tr><td>Certifiable</td><td>Yes</td><td>No</td></tr><tr><td>Use</td><td>Get audited against it</td><td>Look up how to apply a control</td></tr></table></div></div>
+    <div class="card"><h3>Controls by type</h3><div class="scroll"><table><tr><th>Preventive</th><th>Detective</th><th>Corrective</th></tr><tr><td>Firewall, MFA, encryption, training, patching</td><td>IDS, log monitoring, audit, CCTV</td><td>Restore backup, incident response, DRP</td></tr></table></div></div>
+    <div class="card"><h3>DPDPA vs GDPR</h3><div class="scroll"><table><tr><th></th><th>DPDPA 2023</th><th>GDPR</th></tr><tr><td>Data</td><td>Digital only</td><td>Digital and paper</td></tr><tr><td>Child</td><td>Under 18</td><td>Under 16</td></tr><tr><td>Breach</td><td>Notify Board and people</td><td>72 hours</td></tr><tr><td>Penalty</td><td>Up to ₹250 crore</td><td>€20m or 4%</td></tr></table></div></div>
+    <div class="card"><h3>Symmetric vs asymmetric</h3><div class="scroll"><table><tr><th></th><th>Symmetric</th><th>Asymmetric</th></tr><tr><td>Keys</td><td>One shared</td><td>Public + private pair</td></tr><tr><td>Speed</td><td>Fast</td><td>Slow</td></tr><tr><td>Example</td><td>AES</td><td>RSA</td></tr><tr><td>Issue</td><td>Sharing the key</td><td>Solves key exchange</td></tr></table></div></div>
+    <div class="card"><h3>Threat vs vulnerability vs risk</h3><div class="scroll"><table><tr><th>Threat</th><th>Vulnerability</th><th>Risk</th></tr><tr><td>What can cause harm</td><td>The weakness</td><td>Likelihood × impact</td></tr><tr><td>Phishing e-mail</td><td>Untrained staff, no MFA</td><td>Account takeover</td></tr></table></div></div>
+  </div>
+  <h3>Chains: just boxes and arrows</h3>
+  <div class="chain"><b>Risk process</b>&nbsp;<span>Identify</span><span>Assess</span><span>Develop response</span><span>Control response</span></div>
+  <div class="chain"><b>Hacking phases</b>&nbsp;<span>Recon</span><span>Scanning</span><span>Gain access</span><span>Maintain access</span><span>Clear tracks</span><span>Report</span></div>
+  <div class="chain"><b>Case template</b>&nbsp;<span>Incident</span><span>Threat</span><span>CIA impact</span><span>Root cause</span><span>Controls</span><span>Law</span><span>Recommend</span></div>
+  <div class="chain"><b>Incident response</b>&nbsp;<span>Report</span><span>Escalate</span><span>Respond</span><span>Evidence</span><span>Root cause</span><span>Improve</span></div>
+  <div class="chain"><b>Social engineering</b>&nbsp;<span>Prepare</span><span>Infiltrate</span><span>Exploit</span><span>Disengage</span></div>
+  <div class="chain"><b>Vulnerability management</b>&nbsp;<span>Detect</span><span>Assess</span><span>Remediate</span></div>
+  <div class="chain"><b>DR tests</b>&nbsp;<span>Tabletop</span><span>Simulation</span><span>Full dress rehearsal</span></div>
+  <div class="chain"><b>4A</b>&nbsp;<span>Availability</span><span>Access</span><span>Accuracy</span><span>Agility</span></div>
+  <label class="done"><input type="checkbox" data-k="draw"> I drew the first eight from memory</label>
+</section>
+
+<section id="paper">
+  <h2>How to write it on paper</h2>
+  <p class="one">Make the structure visible at a glance: a heading, a definition, a diagram or table, numbered points with key terms underlined, and a closing recommendation.</p>
+  <h3>The first five minutes</h3>
+  <ol class="steps">
+    <li>Read every question once. Mark the ones you're sure of.</li>
+    <li>Pace: <b>minutes per mark = 110 ÷ total marks</b>, keeping 10 minutes to review. For 50 marks that is about 2 minutes a mark.</li>
+    <li>Do short questions and numericals first. Leave the long case for last, but protect 35–40 minutes for it.</li>
+    <li>When a question's time is up, leave space and move on.</li>
+  </ol>
+  <h3>How much to write</h3>
+  <div class="scroll"><table>
+    <tr><th>Marks</th><th>What goes on the page</th><th>Length</th></tr>
+    <tr><td>2</td><td>Definition + one example</td><td>3–4 lines</td></tr>
+    <tr><td>5</td><td>Definition + table or small diagram + 4 points</td><td>Half a page</td></tr>
+    <tr><td>10</td><td>Definition + framework diagram + 6–8 points + application + recommendation</td><td>1.5 pages</td></tr>
+    <tr><td>Case</td><td>The seven-step template below, with facts from the case in every step</td><td>1.5–2 pages</td></tr>
+    <tr><td>Numerical</td><td>Given + formula + working + boxed answer + one line of meaning</td><td>As needed</td></tr>
+  </table></div>
+  <h3>Page rules</h3>
+  <div class="grid">
+    <div class="card"><ul><li>Name the framework in your first line ("As per ISO 31000…").</li><li>Numbered points, one idea each.</li><li>Underline 1–2 key words per point.</li><li>"Differentiate" always gets a table.</li></ul></div>
+    <div class="card"><ul><li>Split controls into preventive, detective, corrective. Every time.</li><li>State the version for ISO numbers.</li><li>Say which risk formula you're using.</li><li>End with a recommendation and one metric.</li></ul></div>
+    <div class="card"><ul><li>Diagrams in pencil, boxed, titled, labelled.</li><li>Numericals: formula first, one step per line, box the answer.</li><li>Never leave a blank: a definition and a diagram earn something.</li></ul></div>
+  </div>
+
+  <h3>Sample: a case (10 marks)</h3>
+  <p class="mute">Question: "A hospital is hit by ransomware. Patient records are locked. Backups were taken weekly. Analyse and advise."</p>
+  <div class="paper">
+    <div class="h"><span class="u">Q4. Ransomware at the hospital</span></div>
+    <div><span class="u">1. Incident and threat:</span> <span class="u">ransomware</span> (malware), most likely</div>
+    <div class="in">delivered by a <span class="u">phishing</span> e-mail (social engineering).</div>
+    <div><span class="u">2. CIA impact:</span> <span class="u">Availability</span> (records locked). Confidentiality</div>
+    <div class="in">too, if data was copied out.</div>
+    <div><span class="u">3. Root cause:</span> untrained staff, no MFA, unpatched systems.</div>
+    <div class="in">Weekly backup means <span class="u">RPO = 7 days</span>: too long for a hospital.</div>
+    <div><span class="u">4. Controls:</span></div>
+    <div class="in"><span class="u">Preventive:</span> awareness training, MFA, patching, segmentation</div>
+    <div class="in"><span class="u">Detective:</span> IDS / log monitoring, alerts on mass encryption</div>
+    <div class="in"><span class="u">Corrective:</span> restore from backup, incident response, DRP</div>
+    <div><span class="u">5. Continuity:</span> BIA → set <span class="u">RTO 4 h, RPO 1 h</span> for patient records;</div>
+    <div class="in">replication to a <span class="u">hot site</span>; test with a full rehearsal.</div>
+    <div><span class="dia">draw the RTO / RPO timeline here</span></div>
+    <div><span class="u">6. Law:</span> DPDPA 2023 (notify Board and patients); IT Act s.43A.</div>
+    <div><span class="u">7. Recommendation:</span> adopt ISO 27001; report <span class="u">mean time to</span></div>
+    <div class="in"><span class="u">detect and respond</span> and phishing click rate to the board.</div>
+  </div>
+
+  <h3>Sample: differentiate (5 marks)</h3>
+  <p class="mute">Question: "Differentiate between RTO and RPO."</p>
+  <div class="paper">
+    <div class="h"><span class="u">Q2(b). RTO vs RPO</span></div>
+    <div><span class="u">RTO</span> (recovery time objective): <span class="u">maximum permissible outage time</span>.</div>
+    <div><span class="u">RPO</span> (recovery point objective): furthest point to which</div>
+    <div class="in"><span class="u">data loss</span> is permitted.</div>
+    <div><span class="dia">timeline: last backup — disaster — systems restored</span></div>
+    <div><span class="u">Measures:</span> RTO = downtime. &nbsp; RPO = data lost, in time.</div>
+    <div><span class="u">Drives:</span> RTO → choice of site (cold / warm / hot / mirrored).</div>
+    <div class="in">RPO → backup frequency or replication.</div>
+    <div><span class="u">Example:</span> 6-hourly backup → worst-case RPO of 6 hours.</div>
+    <div><span class="u">Note:</span> shorter RTO and RPO cost more; set both from the BIA.</div>
+  </div>
+
+  <h3>Sample: a numerical</h3>
+  <div class="paper">
+    <div class="h"><span class="u">Q3. FMEA risk ranking</span></div>
+    <div><span class="u">Formula:</span> Risk value = Impact × Probability × Detection</div>
+    <div><span class="u">Working:</span> Info security = 5 × 4 × 4 = 80</div>
+    <div class="in">Installation = 5 × 4 × 3 = 60</div>
+    <div class="in">Compliance = 4 × 3 × 4 = 48</div>
+    <div><span class="box">Rank: Info security (80) &gt; Installation (60) &gt; Compliance (48)</span></div>
+    <div><span class="u">Interpretation:</span> treat information security first.</div>
+    <div><span class="u">Response:</span> <span class="u">mitigate</span> (encryption, access control, monitoring),</div>
+    <div class="in">with a contingency plan (incident response).</div>
+  </div>
+
+  <h3>Question → what to write</h3>
+  <div class="grid">
+    <div class="card ask"><h3>A breach or incident case</h3><p>The seven-step template. Controls in three groups. Name the law.</p></div>
+    <div class="card ask"><h3>"Assess the risk"</h3><p>Risk statement → FMEA or matrix → response → contingency.</p></div>
+    <div class="card ask"><h3>"Design continuity"</h3><p>BIA → RTO and RPO → site → backup method → team → testing.</p></div>
+    <div class="card ask"><h3>"Implement a framework"</h3><p>ISO 27001's 11 steps inside PDCA, or NIST's five functions with one control each.</p></div>
+    <div class="card ask"><h3>"How did the attack work?"</h3><p>Hacking phases, the OSI layer involved, and the vulnerability exploited. Then the fix.</p></div>
+    <div class="card ask"><h3>"Secure this data"</h3><p>CIA goals → access control (authenticate, authorise) → encryption at rest and in transit → hashing and signatures for integrity.</p></div>
+    <div class="card tip"><h3>If you blank</h3><p>Two structures answer almost anything: <b>CIA</b> (what is harmed?) and <b>preventive / detective / corrective</b> (what do we do?). Start there and keep writing.</p></div>
+  </div>
+  <label class="done"><input type="checkbox" data-k="paper"> I wrote one sample answer by hand</label>
+</section>
+
+<section id="test">
+  <h2>Self-test: 26 quick ones</h2>
+  <p class="one">Answer out loud before opening. If you get 20, you're in good shape. For more, use the 52-question quiz drill and the 120-question bank in your own prep file.</p>
+  <div id="qs"></div>
+</section>
+
+</main>
+<footer><div class="wrap">Built from your Cyber Security prep file and the ADS 6704 course outline. Your material had no slides for Unit 2 (fundamentals) or Unit 3 (web security), so those sections follow the outline and standard textbook content. The quiz date comes from your prep file. Practice problems are my own.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+document.body.classList.add('js');
+let st={};try{st=JSON.parse(localStorage.getItem('cs-v3')||'{}')||{}}catch(e){}
+st.done=st.done||{};
+const save=()=>{try{localStorage.setItem('cs-v3',JSON.stringify(st))}catch(e){}};
+let nid=0;const INDEX=[],SEC={};
+const noteHTML=nt=>{const p=nt.split(' · ');return p.length>=3?'<ul>'+p.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':esc(nt)};
+const rows=(kids,sec,path)=>'<div class="rows">'+kids.map(k=>{k.id='n'+(nid++);INDEX.push({sec,id:k.id,lb:k.lb,nt:k.nt});
+  const has=k.kids.length;
+  const r=(k.nt||has)?`<div class="row${has?' par':''}${k.nt?'':' nodef'}" id="${k.id}"><div class="term">${esc(k.lb)}</div>${k.nt?`<div class="def" tabindex="0">${noteHTML(k.nt)}</div>`:''}</div>`:`<div class="row solo" id="${k.id}"><div class="term">${esc(k.lb)}</div></div>`;
+  return r+(has?`<div class="sub">${rows(k.kids,sec,k.lb)}</div>`:'')}).join('')+'</div>';
+const treeHTML=root=>{const lab=n=>`<span class="lb">${esc(n.lb)}</span>${n.nt?`<span class="nt">${esc(n.nt)}</span>`:''}`;
+  const node=(n,d)=>n.kids.length?`<li><details${d<=1?' open':''}><summary>${lab(n)}</summary><ul>${n.kids.map(k=>node(k,d+1)).join('')}</ul></details></li>`:`<li class="leaf">${lab(n)}</li>`;
+  return `<div class="tree"><ul>${root.kids.map(n=>node(n,0)).join('')}</ul></div>`};
+for(const src of $$('script.tr')){
+  const sec=src.closest('section'),sid=sec.id;
+  const lines=src.textContent.split('\n').filter(l=>l.trim());
+  const base=lines[0].match(/^ */)[0].length;
+  const root={kids:[]},stack=[{d:-1,n:root}];
+  for(const l of lines){
+    const d=(l.match(/^ */)[0].length-base)/2,i=l.indexOf(' | ');
+    const n={lb:(i<0?l:l.slice(0,i)).trim(),nt:i<0?'':l.slice(i+3).trim(),kids:[]};
+    while(stack[stack.length-1].d>=d)stack.pop();
+    stack[stack.length-1].n.kids.push(n);stack.push({d,n});
+  }
+  const top=root.kids.length===1?root.kids[0]:{lb:sid,nt:'',kids:root.kids};
+  const S=SEC[sid]||(SEC[sid]={cards:[],trees:[]});
+  const walk=(n,path)=>{for(const k of n.kids){
+    if(k.nt)S.cards.push({p:path,q:k.lb,a:noteHTML(k.nt)});
+    else if(k.kids.length)S.cards.push({p:path,q:'List: '+k.lb,a:'<ul>'+k.kids.map(c=>`<li>${esc(c.lb)}</li>`).join('')+'</ul>'});
+    walk(k,k.lb)}};
+  walk(top,top.lb);
+  let html='',loose=[];const br=[];
+  const flush=()=>{if(loose.length){html+=`<article class="br">${rows(loose,sid,top.lb)}</article>`;loose=[]}};
+  for(const b of top.kids){
+    if(!b.kids.length){loose.push(b);continue}
+    flush();b.id='n'+(nid++);INDEX.push({sec:sid,id:b.id,lb:b.lb,nt:b.nt});br.push(b);
+    html+=`<article class="br" id="${b.id}"><h3>${esc(b.lb)}</h3>${b.nt?`<div class="bnt" tabindex="0">${noteHTML(b.nt)}</div>`:''}${rows(b.kids,sid,b.lb)}</article>`;
+  }
+  flush();
+  const map=br.length>1?`<div class="tmap"><div class="troot">${esc(top.lb)}</div><ol>${br.map(b=>`<li><button type="button" data-go="${b.id}">${esc(b.lb)}</button></li>`).join('')}</ol></div>`:'';
+  const box=document.createElement('div');
+  box.innerHTML=`<div class="v-notes">${map}${html}</div><div class="v-tree"></div>`;
+  src.after(box);S.trees.push({box,root});
+}
+for(const sid in SEC){const first=SEC[sid].trees[0].box;
+  const m=document.createElement('div');
+  m.innerHTML=`<div class="modes" role="group" aria-label="Study mode"><span>Study mode</span><button type="button" data-m="notes">Read</button><button type="button" data-m="recall">Recall</button><button type="button" data-m="cards">Flashcards</button><button type="button" data-m="tree">Tree</button></div><p class="hint" aria-live="polite"></p><div class="fc"></div>`;
+  first.before(m);}
+const fcDraw=sec=>{const S=SEC[sec.id],c=S.cards[S.order[S.i]],el=S.fc;$('.fpath',el).textContent=c.p;$('.fq',el).textContent=c.q;const a=$('.fa',el);a.innerHTML=c.a;a.hidden=true;$('[data-f=flip]',el).textContent='Show answer';$('.fcount',el).textContent=(S.i+1)+' of '+S.cards.length};
+const fcInit=sec=>{const S=SEC[sec.id];if(S.fc)return;S.i=0;S.order=S.cards.map((_,i)=>i);
+  const el=$('.fc',sec);el.innerHTML=`<div class="fcard" tabindex="0" role="button" aria-label="Flashcard. Activate to show or hide the answer"><div class="fpath"></div><div class="fq"></div><div class="fa" hidden></div></div><div class="fbtn"><button type="button" data-f="prev">← Back</button><button type="button" class="go" data-f="flip">Show answer</button><button type="button" data-f="next">Next →</button><button type="button" data-f="mix">Shuffle</button><span class="fcount"></span></div>`;
+  S.fc=el;fcDraw(sec)};
+const fcAct=(sec,f)=>{const S=SEC[sec.id];if(!S||!S.fc)return;
+  if(f==='flip'){const a=$('.fa',S.fc);a.hidden=!a.hidden;$('[data-f=flip]',S.fc).textContent=a.hidden?'Show answer':'Hide answer';return}
+  if(f==='mix'){for(let i=S.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[S.order[i],S.order[j]]=[S.order[j],S.order[i]]}S.i=0}
+  else S.i=(S.i+(f==='next'?1:-1)+S.cards.length)%S.cards.length;
+  fcDraw(sec)};
+const tx=(x,y,t,c='',an='middle')=>{const L=String(t).split('|');return `<text class="${c}" x="${x}" y="${y-(L.length-1)*7.5}" text-anchor="${an}">${L.map((s,i)=>`<tspan x="${x}" dy="${i?15:0}">${s}</tspan>`).join('')}</text>`};
+const ts=(x,y,t,c='')=>tx(x,y,t,c,'start');
+const B=(x,y,w,h,t,c='')=>`<rect class="bx ${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`+tx(x+w/2,y+h/2+4.5,t);
+const A=(x1,y1,x2,y2,c='')=>`<line class="ar ${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#ah)"/>`;
+const P=(d,c='')=>`<path class="ar ${c}" d="${d}" marker-end="url(#ah)"/>`;
+const L=(x1,y1,x2,y2,c='')=>`<line class="ln ${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+const C=(x,y,r)=>`<circle class="bx" cx="${x}" cy="${y}" r="${r}"/>`;
+const grid4=(a,b,c,d,y1,y2,x1,x2)=>B(92,14,148,96,a)+B(246,14,148,96,b,'fill')+B(92,116,148,96,c)+B(246,116,148,96,d)+tx(46,62,y1,'b')+tx(46,164,y2,'b')+tx(166,234,x1,'b')+tx(320,234,x2,'b');
+const R=(x,y,w,h,c)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+const mat=()=>{let s='';for(let p=5;p>=1;p--)for(let i=1;i<=5;i++){const v=p*i,x=112+(i-1)*40,y=10+(5-p)*26;s+=R(x,y,38,24,v>=15?'cr':v>=6?'cy':'cg')+`<text class="k" x="${x+19}" y="${y+16}" text-anchor="middle">${v}</text>`}return s};
+const DG=[
+{t:'1. ISO 31000 risk process',h:196,s:[['Establish context',8],['Identify',46],['Analyse',84],['Evaluate',122],['Treat',160]].map(([t,y],i)=>B(130,y,140,26,t)+(i<4?A(200,y+26,200,y+37):'')).join('')+B(8,8,100,178,'Communication|&amp;|consultation')+B(292,8,100,178,'Monitoring|&amp;|review')+L(108,97,130,97)+L(270,97,292,97),
+ d:'Five boxes down the middle, one tall box on each side that runs the full height.',u:'Any risk management question. Say that identify + analyse + evaluate = risk assessment.'},
+{t:'2. Risk matrix (5 × 5)',h:176,s:mat()+tx(56,72,'Probability|1 to 5','b')+tx(211,160,'Impact 1 to 5','b')+[5,4,3,2,1].map((p,i)=>tx(102,27+i*26,p,'sm')).join(''),
+ d:'A 5 × 5 grid. Multiply row by column. Shade 15–25 as act now, 6–12 as monitor, 1–5 as accept.',u:'Placing a risk after you score it. Mark the case\u2019s risk with a cross.'},
+{t:'3. Bow-tie',h:176,s:[24,76,128].map((y,i)=>B(8,y,80,28,'Cause '+(i+1))+L(88,y+14,166,90)+B(312,y,80,28,'Impact '+(i+1))+L(234,90,312,y+14)).join('')+C(200,90,34)+tx(200,94,'Risk|event','b')+R(118,30,14,120,'bar')+R(268,30,14,120,'bar2')+tx(125,168,'Preventive controls','sm')+tx(275,168,'Recovery controls','sm'),
+ d:'Causes on the left, consequences on the right, the risk event as the knot. One control bar on each side.',u:'Showing preventive vs corrective controls in one picture.'},
+{t:'4. RTO and RPO timeline',h:134,s:A(20,70,385,70)+L(90,60,90,80)+L(200,48,200,92,'red')+L(320,60,320,80)+tx(90,46,'Last|backup')+tx(200,38,'Disaster','r')+tx(320,46,'Systems|restored')+L(90,104,198,104,'blue')+tx(145,122,'RPO = data lost','b')+L(202,104,320,104,'grn')+tx(262,122,'RTO = downtime','b'),
+ d:'A time arrow with three marks: last backup, disaster, restored. RPO spans the first gap, RTO the second.',u:'Every continuity answer and every RTO/RPO numerical.'},
+{t:'5. Recovery sites',h:190,s:[['Cold','days',30],['Warm','hours',60],['Hot','minutes',90],['Mirrored','~ zero',120]].map(([n,r,hh],i)=>R(44+i*84,150-hh,64,hh,'bar')+tx(76+i*84,166,n,'b')+tx(76+i*84,142-hh,r,'sm')).join('')+L(30,150,380,150)+tx(200,184,'Bar height = cost · label on top = time to recover','sm'),
+ d:'Four rising bars: cold, warm, hot, mirrored. Cost goes up as recovery time comes down.',u:'Choosing a site to match an RTO.'},
+{t:'6. PDCA for the ISMS',h:182,s:B(152,10,96,36,'Plan|establish')+B(290,72,96,36,'Do|implement')+B(152,134,96,36,'Check|monitor, audit')+B(14,72,96,36,'Act|improve')+P('M248 28 Q338 28 338 70')+P('M338 108 Q338 152 250 152')+P('M152 152 Q62 152 62 110')+P('M62 72 Q62 28 150 28')+tx(200,94,'ISMS','b'),
+ d:'Four boxes in a circle with arrows going clockwise.',u:'ISO 27001 questions. Wrap the 11 implementation steps inside it.'},
+{t:'7. NIST CSF functions',h:112,s:['Identify','Protect','Detect','Respond','Recover'].map((t,i)=>B(6+i*79,24,70,34,t,i<2?'fill':'')+(i<4?A(76+i*79,41,84+i*79,41):'')+tx(41+i*79,76,['assets, risk','MFA, training','IDS, logs','incident plan','DRP, backups'][i],'sm')).join('')+tx(80,100,'before','sm')+tx(238,100,'during','sm')+tx(357,100,'after','sm'),
+ d:'Five boxes in a row with one example control under each.',u:'Mapping controls to functions; reporting maturity to a board.'},
+{t:'8. CIA triad',h:212,s:`<path class="bx" d="M200 34L62 178H338z"/>`+tx(200,24,'Confidentiality','b')+tx(70,198,'Integrity','b')+tx(330,198,'Availability','b')+tx(200,134,'Information','b')+tx(200,150,'and systems','sm'),
+ d:'A triangle with one property at each corner.',u:'The opening of almost any security answer: which corner did the incident hit?'},
+{t:'9. BCP contains DRP',h:150,s:`<rect class="bx" x="14" y="12" width="372" height="126" rx="14"/>`+tx(200,34,'BCP: keep the business running','b')+tx(200,50,'people · sites · suppliers · customers','sm')+B(90,64,220,58,'DRP: bring IT back|systems · applications · data','fill'),
+ d:'A big box with a smaller box inside it.',u:'"BCP vs DRP" questions, beside the comparison table.'},
+{t:'10. BCP team',h:150,s:B(130,6,140,26,'BCP committee')+L(200,32,200,46)+L(67,46,333,46)+[67,200,333].map(x=>L(x,46,x,58)).join('')+B(12,58,110,26,'BCP leader')+B(145,58,110,26,'Spokesperson')+B(278,58,110,26,'Internal auditor')+tx(200,112,'Teams: emergency action · damage assessment &amp; salvage ·','sm')+tx(200,128,'relocation · IT · admin / security · operations','sm'),
+ d:'Committee on top, three roles below it, then the six teams.',u:'Continuity planning questions that ask who does what.'},
+{t:'11. Cost of recovery vs cost of outage',h:200,s:L(46,16,46,164)+L(46,164,386,164)+`<path class="ln blue" d="M56 30 C96 120 210 148 376 156"/><path class="ln red" d="M56 158 C210 150 310 110 376 30"/>`+L(232,24,232,164,'dash')+ts(70,28,'Cost of recovery solution','sm')+tx(334,22,'Loss from outage','sm')+tx(232,180,'optimum','b')+tx(330,194,'Recovery time →','sm')+tx(24,96,'Cost','sm'),
+ d:'Two curves crossing: recovery cost falls as allowed time grows, business loss rises.',u:'Justifying an RTO/RPO choice to management.'},
+{t:'12. Basic security model',h:192,s:B(10,10,90,30,'Owners')+A(100,25,149,25)+B(150,10,110,30,'Countermeasures')+A(205,40,205,79)+ts(211,64,'reduce','sm')+B(160,80,90,30,'Risk','crit')+A(250,95,299,95)+B(300,80,90,30,'Assets')+B(10,150,100,30,'Threat agents')+A(110,165,159,165)+B(160,150,90,30,'Threats')+A(205,150,205,111)+ts(211,134,'increase','sm')+tx(125,18,'impose','sm')+tx(345,128,'owners value|the assets','sm'),
+ d:'Owners and countermeasures on top, threat agents and threats below, risk to assets in the middle.',u:'Explaining threat, vulnerability, risk and control in one picture.'},
+{t:'13. Cryptosystem',h:144,s:B(4,60,70,32,'Plaintext')+A(74,76,93,76)+B(94,60,64,32,'Encrypt','fill')+A(158,76,177,76)+B(178,60,76,32,'Ciphertext')+A(254,76,273,76)+B(274,60,64,32,'Decrypt','fill')+A(338,76,347,76)+B(348,60,48,32,'Plain|text')+tx(126,28,'Key','b')+A(126,34,126,58)+tx(306,28,'Key','b')+A(306,34,306,58)+tx(200,116,'Symmetric: the same key on both sides (AES)','sm')+tx(200,132,'Asymmetric: public key encrypts, private key decrypts (RSA)','sm'),
+ d:'Five boxes in a row, with a key feeding the encrypt and decrypt boxes.',u:'"Components of a cryptosystem" and any encryption question.'},
+{t:'14. OSI model',h:200,s:['7 Application','6 Presentation','5 Session','4 Transport','3 Network','2 Data link','1 Physical'].map((t,i)=>B(14,8+i*26,150,24,t,i>3?'':'fill')+ts(176,24+i*26,['Data','Data','Data','Segment · port','Packet · IP address','Frame · MAC address','Bits'][i])+ts(316,24+i*26,['','','','TCP, UDP','Router','Switch','Hub, cable'][i],'sm')).join(''),
+ d:'Seven stacked boxes, 7 at the top. Beside layers 4–1 write the data unit and the address.',u:'Any network question: name the layer, its unit, its address and its device.'},
+{t:'15. Encapsulation',h:160,s:[['Data',10,[[200,120,'Data']]],['Segment',48,[[150,50,'TCP'],[200,120,'Data']]],['Packet',86,[[100,50,'IP'],[150,50,'TCP'],[200,120,'Data']]],['Frame',124,[[50,50,'MAC'],[100,50,'IP'],[150,50,'TCP'],[200,120,'Data'],[320,44,'FCS']]]].map(([n,y,bs])=>ts(4,y+18,n,'b')+bs.map(b=>B(b[0],y,b[1],26,b[2],b[2]==='Data'?'fill':'')).join('')).join(''),
+ d:'Four rows. Each layer going down adds a header in front; the frame also adds a trailer.',u:'Explaining how data travels down the layers.'},
+{t:'16. ARP poisoning (man-in-the-middle)',h:172,s:B(10,60,80,34,'Victim')+B(310,60,80,34,'Gateway')+B(160,122,80,34,'Attacker','crit')+L(90,77,310,77,'dash')+A(70,94,163,128,'crit')+A(240,128,333,96,'crit')+tx(200,32,'Forged ARP replies: \u201cthe gateway\u2019s IP is at my MAC\u201d','sm')+tx(200,70,'intended path','sm'),
+ d:'Victim and gateway on top with a dashed line; the attacker below with the real traffic flowing through.',u:'Sniffing and spoofing questions. Fix: encryption, port security.'},
+{t:'17. Web tiers and the DMZ',h:134,s:B(4,46,70,34,'Internet')+A(74,63,93,63)+B(94,46,62,34,'Firewall','fill')+A(156,63,173,63)+B(174,46,78,34,'Web server')+A(252,63,269,63)+B(270,46,62,34,'Firewall','fill')+A(332,63,343,63)+B(344,46,52,34,'DB')+tx(213,100,'DMZ','b')+tx(370,100,'Internal','b')+tx(200,124,'Public servers sit in the DMZ; the database stays inside','sm'),
+ d:'Internet, firewall, web server, second firewall, database, in a row.',u:'Web security controls; defence in depth.'},
+{t:'18. Star and mesh topologies',h:172,s:[[90,24],[150,60],[130,128],[50,128],[30,60]].map(p=>L(90,82,p[0],p[1])+C(p[0],p[1],9)).join('')+C(90,82,12)+tx(90,160,'Star: centre is the weak point','sm')+[[250,30,350,30],[350,30,350,120],[350,120,250,120],[250,120,250,30],[250,30,350,120],[350,30,250,120]].map(p=>L(...p)).join('')+[[250,30],[350,30],[350,120],[250,120]].map(p=>C(p[0],p[1],9)).join('')+tx(300,160,'Mesh: n(n − 1) ÷ 2 links','sm'),
+ d:'Star: one centre with spokes. Mesh: every node joined to every other.',u:'Topology questions and the mesh-links numerical.'}
+];
+document.getElementById('dgs').innerHTML=DG.map(g=>`<figure class="dg"><h3>${g.t}</h3><svg viewBox="0 0 400 ${g.h}" role="img" aria-label="${g.t}">${g.s}</svg><p><b>Draw it:</b> ${g.d}</p><p><b>Use it for:</b> ${g.u}</p></figure>`).join('');
+const QA=[
+['ISO 31000 definition of risk?','The effect of uncertainty on objectives. It can be positive or negative.'],
+['Three parts of a risk statement?','Cause, probability, consequence.'],
+['The 4 steps of risk management?','Risk identification, risk assessment, risk response development, risk response control.'],
+['FMEA formula and maximum?','Impact \u00d7 probability \u00d7 detection, each 1\u20135, maximum 125. Harder to detect scores higher.'],
+['Four risk responses, with one example of transfer?','Mitigate, avoid, transfer, retain. Transfer: cyber insurance.'],
+['Mitigation vs contingency?','Mitigation is the proactive Plan A that reduces the risk. Contingency is Plan B, used only if the risk occurs.'],
+['Name the 4A.','Availability, access, accuracy, agility.'],
+['Three core disciplines of IT risk?','Foundation, risk governance process, risk-aware culture.'],
+['BCP vs DRP in one line?','BCP keeps the business running; DRP restores IT and is a component of the BCP.'],
+['RTO vs RPO?','RTO is the maximum permissible outage time. RPO is the furthest point to which data loss is permitted.'],
+['Order the sites by cost.','Cold, warm, hot, mirrored. Recovery time falls as cost rises.'],
+['Three DR tests, least to most realistic?','Tabletop, simulation, full dress rehearsal.'],
+['Which IT Act section gives compensation for failing to protect sensitive data?','Section 43A.'],
+['GDPR breach deadline and maximum fine?','72 hours. \u20ac20 million or 4% of global turnover, whichever is higher.'],
+['Under DPDPA, who is a child, and when did it get assent?','Under 18. 11 August 2023.'],
+['ISO 27001 vs 27002?','27001 is the certifiable ISMS requirements standard. 27002 is the code of practice for controls and is not certifiable.'],
+['Controls in ISO 27001:2022 and in the 2005 version on his slide?','2022: 93 controls in 4 themes. 2005: 133 controls, 39 objectives, 11 domains.'],
+['Five NIST CSF functions?','Identify, protect, detect, respond, recover.'],
+['Authentication vs authorisation?','Authentication verifies who you are. Authorisation decides what you may do.'],
+['An IDS is which type of control? Restoring a backup?','Detective. Corrective.'],
+['Threat vs vulnerability?','A threat is something that can cause harm and is introduced. A vulnerability is a weakness that is already there.'],
+['Symmetric vs asymmetric encryption?','Symmetric uses one shared key and is fast. Asymmetric uses a public/private pair, is slower, and solves key exchange.'],
+['What three things does a digital signature give?','Integrity, authentication and non-repudiation.'],
+['Six phases of hacking?','Reconnaissance, scanning, gaining access, maintaining access, clearing tracks, reporting.'],
+['Which changes at every hop, IP or MAC? Which layer is each?','MAC changes at every hop (layer 2). IP stays end to end (layer 3).'],
+['Best fix for SQL injection?','Parameterised queries, with input validation.']
+];
+document.getElementById('qs').innerHTML=QA.map(([q,a],i)=>`<details class="qa"><summary>${i+1}. ${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+const main=$('main'),header=$('header'),nav=$('nav'),navw=$('.wrap',nav);
+const pages=$$('main>section'),links=$$('a',navw);
+pages.forEach(p=>{const h=$('h2',p);if(h)h.tabIndex=-1});
+const skip=document.createElement('button');skip.className='skip';skip.type='button';skip.textContent='Skip to content';skip.dataset.skip='1';document.body.prepend(skip);
+const top=document.createElement('div');top.className='top';top.innerHTML='<button type="button" id="mb" aria-expanded="false">☰ Topics</button><span id="tt"></span><span id="pc"></span>';
+header.before(top);
+const back=document.createElement('button');back.className='back';back.type='button';back.setAttribute('aria-label','Close topics');document.body.append(back);
+const pager=document.createElement('div');pager.className='pager';pager.innerHTML='<button type="button" id="pv"></button><button type="button" id="nx"></button>';document.body.append(pager);
+const set=document.createElement('div');set.className='set';
+set.innerHTML='<input id="q" type="search" placeholder="Find a term" aria-label="Find a term"><div id="res"></div><div class="r"><span id="pt"></span></div><div class="r">Text <button type="button" data-fs="-1" aria-label="Smaller text">A−</button><button type="button" data-fs="1" aria-label="Larger text">A+</button><button type="button" id="th"></button></div>';
+$('.nh',navw).after(set);
+const START=['tonight','plan','map'],SKILL=['num','draw','paper','test'];let lastG='';
+const pc={'t-must':'var(--must)','t-should':'var(--should)','t-skim':'var(--skim)'};
+for(const a of links){const id=a.getAttribute('href').slice(1),g=START.includes(id)?'Start here':SKILL.includes(id)?'Exam skills':'Topics';
+  if(g!==lastG){const s=document.createElement('span');s.className='ng';s.textContent=g;a.before(s);lastG=g}
+  const t=$('#'+id+' .tag');if(t)for(const k in pc)if(t.classList.contains(k))a.style.setProperty('--pc',pc[k])}
+const linkFor=i=>pages[i]?links.find(a=>a.getAttribute('href')==='#'+pages[i].id):null;
+const nameOf=i=>{const l=linkFor(i);return l?l.textContent:''};
+const boxes=$$('input[data-k]'),bar=$('#bar i');
+const upd=()=>{const n=boxes.filter(b=>b.checked).length;bar.style.width=(100*n/boxes.length)+'%';
+  $('#pt').textContent=n+' of '+boxes.length+' topics done';$('#pc').textContent=n+'/'+boxes.length;
+  for(const a of links){const b=$(a.getAttribute('href')+' input[data-k]');a.classList.toggle('ok',!!(b&&b.checked))}};
+boxes.forEach(b=>{b.checked=!!st.done[b.dataset.k];b.addEventListener('change',()=>{st.done[b.dataset.k]=b.checked;save();upd()})});
+const SIZES=[100,112.5,125,137.5,150],THEMES=['auto','light','dark','sepia'];
+const applySet=()=>{if(st.fs==null)st.fs=1;document.documentElement.style.fontSize=SIZES[st.fs]+'%';
+  const t=st.theme||'auto';if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=t;
+  $('#th').textContent='Theme: '+t[0].toUpperCase()+t.slice(1)};
+const HINT={notes:'Read each term, then its explanation.',recall:'Explanations are covered. Say the answer out loud, then tap to check. Press Recall again to cover them all.',cards:'One term at a time. Tap the card to see the answer. Arrow keys move between cards.',tree:'The whole topic as one tree. Copy it onto paper from memory.'};
+let cur=0,boot=true;
+const applyMode=sec=>{const S=SEC[sec.id];if(!S)return;const m=st.mode||'notes';sec.dataset.mode=m;
+  $$('.modes button',sec).forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));$('.hint',sec).textContent=HINT[m];
+  if(m==='tree')for(const t of S.trees)if(!t.done){t.done=1;$('.v-tree',t.box).innerHTML=treeHTML(t.root)}
+  if(m==='cards')fcInit(sec)};
+const setMode=m=>{st.mode=m;save();const sec=pages[cur];if(m==='recall')$$('.shown',sec).forEach(x=>x.classList.remove('shown'));applyMode(sec)};
+const closeNav=()=>{document.body.classList.remove('navopen');$('#mb').setAttribute('aria-expanded','false')};
+const show=(i,target,focus)=>{cur=Math.max(0,Math.min(pages.length-1,i));pages.forEach((p,j)=>p.hidden=j!==cur);header.hidden=cur!==0;
+  const p=pages[cur];links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p.id));
+  $('#tt').textContent=nameOf(cur);
+  const pv=$('#pv'),nx=$('#nx');pv.hidden=cur===0;nx.hidden=cur===pages.length-1;pv.textContent='← '+nameOf(cur-1);nx.textContent=nameOf(cur+1)+' →';
+  applyMode(p);closeNav();
+  if(!boot)try{history.replaceState(null,'','#'+p.id)}catch(e){}
+  if(target)target.scrollIntoView({block:'start'});else scrollTo(0,0);
+  const on=$('a.on',navw);if(on)nav.scrollTop=on.offsetTop-nav.clientHeight/2;
+  if(focus){const h=$('h2',p);if(h)h.focus({preventScroll:true})}};
+const go=h=>{const id=(h||'').replace('#','');if(!id){show(0);return}
+  const el=document.getElementById(id);if(!el){show(0);return}
+  const s=el.closest('section');const i=pages.indexOf(s);if(i<0)return;show(i,el===s?null:el,true)};
+const q=$('#q'),res=$('#res');
+q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();if(v.length<2){res.innerHTML='';return}
+  const a=INDEX.filter(x=>x.lb.toLowerCase().includes(v)),b=INDEX.filter(x=>!x.lb.toLowerCase().includes(v)&&x.nt&&x.nt.toLowerCase().includes(v));
+  const hit=a.concat(b).slice(0,10);
+  res.innerHTML=hit.length?hit.map(x=>`<button type="button" data-hit="${x.id}" data-sec="${x.sec}">${esc(x.lb)}<small>${esc(nameOf(pages.findIndex(p=>p.id===x.sec)))}</small></button>`).join(''):'<small>No match</small>'});
+document.addEventListener('click',e=>{const t=e.target;
+  const a=t.closest('a[href^="#"]');if(a){e.preventDefault();go(a.getAttribute('href'));return}
+  const d=t.closest('.def,.bnt');if(d&&d.closest('section').dataset.mode==='recall'){d.classList.toggle('shown');return}
+  const b=t.closest('button');
+  if(!b){if(t.closest('.fcard'))fcAct(pages[cur],'flip');return}
+  if(b.dataset.m)setMode(b.dataset.m);
+  else if(b.dataset.f)fcAct(pages[cur],b.dataset.f);
+  else if(b.dataset.go)document.getElementById(b.dataset.go).scrollIntoView({block:'start'});
+  else if(b.dataset.hit){if(st.mode==='tree'||st.mode==='cards'){st.mode='notes';save()}
+    const el=document.getElementById(b.dataset.hit);show(pages.findIndex(p=>p.id===b.dataset.sec),el);
+    el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2500)}
+  else if(b.dataset.fs){st.fs=Math.max(0,Math.min(SIZES.length-1,(st.fs==null?1:st.fs)+(+b.dataset.fs)));save();applySet()}
+  else if(b.id==='th'){st.theme=THEMES[(THEMES.indexOf(st.theme||'auto')+1)%THEMES.length];save();applySet()}
+  else if(b.id==='mb'){const o=document.body.classList.toggle('navopen');b.setAttribute('aria-expanded',o);if(o)q.focus({preventScroll:true})}
+  else if(b===back)closeNav();
+  else if(b.id==='pv')show(cur-1,null,true);
+  else if(b.id==='nx')show(cur+1,null,true);
+  else if(b.dataset.skip){const h=$('h2',pages[cur]);if(h)h.focus()}
+});
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const t=e.target;
+  if(e.key==='Escape'){closeNav();return}
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;
+  if((e.key==='Enter'||e.key===' ')&&t.matches&&t.matches('.def,.bnt,.fcard')){e.preventDefault();t.click();return}
+  const sec=pages[cur],inFc=sec.dataset.mode==='cards';
+  if(e.key==='ArrowRight'){if(inFc)fcAct(sec,'next');else show(cur+1,null,true)}
+  else if(e.key==='ArrowLeft'){if(inFc)fcAct(sec,'prev');else show(cur-1,null,true)}});
+addEventListener('hashchange',()=>go(location.hash));
+applySet();upd();go(location.hash);boot=false;
+}
+</script>
+</body></html>
