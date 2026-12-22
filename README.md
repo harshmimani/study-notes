@@ -4,6 +4,7 @@ End-term study notes for Term 5 (MBA AI & DS, TAPMI). Each note is a single self
 
 | Course | Note |
 |---|---|
+| ADS 6703 Natural Language Processing | [1-hour revision sheet](nlp-revision-sheet.html) |
 | ADS 6703 Natural Language Processing | [End-term crash course](nlp-crash-course.html) |
 | ADS 6703 Natural Language Processing | [Sample paper, model answers](nlp-sample-paper-answers.html) |
 | ADS 6705 Generative AI | [Crash-course study guide](genai-crash-course.html) |

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NLP (ADS 6703) - 1 Hour Revision Sheet</title>
+<style>
+  :root{
+    --ink:#1d2433; --muted:#5b6478; --line:#e3e6ee; --bg:#f6f7fb; --card:#ffffff;
+    --q1:#2f6fed; --q1bg:#eaf1ff; --q2:#0f9d76; --q2bg:#e6f6f0; --warn:#c2410c; --warnbg:#fff3ea;
+    --co1:#7c4dbd; --co1bg:#f3edfb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:16px}
+  header{background:#1d2433;color:#fff;padding:28px 20px 22px}
+  header .wrap{max-width:960px;margin:0 auto}
+  header h1{margin:0 0 6px;font-size:26px;letter-spacing:.2px}
+  header p{margin:0;color:#c9cfdc}
+  nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+  nav .wrap{max-width:960px;margin:0 auto;padding:8px 12px}
+  nav a{display:inline-block;padding:6px 10px;margin:2px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;border:1px solid var(--line)}
+  nav a:hover{background:var(--bg)}
+  main{max-width:960px;margin:0 auto;padding:18px 14px 60px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0;break-inside:avoid}
+  h2{margin:0 0 4px;font-size:21px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  h3{margin:20px 0 8px;font-size:17px}
+  .sub{color:var(--muted);margin:0 0 10px;font-size:14px}
+  .tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:.3px}
+  .t-q1{background:var(--q1bg);color:var(--q1)}
+  .t-q2{background:var(--q2bg);color:var(--q2)}
+  .t-co1{background:var(--co1bg);color:var(--co1)}
+  .t-w{background:var(--warnbg);color:var(--warn)}
+  .min{margin-left:auto;font-size:13px;color:var(--muted);font-weight:500}
+  .f{font-family:"SF Mono",Menlo,Consolas,monospace;background:#f3f5fa;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;font-size:14.5px;overflow-x:auto;white-space:pre-wrap}
+  table{border-collapse:collapse;width:100%;margin:8px 0 12px;font-size:14.5px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#f3f5fa;font-weight:600}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  tr.tot td{font-weight:700;background:#fafbfd}
+  .ans{background:var(--q2bg);border-left:4px solid var(--q2);padding:9px 12px;border-radius:6px;margin:8px 0}
+  .ans.q1{background:var(--q1bg);border-left-color:var(--q1)}
+  .trap{background:var(--warnbg);border-left:4px solid var(--warn);padding:9px 12px;border-radius:6px;margin:8px 0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .box{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fcfcfe}
+  .box h4{margin:0 0 6px;font-size:15px}
+  ul,ol{margin:6px 0 6px 0;padding-left:22px}
+  li{margin:3px 0}
+  .done{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-left:auto;cursor:pointer;user-select:none}
+  .done input{width:17px;height:17px;cursor:pointer}
+  section.ticked{opacity:.6}
+  .plan td:first-child{white-space:nowrap;font-weight:600}
+  .big{font-size:18px;font-weight:700}
+  .k{font-weight:700}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:10px}
+  @media (max-width:680px){
+    .grid{grid-template-columns:1fr}
+    header h1{font-size:21px}
+    section{padding:15px 14px}
+    table{font-size:13.5px}
+    th,td{padding:6px}
+  }
+  @media print{
+    nav,.done{display:none}
+    body{background:#fff;font-size:12.5px}
+    section{border:1px solid #ccc;page-break-inside:avoid}
+    header{background:#fff;color:#000;padding:0 0 8px}
+    header p{color:#333}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>NLP (ADS 6703) · 1-Hour Revision Sheet</h1>
+    <p>Closed book · 120 minutes · 50 marks · 2 compulsory questions · 10 parts × 5 marks (about 12 min each) · round to 2 decimals and show working</p>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a href="#plan">Plan</a>
+    <a href="#traps">Traps</a>
+    <a href="#nb">Naïve Bayes</a>
+    <a href="#tfidf">TF-IDF</a>
+    <a href="#w2v">Word2vec</a>
+    <a href="#rec">Recommenders</a>
+    <a href="#attn">Attention</a>
+    <a href="#temp">Temperature</a>
+    <a href="#arch">Architecture</a>
+    <a href="#cost">Cost / API</a>
+    <a href="#bert">BERT &amp; GPT facts</a>
+    <a href="#co1">W1-W3</a>
+    <a href="#reason">Reasoning</a>
+    <a href="#hall">Exam hall</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- PLAN -->
+<section id="plan">
+  <h2>Your 60 minutes <span class="min">tick each section as you finish</span></h2>
+  <table class="plan">
+    <tr><th>Time</th><th>What to do</th></tr>
+    <tr><td>0 to 5 min</td><td>Paper format + the traps list</td></tr>
+    <tr><td>5 to 20 min</td><td><span class="tag t-q1">Q1 · CO2 · 20 marks</span> Naïve Bayes, TF-IDF cosine, word2vec</td></tr>
+    <tr><td>20 to 42 min</td><td><span class="tag t-q2">Q2 · CO3 · 30 marks</span> Collaborative filtering, attention, temperature, architecture, cost</td></tr>
+    <tr><td>42 to 50 min</td><td>BERT &amp; GPT facts, then the reasoning answer template</td></tr>
+    <tr><td>50 to 55 min</td><td>W1-W3 quick glance (lower priority)</td></tr>
+    <tr><td>55 to 60 min</td><td>Exam hall checklist. Stop. Close the laptop.</td></tr>
+  </table>
+  <p class="sub">The paper should follow the sample: 5 numericals + 5 reasoning parts. Q1 is Naïve Bayes, TF-IDF and word2vec. Q2 is recommenders, attention, temperature, architecture choice and cost.</p>
+</section>
+
+<!-- TRAPS -->
+<section id="traps">
+  <h2><span class="tag t-w">READ TWICE</span> The traps that cost marks <label class="done"><input type="checkbox">done</label></h2>
+  <ol>
+    <li><b>Naïve Bayes:</b> add-one denominator is <span class="k">class word count + V</span>. Don't forget V.</li>
+    <li><b>Naïve Bayes:</b> priors count <span class="k">documents</span>; likelihoods divide by <span class="k">word counts</span>.</li>
+    <li><b>Naïve Bayes:</b> a test word not in the vocabulary is <span class="k">skipped</span>.</li>
+    <li><b>Logs:</b> with logs you <span class="k">add</span>, you don't multiply.</li>
+    <li><b>Cosine:</b> vector length uses <span class="k">every entry</span> of that vector, not only the shared words.</li>
+    <li><b>CF:</b> blank rating = <span class="k">0</span> in the dot product (unless told to centre).</li>
+    <li><b>CF prediction:</b> use the neighbours' ratings of the target item, weighted by similarity.</li>
+    <li><b>Attention:</b> always include the <span class="k">self-score</span> (word · itself).</li>
+    <li><b>Attention:</b> multiply shares by the <span class="k">original vectors</span>, not by the scores.</li>
+    <li><b>Temperature:</b> divide the <span class="k">scores</span> by T, then softmax. Chances do NOT halve.</li>
+    <li><b>Softmax:</b> shares must add to 1. Use this as your check every time.</li>
+    <li><b>Cost:</b> prices are <span class="k">per million tokens</span>. Count input and output separately.</li>
+    <li><b>Bigrams:</b> pad with &lt;s&gt; and &lt;/s&gt;.</li>
+    <li><b>TF-IDF:</b> a word in every document has idf = 0.</li>
+    <li><b>Keep fractions</b> until the end, then round to 2 decimals.</li>
+  </ol>
+</section>
+
+<!-- NAIVE BAYES -->
+<section id="nb">
+  <h2><span class="tag t-q1">Q1(a) + Q1(b)</span> Naïve Bayes <label class="done"><input type="checkbox">done</label></h2>
+  <div class="f">Prior        P(c)   = documents in class c ÷ total documents
+Likelihood   P(w|c) = (count of w in class c + 1) ÷ (total words in class c + V)
+Score(c)     = P(c) × P(w1|c) × P(w2|c) × ...
+P(pos|doc)   = Score(pos) ÷ (Score(pos) + Score(neg))
+With logs    log Score = log P(c) + Σ log P(w|c)   (same winner)</div>
+
+  <h3>Sample Q1(a): "late but polite driver"</h3>
+  <p class="sub">8 reviews: 3 positive, 5 negative. V = 12. Positive class has 7 words, negative has 11. "but" is not in the vocabulary, so skip it.</p>
+  <table>
+    <tr><th></th><th>Positive (÷ 7+12 = 19)</th><th>Negative (÷ 11+12 = 23)</th></tr>
+    <tr><td>Prior</td><td>3/8</td><td>5/8</td></tr>
+    <tr><td>late</td><td>1/19</td><td>3/23</td></tr>
+    <tr><td>polite</td><td>2/19</td><td>1/23</td></tr>
+    <tr><td>driver</td><td>2/19</td><td>2/23</td></tr>
+    <tr class="tot"><td>Score</td><td>≈ 2.19 × 10⁻⁴</td><td>≈ 3.08 × 10⁻⁴</td></tr>
+  </table>
+  <div class="ans q1"><b>Answer:</b> Negative. P(positive) = 2.19 ÷ (2.19 + 3.08) ≈ <b>0.42</b></div>
+
+  <h3>Sample Q1(b): why NB gave 94% positive to "not clean, not comfortable, never on time"</h3>
+  <ul>
+    <li><b>Bag of words:</b> word order is thrown away, so "not" can't flip the word after it. "clean" and "comfortable" still count as positive.</li>
+    <li><b>Naïve independence:</b> correlated positive words are multiplied as if independent, so confidence gets inflated.</li>
+    <li><b>Fixes:</b> negation marking (prefix NOT_ to words after "not" until punctuation, e.g. NOT_clean), bigrams ("not clean" as one feature), or a context model like BERT.</li>
+  </ul>
+</section>
+
+<!-- TF-IDF -->
+<section id="tfidf">
+  <h2><span class="tag t-q1">Q1(c)</span> TF-IDF and cosine <label class="done"><input type="checkbox">done</label></h2>
+  <div class="f">tf     = 1 + log10(count)        (0 if count = 0)
+idf    = log10(N ÷ df)            N = number of docs, df = docs containing the word
+weight = tf × idf
+cos(a,b) = (a · b) ÷ (|a| × |b|)    |a| = √(sum of squares of ALL entries)</div>
+
+  <h3>Sample Q1(c): query "lost card"</h3>
+  <p class="sub">idf: lost 0.40, card 0.22, debit 0.40, cheque 0.70, book 0.70. Every word appears once, so tf = 1 and weight = idf.</p>
+  <table>
+    <tr><th>Step</th><th>Page A "lost debit card"</th><th>Page C "lost cheque book"</th></tr>
+    <tr><td>Query vector</td><td colspan="2">lost 0.40, card 0.22 → |q| = √(0.16 + 0.0484) = 0.4565</td></tr>
+    <tr><td>Dot with q</td><td>0.40×0.40 + 0.22×0.22 = 0.2084</td><td>0.40×0.40 = 0.16</td></tr>
+    <tr><td>Length</td><td>√(0.16 + 0.16 + 0.0484) = 0.6070</td><td>√(0.16 + 0.49 + 0.49) = 1.0677</td></tr>
+    <tr class="tot"><td>Cosine</td><td>0.2084 ÷ (0.4565 × 0.6070) = <b>0.75</b></td><td>0.16 ÷ (0.4565 × 1.0677) = <b>0.33</b></td></tr>
+  </table>
+  <div class="ans q1"><b>Answer:</b> Show Page A first.</div>
+  <div class="trap"><b>Why cosine, not the raw dot product?</b> Raw dot products favour long documents. Cosine divides by length.</div>
+</section>
+
+<!-- WORD2VEC -->
+<section id="w2v">
+  <h2><span class="tag t-q1">Q1(d)</span> Word2vec vs TF-IDF <label class="done"><input type="checkbox">done</label></h2>
+  <div class="f">Idea: "a word is known by its neighbours"
+Skip-gram with negative sampling:
+  guess  = σ(w · c)              σ = sigmoid
+  error  = label − guess         label 1 = real pair, 0 = fake pair
+  w_new  = w + rate × error × c
+Analogy: king − man + woman ≈ queen</div>
+  <p class="sub">Skip-gram predicts the neighbours from the word. CBOW predicts the word from its neighbours. A small window captures similar words; a large window captures topic.</p>
+
+  <h3>Sample Q1(d): "my purse was stolen yesterday"</h3>
+  <div class="grid">
+    <div class="box"><h4>TF-IDF fails</h4>No word overlaps any page, so every cosine is <b>0</b>. It matches exact words only and can't see synonyms.</div>
+    <div class="box"><h4>Word2vec helps</h4>"stolen" sits near "lost" and "purse" near "card", so the query lands near Page A (lost debit card).</div>
+  </div>
+  <ul>
+    <li><b>Risks:</b> opposites share contexts (lost / found sit close together); "purse" may also sit near "cheque book", giving a wrong page.</li>
+    <li><b>Fix:</b> show the top few results, or combine keyword and vector search.</li>
+  </ul>
+</section>
+
+<!-- RECOMMENDERS -->
+<section id="rec">
+  <h2><span class="tag t-q2">Q2(a) + Q2(b)</span> Recommenders <label class="done"><input type="checkbox">done</label></h2>
+  <div class="f">Cosine (users)    = (u · v) ÷ (|u| × |v|)       blanks = 0
+User-user predict = Σ sim × (neighbour's rating of item) ÷ Σ sim
+Item-item predict = Σ sim(item, j) × (user's rating of j) ÷ Σ sim
+Centring          = subtract each user's mean (over rated items only)
+Centred cosine    = Pearson correlation (can turn a + similarity into −)</div>
+
+  <h3>Sample Q2(a): predict Meera's Drishyam rating</h3>
+  <table>
+    <tr><th></th><th class="n">Dangal</th><th class="n">Lagaan</th><th class="n">Kantara</th><th class="n">RRR</th><th class="n">Drishyam</th></tr>
+    <tr><td>Meera</td><td class="n">3</td><td class="n">5</td><td class="n">4</td><td class="n">1</td><td class="n">blank → 0</td></tr>
+    <tr><td>Rohan</td><td class="n">2</td><td class="n">4</td><td class="n">5</td><td class="n">1</td><td class="n">4</td></tr>
+    <tr><td>Sana</td><td colspan="4">similarity with Meera given = 0.65</td><td class="n">2</td></tr>
+  </table>
+  <div class="f">Dot    = 3×2 + 5×4 + 4×5 + 1×1 + 0×4 = 47
+|Meera| = √(9+25+16+1+0) = √51 = 7.1414
+|Rohan| = √(4+16+25+1+16) = √62 = 7.8740
+cos    = 47 ÷ (7.1414 × 7.8740) = 0.84
+Predict = (0.84×4 + 0.65×2) ÷ (0.84 + 0.65) = 4.66 ÷ 1.49 = 3.13</div>
+  <div class="ans"><b>Answer:</b> similarity <b>0.84</b>, predicted rating <b>3.13</b></div>
+
+  <h3>Sample Q2(b): which method for which business?</h3>
+  <table>
+    <tr><th></th><th>Content-based</th><th>Collaborative filtering</th></tr>
+    <tr><td>Needs</td><td>Good item descriptions</td><td>Lots of user interactions</td></tr>
+    <tr><td>Day one / new item</td><td>Works (no cold start)</td><td>Cold start problem</td></tr>
+    <tr><td>Weakness</td><td>"More of the same", no surprises</td><td>Sparsity; new users and items</td></tr>
+  </table>
+  <div class="ans">
+    <b>Grocery app</b> (millions of orders, only name and price) → <b>item-item CF</b>. Lots of interactions, poor descriptions; item similarities are stable and can be precomputed.<br>
+    <b>Learning site</b> (200 detailed courses, few learners) → <b>content-based now</b>, <b>hybrid later</b> as learner data grows.
+  </div>
+  <p class="sub">Keywords to use: cold start, sparsity, utility matrix, item profile.</p>
+</section>
+
+<!-- ATTENTION -->
+<section id="attn">
+  <h2><span class="tag t-q2">Q2(c)</span> Self-attention <label class="done"><input type="checkbox">done</label></h2>
+  <p><b>Score → Share → Mix → Meaning</b></p>
+  <ol>
+    <li><b>Score:</b> dot product of the word you're updating with every word, <i>itself included</i>.</li>
+    <li><b>Share:</b> e^score ÷ total (the e values are given; their powers = your scores, a free check).</li>
+    <li><b>Mix:</b> share × that word's original vector, then add down.</li>
+    <li><b>Meaning:</b> compare old vs new numbers in words.</li>
+  </ol>
+
+  <h3>Sample: apple (fruit, company) in "Apple launched a new phone"</h3>
+  <table>
+    <tr><th>Word</th><th>Vector</th><th>Score with apple</th><th class="n">e^score</th><th class="n">Share</th><th>Share × vector</th></tr>
+    <tr><td>apple</td><td>(1, 1)</td><td>1×1 + 1×1 = 2</td><td class="n">7.39</td><td class="n">0.27</td><td>(0.27, 0.27)</td></tr>
+    <tr><td>phone</td><td>(0, 3)</td><td>1×0 + 1×3 = 3</td><td class="n">20.09</td><td class="n">0.73</td><td>(0, 2.19)</td></tr>
+    <tr class="tot"><td>Total</td><td></td><td></td><td class="n">27.48</td><td class="n">1.00</td><td><b>(0.27, 2.46)</b></td></tr>
+  </table>
+  <div class="ans"><b>Meaning:</b> fruit fell 1 → 0.27, company rose 1 → 2.46. Context ("phone") pushed apple to the tech-company meaning.</div>
+
+  <div class="grid">
+    <div class="box"><h4>Your practice answers</h4>
+      bank + river → (0.27, 2.46)<br>
+      mouse (2,1) + click (0,3) → (1.76, 1.24): only a small shift<br>
+      bat (1,1) + ball (0,2) → (0.5, 1.5): equal scores, 50-50
+    </div>
+    <div class="box"><h4>Scaled version</h4>
+      Divide each score by √d (d = vector length) before e.<br>
+      apple with d = 2: (0.33, 2.34)<br>
+      Only do this if the question asks for it.
+    </div>
+  </div>
+  <div class="trap">Don't write "it became X" by habit. If the word kept most attention on itself, say it <b>shifted towards</b> X.</div>
+  <p class="sub"><b>Positional encoding</b> is needed because attention alone treats the sentence as a bag of words (no order).</p>
+</section>
+
+<!-- TEMPERATURE -->
+<section id="temp">
+  <h2><span class="tag t-q2">Q2(d)</span> Temperature, top-k, top-p <label class="done"><input type="checkbox">done</label></h2>
+  <p><b>Score → ÷ T → e → Share</b> &nbsp; (T = 0.5 means double the scores; T = 2 means halve them)</p>
+
+  <h3>Sample: great 2, long 1, purple 0</h3>
+  <div class="grid">
+    <table>
+      <tr><th colspan="4">T = 1</th></tr>
+      <tr><th>Word</th><th class="n">Score</th><th class="n">e</th><th class="n">Chance</th></tr>
+      <tr><td>great</td><td class="n">2</td><td class="n">7.39</td><td class="n">0.67</td></tr>
+      <tr><td>long</td><td class="n">1</td><td class="n">2.72</td><td class="n">0.24</td></tr>
+      <tr><td>purple</td><td class="n">0</td><td class="n">1</td><td class="n">0.09</td></tr>
+      <tr class="tot"><td>Total</td><td></td><td class="n">11.11</td><td class="n">1.00</td></tr>
+    </table>
+    <table>
+      <tr><th colspan="4">T = 0.5</th></tr>
+      <tr><th>Word</th><th class="n">Score ÷ 0.5</th><th class="n">e</th><th class="n">Chance</th></tr>
+      <tr><td>great</td><td class="n">4</td><td class="n">54.60</td><td class="n">0.87</td></tr>
+      <tr><td>long</td><td class="n">2</td><td class="n">7.39</td><td class="n">0.12</td></tr>
+      <tr><td>purple</td><td class="n">0</td><td class="n">1</td><td class="n">0.02</td></tr>
+      <tr class="tot"><td>Total</td><td></td><td class="n">62.99</td><td class="n">≈ 1.00</td></tr>
+    </table>
+  </div>
+  <div class="ans">
+    <b>Policy number from forms → low T (near 0):</b> one exact answer, must be repeatable; still verify against the database.<br>
+    <b>20 ice-cream names → T about 1:</b> variety is the goal, and a human picks the final name.
+  </div>
+  <table>
+    <tr><th>T below 1</th><th>T = 1</th><th>T above 1</th></tr>
+    <tr><td>Top word gets stronger → facts, extraction, payments, loan letters</td><td>No change</td><td>Chances even out → ideas, taglines, brainstorming</td></tr>
+  </table>
+  <ul>
+    <li><b>T = 0</b> = greedy (always the top word). Chat apps use about 0.7 to 1.</li>
+    <li><b>Top-k:</b> keep the k most likely words, then renormalise. Scores 3/2/1/0 with k = 2 → 0.73, 0.27.</li>
+    <li><b>Top-p:</b> keep the fewest top words whose chances reach p, then renormalise.</li>
+  </ul>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="arch">
+  <h2><span class="tag t-q2">Q2(e)</span> Encoder vs decoder vs encoder-decoder <label class="done"><input type="checkbox">done</label></h2>
+  <table>
+    <tr><th>Shape of the answer</th><th>Model</th><th>Examples</th></tr>
+    <tr><td>A <b>label</b>, or words <b>copied</b> from the input</td><td><b>Encoder (BERT)</b></td><td>spam, sentiment, urgent/not urgent, language detection, résumé or invoice extraction, finding the answer sentence, FAQ match</td></tr>
+    <tr><td><b>New text based on a given text</b></td><td><b>Encoder-decoder (T5)</b></td><td>summary, translation, grammar fix, tone rewrite, headline, ticket title, English → SQL</td></tr>
+    <tr><td><b>Free writing</b> from a short prompt, or continuing text</td><td><b>Decoder (GPT)</b></td><td>social posts, chat replies, caption ideas, stories, email/code autocomplete</td></tr>
+  </table>
+  <div class="ans">Sample Q2(e): (i) summary → encoder-decoder · (ii) résumé fields → encoder · (iii) social post → decoder · (iv) urgent or not → encoder</div>
+  <div class="trap"><b>If the answer needs new words, it can never be the encoder.</b> If the answer already sits in the input, nothing is written, so it's the encoder.</div>
+</section>
+
+<!-- COST -->
+<section id="cost">
+  <h2><span class="tag t-q2">Q2(f)</span> Cost: LLM API vs fine-tuned BERT <label class="done"><input type="checkbox">done</label></h2>
+  <div class="f">Cost = (input tokens ÷ 1,000,000) × input price + (output tokens ÷ 1,000,000) × output price</div>
+  <h3>Sample: 2,000 emails/day, 15 topics</h3>
+  <div class="f">Requests  = 2,000 × 30 = 60,000 per month
+Input     = 60,000 × 500 = 30M tokens × $0.40  = $12.00
+Output    = 60,000 × 10  = 0.6M tokens × $1.50 = $0.90
+Total     = $12.90 × 90 = ₹1,161/month  (₹13,932 a year)
+DistilBERT = ₹60,000 setup + ₹6,000 × 12 = ₹1,32,000 in year 1</div>
+  <div class="ans"><b>Answer: API.</b> Far cheaper, no labelled emails needed, topics can change through the prompt. <b>Conditions:</b> mask personal data, temperature 0 with the fixed 15-topic list, spot-check samples.</div>
+  <div class="grid">
+    <div class="box"><h4>Choose API when</h4>No labels yet, categories change, low/medium volume, need to start fast.</div>
+    <div class="box"><h4>Switch to fine-tuned BERT when</h4>Labels exist, categories are stable, volume is high, data must stay in-house, need speed and consistency.</div>
+  </div>
+  <p class="sub"><b>Prof's hybrid:</b> use the LLM to label a few thousand examples, check a sample, then fine-tune BERT for cheap bulk labelling.</p>
+</section>
+
+<!-- BERT & GPT -->
+<section id="bert">
+  <h2>BERT &amp; GPT facts (1-liners for reasoning answers) <label class="done"><input type="checkbox">done</label></h2>
+  <div class="grid">
+    <div class="box"><h4>BERT (encoder)</h4>
+      <ul>
+        <li>Reads both directions at once</li>
+        <li>Trained with masked language modelling (MLM) + next sentence prediction (NSP)</li>
+        <li>WordPiece tokens; [CLS] vector used for classification</li>
+        <li>Fine-tuned BERT 92.4% vs Naïve Bayes 87.7% on the prof's reviews</li>
+        <li>DistilBERT: 40% smaller, keeps 97% of the score</li>
+        <li>Quantisation: 268 MB → 67 MB</li>
+      </ul>
+    </div>
+    <div class="box"><h4>GPT (decoder)</h4>
+      <ul>
+        <li>Trained to predict the next token, no labels needed</li>
+        <li>Causal mask: each word sees only itself and earlier words</li>
+        <li>Generates by predict → append → repeat</li>
+        <li>BPE tokens: merge the most frequent adjacent pair again and again</li>
+        <li>Non-English text uses more tokens → higher cost</li>
+        <li>Context window = input + output tokens; too long → batch, then summarise</li>
+      </ul>
+    </div>
+  </div>
+  <p class="sub"><b>T5:</b> encoder-decoder, every task framed as text in → text out.</p>
+</section>
+
+<!-- CO1 -->
+<section id="co1">
+  <h2><span class="tag t-co1">CO1 · lower priority</span> W1 to W3 quick glance <label class="done"><input type="checkbox">done</label></h2>
+  <div class="f">Precision = TP ÷ (TP + FP)      Recall = TP ÷ (TP + FN)      F1 = 2PR ÷ (P + R)
+Bigram    P(next | word) = count(word next) ÷ count(word)
+Add-one   (count + 1) ÷ (count(word) + V)
+Add-k     (count + k) ÷ (count(word) + kV)
+Perplexity = (1 ÷ product of probabilities)^(1/N)     lower is better</div>
+  <ul>
+    <li>Example: 40 of 50 flagged are right, 80 real → P 0.80, R 0.50, F1 0.62.</li>
+    <li>PII redaction → favour <b>recall</b>. Costly human review → favour <b>precision</b>.</li>
+    <li>More normalisation (lowercase, stemming) → recall up, precision down.</li>
+    <li>Boolean AND: process the shortest postings list first.</li>
+    <li>Small k (e.g. 0.1) usually beats add-one.</li>
+  </ul>
+</section>
+
+<!-- REASONING -->
+<section id="reason">
+  <h2>Template for 5-mark reasoning answers <label class="done"><input type="checkbox">done</label></h2>
+  <ol>
+    <li><b>Verdict first</b> in one line ("Use item-item CF for the grocery app").</li>
+    <li><b>Why</b>: name the concept (cold start, independence assumption, synonyms, cost per million tokens).</li>
+    <li><b>Evidence</b>: a number or the case detail from the question.</li>
+    <li><b>Risk or limitation</b> of your choice.</li>
+    <li><b>Condition / next step</b> ("switch to a hybrid once learner data grows").</li>
+  </ol>
+  <p class="sub">Five clear points usually beats a long paragraph. Use the company names from the question.</p>
+</section>
+
+<!-- EXAM HALL -->
+<section id="hall">
+  <h2>In the exam hall <label class="done"><input type="checkbox">done</label></h2>
+  <ul>
+    <li>About <b>12 minutes per part</b>. If stuck, move on and come back.</li>
+    <li>Write the <b>formula first</b>, then substitute. Method marks count.</li>
+    <li>Use <b>tables</b> for NB, cosine, attention and temperature.</li>
+    <li>Check: shares add to 1; e powers match your scores.</li>
+    <li>Every numerical ends with <b>one line of meaning</b> or a decision.</li>
+    <li>Round final answers to <b>2 decimals</b>.</li>
+  </ul>
+  <table>
+    <tr><th>e⁰</th><th>e⁰·⁵</th><th>e¹</th><th>e¹·⁵</th><th>e²</th><th>e³</th><th>e⁴</th><th>e⁵</th></tr>
+    <tr><td>1</td><td>1.65</td><td>2.72</td><td>4.48</td><td>7.39</td><td>20.09</td><td>54.60</td><td>148.41</td></tr>
+  </table>
+  <p class="big">You've done the work. All the best tomorrow.</p>
+</section>
+
+</main>
+<footer>Built from the NLP crash course and sample paper answers.</footer>
+
+<script>
+  document.querySelectorAll('.done input').forEach(function(cb){
+    cb.addEventListener('change', function(){
+      var s = cb.closest('section');
+      if (s) s.classList.toggle('ticked', cb.checked);
+    });
+  });
+</script>
+</body>
+</html>
