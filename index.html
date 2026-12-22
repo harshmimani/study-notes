@@ -18,13 +18,16 @@ a.card:hover,a.card:focus-visible{border-color:var(--accent);transform:translate
 .code{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.03em}
 .title{font-size:19px;font-weight:650;margin:2px 0 4px}
 .desc{color:var(--muted);font-size:15px;margin:0}
+.star{display:inline-block;margin-left:.5rem;padding:1px 8px;border-radius:999px;background:#FFF1C2;color:#8A5A00;font-size:12px;font-weight:700;vertical-align:middle;letter-spacing:.02em}
+@media (prefers-color-scheme:dark){.star{background:#3A2E0E;color:#FFC94D}}
+a.card.main{border:2px solid #E0A800}
 footer{margin-top:44px;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
 <main>
 <h1>Study notes</h1>
-<p class="sub">MBA AI &amp; DS · Term 5 end-terms. Pick a note to open it.</p>
+<p class="sub">MBA AI &amp; DS · Term 5 end-terms. Pick a note to open it. <span class="star">★ Main</span> marks the most important ones.</p>
 
 <h2>Natural Language Processing</h2>
 <a class="card" href="nlp-crash-course.html">
@@ -46,21 +49,21 @@ footer{margin-top:44px;color:var(--muted);font-size:14px}
 </a>
 
 <h2>Cyber Security</h2>
-<a class="card" href="cyber-security-exam-guide.html">
+<a class="card main" href="cyber-security-exam-guide.html">
   <div class="code">ADS 6704</div>
-  <div class="title">Cyber Security exam guide</div>
+  <div class="title">Cyber Security exam guide <span class="star">★ Main</span></div>
   <p class="desc">All five units in order: risk management, BCP and DRP, cyber law, ISO 27001 and NIST, cryptography, numericals and diagrams to draw.</p>
 </a>
-<a class="card" href="cyber-security-quiz-prep.html">
+<a class="card main" href="cyber-security-quiz-prep.html">
   <div class="code">ADS 6704</div>
-  <div class="title">Prof. Gurudutt's quiz prep</div>
+  <div class="title">Prof. Gurudutt's quiz prep <span class="star">★ Main</span></div>
   <p class="desc">Quick notes on his four sessions, 96 practice questions with instant answers, short answers and an FMEA drill.</p>
 </a>
 
 <h2>IT Project Management</h2>
-<a class="card" href="it-project-management-exam-guide.html">
+<a class="card main" href="it-project-management-exam-guide.html">
   <div class="code">ADS 6604</div>
-  <div class="title">IT Project Management exam guide</div>
+  <div class="title">IT Project Management exam guide <span class="star">★ Main</span></div>
   <p class="desc">The whole subject in order: choosing the model, the knowledge areas, numericals, diagrams to draw and how to write answers.</p>
 </a>
 <a class="card" href="it-project-management.html">
