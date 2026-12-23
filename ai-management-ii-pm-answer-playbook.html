@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PM Answer Playbook: Study Guide</title>
+<style>
+:root { --bg:#fbfaf7; --ink:#1c1c1c; --soft:#555; --line:#d9d6cf; --card:#ffffff; --tint:#f1efe9; --accent:#0a5c46; }
+@media (prefers-color-scheme: dark) { :root { --bg:#15171a; --ink:#e9e7e2; --soft:#a9a7a1; --line:#33363b; --card:#1d2024; --tint:#23272c; --accent:#6fd0b0; } }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size:17px; line-height:1.6; }
+main { max-width: 780px; margin: 0 auto; padding: 20px 18px 80px; }
+header.hero { padding: 26px 0 8px; border-bottom: 1px solid var(--line); margin-bottom: 18px; }
+.kick { font-size: 12px; letter-spacing: .09em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
+h1 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.15; margin: 6px 0 10px; }
+h2 { font-family: Georgia, serif; font-size: 26px; line-height: 1.2; margin: 54px 0 6px; padding-top: 14px; border-top: 2px solid var(--ink); }
+h2 small { display:block; font-family: -apple-system, "Segoe UI", sans-serif; font-size: 12px; letter-spacing:.08em; text-transform: uppercase; color: var(--accent); font-weight:700; margin-bottom: 4px; }
+h3 { font-family: Georgia, serif; font-size: 20px; margin: 30px 0 6px; }
+h4 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; margin: 20px 0 4px; color: var(--soft); }
+p { margin: 0 0 12px; }
+.lead { font-size: 18.5px; color: var(--soft); }
+a { color: var(--accent); }
+nav.toc { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin: 18px 0; }
+nav.toc ol { margin: 6px 0 0; padding-left: 22px; }
+nav.toc li { margin: 3px 0; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 14px 0; }
+.note { background: var(--tint); border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; padding: 12px 14px; margin: 14px 0; }
+.flow { display:flex; flex-wrap:wrap; gap:8px; align-items:stretch; margin: 12px 0; }
+.flow .b { flex: 1 1 130px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 8px; padding: 9px 10px; font-size: 15px; }
+.flow .b b { display:block; font-size: 12px; letter-spacing:.06em; text-transform: uppercase; color: var(--accent); }
+.flow .a { flex: 0 0 auto; align-self:center; font-weight:700; color: var(--soft); }
+table { width:100%; border-collapse: collapse; margin: 12px 0; font-size: 15.5px; background: var(--card); }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--tint); font-size: 13px; letter-spacing:.03em; }
+td.kw { font-weight:700; }
+td.grp { background: var(--tint); font-weight:700; font-size:12px; letter-spacing:.06em; text-transform:uppercase; }
+.scroll { overflow-x: auto; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 10px 0; }
+summary { cursor: pointer; font-weight: 700; }
+details[open] summary { margin-bottom: 8px; }
+.q { font-weight: 700; }
+.calc { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 15px; background: var(--tint); border-radius: 8px; padding: 10px 12px; margin: 8px 0; white-space: pre-wrap; }
+ul, ol { padding-left: 24px; margin: 0 0 12px; } li { margin: 4px 0; }
+.tag { display:inline-block; font-size: 12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; background: var(--tint); border:1px solid var(--line); border-radius: 20px; padding: 1px 9px; margin-right: 6px; }
+footer { margin-top: 60px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--soft); display:flex; flex-wrap:wrap; gap: 8px 24px; justify-content: space-between; }
+@media print { body { font-size: 11pt; } details { break-inside: avoid; } nav.toc { display:none; } }
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero">
+  <div class="kick">Exam revision · Student notes · AI for Management-II (ADS 6601)</div>
+  <h1>The PM Answer Playbook: study guide</h1>
+  <p class="lead">Read this once from top to bottom. It follows the same five pages as the printed playbook and explains the thinking behind each box, so that in the exam the sheet reminds you of something you already understand.</p>
+</header>
+
+<nav class="toc">
+  <b>Contents</b> (about 90 minutes of reading and practice)
+  <ol>
+    <li><a href="#plan">Plan until 2 pm</a></li>
+    <li><a href="#exam">What the paper looks like</a></li>
+    <li><a href="#five">The five-line PM answer</a></li>
+    <li><a href="#questions">Five questions a PM asks</a></li>
+    <li><a href="#ideas">The ideas behind the answers</a></li>
+    <li><a href="#situations">Common app decisions, explained</a></li>
+    <li><a href="#diagrams">Four diagrams you can draw</a></li>
+    <li><a href="#numbers">The calculation question</a></li>
+    <li><a href="#practice">Practice: 8 situations</a></li>
+    <li><a href="#practicecalc">Practice: 7 calculations</a></li>
+    <li><a href="#where">Handout finder: match a word, open a page</a></li>
+    <li><a href="#last">Last 15 minutes before the exam</a></li>
+  </ol>
+</nav>
+
+<!-- =================================================== -->
+<h2 id="plan"><small>Part 1</small>Plan until 2 pm</h2>
+<div class="scroll"><table>
+<tr><th style="width:26%">When</th><th>What</th></tr>
+<tr><td>Tonight</td><td>Sleep. A rested brain reasons better than a tired one that has read more, and this paper tests reasoning.</td></tr>
+<tr><td>Morning, 60 min</td><td>Read Parts 2 to 6 of this guide, with the printed playbook beside you. Tick each box on the printout when you understand it.</td></tr>
+<tr><td>Morning, 30 min</td><td>Part 7 (calculations). Write each example out by hand once.</td></tr>
+<tr><td>Late morning, 45 min</td><td>Parts 8 and 9. Answer on paper first, then open the model answer.</td></tr>
+<tr><td>Before leaving</td><td>Pack the printed playbook and your printed session handouts. Flag the Session 02 costing walkthrough.</td></tr>
+<tr><td>Last 15 min</td><td>Part 11 only.</td></tr>
+</table></div>
+
+<!-- =================================================== -->
+<h2 id="exam"><small>Part 2</small>What the paper looks like</h2>
+<p>From the professor’s messages and the call:</p>
+<ul>
+  <li>Five questions, each split into parts (1a, 1b, 2a, 2b …). Parts are small: 1 to 5 marks.</li>
+  <li>Each part is a brief situation from an everyday app. You choose a direction and give a reason.</li>
+  <li>“No theory, no fluff.” He is not asking you to define frameworks. He wants judgment.</li>
+  <li>One calculation question, simple.</li>
+  <li>Two hours are given; he expects most people to finish in well under one. You have time to think before writing.</li>
+  <li>His two examples: why Swiggy keeps placed orders under Profile → Orders, and why contacting Amazon customer care is a long process.</li>
+</ul>
+<div class="note"><b>What this means for you.</b> Every small design choice in an app was a product manager’s decision. The exam asks you to explain or make such a decision. There is rarely one correct answer. A clear decision with a sound reason and an honest trade-off scores; a vague “it depends” does not.</div>
+
+<!-- =================================================== -->
+<h2 id="five"><small>Part 3 · Playbook page 1</small>The five-line PM answer</h2>
+<div class="flow">
+  <div class="b"><b>1 · User and job</b>Who is this for? What are they trying to get done?</div><div class="a">→</div>
+  <div class="b"><b>2 · Decision</b>“I would keep / change / add / remove …”</div><div class="a">→</div>
+  <div class="b"><b>3 · Why</b>A fact from the case, tied to user or business value.</div><div class="a">→</div>
+  <div class="b"><b>4 · Trade-off</b>What it costs, who loses, how you limit it.</div><div class="a">→</div>
+  <div class="b"><b>5 · Metric</b>The number that proves you right or wrong.</div>
+</div>
+
+<h3>Line 1: User and job</h3>
+<p>The course starts every topic with the person and their task, not the feature. “Add a chatbot” names a feature; it does not say whose problem it solves. One sentence is enough: “A customer who has just ordered wants to know where their food is.” Naming the job often makes the decision obvious.</p>
+
+<h3>Line 2: Decision</h3>
+<p>Commit. Start with “I would”. If the question asks “why is it built this way?”, your decision is usually “keep it, because …”, possibly with one improvement. If it asks “what would you do?”, choose one option. You may add a condition (“…for orders under ₹500”), but do not sit on the fence.</p>
+
+<h3>Line 3: Why</h3>
+<p>Use a fact that is actually in the situation and connect it to value. There are only two kinds of value:</p>
+<ul>
+  <li><b>User value:</b> the job gets done with less effort, less waiting, fewer mistakes, more trust.</li>
+  <li><b>Business value:</b> more completed orders, lower cost to serve, fewer refunds and complaints, better retention.</li>
+</ul>
+<p>The strongest “why” links both: “Showing the fee early loses a few clicks but more users finish the order, because nobody is surprised at checkout.”</p>
+
+<h3>Line 4: Trade-off</h3>
+<p>Every product decision hurts someone a little. Saying so shows judgment. Then say how you would contain the damage. Useful pairs: speed vs safety, company cost vs user effort, automation vs user control, growth vs trust, the average user vs the worst-served user.</p>
+
+<h3>Line 5: Metric</h3>
+<p>Name a number you would watch, and ideally a second number that must not get worse (a guardrail). The course’s warning is to measure outcomes, not activity. “Chats closed” is activity. “Issues resolved without the customer contacting us again” is an outcome.</p>
+
+<div class="note"><b>Scale to the marks.</b> 1–2 marks: lines 2 and 3 in two sentences. 3 marks: add line 4. 5 marks: all five, one or two sentences each. Do not write an essay for a 2-mark part.</div>
+
+<h3>Three common mistakes</h3>
+<ul>
+  <li><b>Describing instead of deciding.</b> “Swiggy has orders in the profile section” restates the question.</li>
+  <li><b>Reasons that fit any app.</b> “It improves user experience” earns nothing. Say how, for whom.</li>
+  <li><b>Ignoring the facts given.</b> If the question says “60% of users reorder the same meal”, that number must appear in your answer and may reverse the usual decision.</li>
+</ul>
+
+<!-- =================================================== -->
+<h2 id="questions"><small>Part 4 · Playbook page 1</small>Five questions a PM asks</h2>
+<p>These five explain most “why is it built this way?” situations. For each, here is the idea behind it.</p>
+
+<h3>1. Is this a high-frequency job for most users?</h3>
+<p>Screen space and attention are limited. The first screen goes to what most people do most often. Things done rarely go one level down, where they stay findable but do not compete for attention. In the Session 08 notes this is <b>hierarchy</b> (what the eye finds first), <b>fewer choices</b> (each extra option costs attention) and <b>progressive disclosure</b> (show details when they help).</p>
+<p><i>Use it for:</i> where a button or page sits, crowded home screens, “too many taps” complaints.</p>
+
+<h3>2. Is a mistake costly or hard to reverse?</h3>
+<p>Friction is a tool. Add it where an error would cost money or cannot be undone; remove it where the action is trivial to reverse. The notes call this choosing friction “based on consequence and how easily the action can be recovered”. Session 02 gives the same idea as CAIR: how much does the mistake matter, and how hard is it to fix?</p>
+<p><i>Use it for:</i> PIN and OTP steps, confirmation dialogs, cancellation rules, delete actions, anything involving money.</p>
+<p><i>Detail worth knowing:</i> a good confirmation names the exact action (“Pay ₹349 to Swiggy?”). A vague “Are you sure?” pushes the thinking onto the user.</p>
+
+<h3>3. Does serving it need a person every time?</h3>
+<p>People are the most expensive part of a service. In the cost-iceberg example from the notes, the AI model bill is ₹1,150 a month while people who review, hand off and fix cases cost ₹17,450 out of ₹33,700, a little over half. So products push routine requests to self-serve and keep human time for exceptions. The responsible version always leaves a route to a person, because a customer who cannot get help costs more later.</p>
+<p><i>Use it for:</i> customer care flows, chatbots, help centres, FAQs before contact forms.</p>
+
+<h3>4. Can the system prove what it is about to say?</h3>
+<p>Session 01’s refund story: the app told Asha “your ₹349 refund is complete” while the claim was only waiting for review. The order and amount were right; the status was false. The lesson is to show only the state the record supports. “Requested” is not “approved”, “approved” is not “paid”.</p>
+<p><i>Use it for:</i> order status, refund messages, delivery times, “payment failed” screens, anything where the app promises something.</p>
+
+<h3>5. Would a simple rule or filter solve it?</h3>
+<p>The course repeatedly asks you to compare AI with the simplest alternative. Ordinary software is better for exact calculations, rules and permissions. AI earns its cost only where language or input is too varied for rules. Even then, software checks the facts and the person confirms.</p>
+<p><i>Use it for:</i> any “should we add AI / a chatbot / voice?” question, search problems, recommendation ideas.</p>
+
+<!-- =================================================== -->
+<h2 id="ideas"><small>Part 5 · Playbook page 5</small>The ideas behind the answers</h2>
+
+<h3>Give each piece of work to the right doer</h3>
+<div class="scroll"><table>
+<tr><th>Doer</th><th>Good at</th><th>Do not rely on it for</th></tr>
+<tr><td><b>AI model</b></td><td>Understanding varied wording, summarising, drafting, suggesting</td><td>Exact facts, sums, deciding who is allowed to do what</td></tr>
+<tr><td><b>Ordinary software</b></td><td>Exact calculations, rules, eligibility, permissions, keeping records and status</td><td>Messy human language</td></tr>
+<tr><td><b>Person</b></td><td>Judgment on unusual cases, giving consent, making commitments</td><td>High volumes of routine work</td></tr>
+</table></div>
+<p>Example from the notes (dinner helper): the customer types “vegetarian dinner under ₹300”. AI interprets the sentence. Software checks the catalogue and shows only items that really meet the limit. The customer chooses. The helper has no power to place an order.</p>
+<p>From the BMW reading: “Our Large Language Model doesn’t perform any calculations.” The model interprets the question and picks the tool; fixed systems do the sums.</p>
+
+<h3>Answer, action, outcome</h3>
+<div class="flow">
+  <div class="b"><b>Answer</b>What the app tells the user</div><div class="a">≠</div>
+  <div class="b"><b>Action</b>What a person or system actually did</div><div class="a">≠</div>
+  <div class="b"><b>Outcome</b>What the user needed</div>
+</div>
+<p>A friendly message is not the work. Creating a claim does not approve it. Approval does not send the money. A fast reply from a print shop is not ten bound reports in your hands at 9 am. When a question describes a product that “responds quickly” but users are still unhappy, this is the idea to use: trace what happened after the reply.</p>
+
+<h3>When the result is unknown</h3>
+<div class="flow">
+  <div class="b"><b>No reply</b>Unknown, not failed</div><div class="a">→</div>
+  <div class="b"><b>Tell the user</b>“Being confirmed.” Do not retry</div><div class="a">→</div>
+  <div class="b"><b>Check</b>Look up the original attempt</div><div class="a">→</div>
+  <div class="b"><b>Then</b>Done: show it. Failed: retry. Unknown: assign an owner</div>
+</div>
+<p>The notes’ example: a clerk clicks “print ten copies” and the screen goes blank. The printer may already be running. Clicking again could print and charge for twenty. The right move is to find out what happened to the first request before sending another. Payment apps face the same problem: “money debited but order not placed” is an unknown state, and a blind retry risks a double charge.</p>
+
+<h3>Fixing a slow service</h3>
+<ul>
+  <li><b>Follow one real request</b> from start to finish. Note where it waits, not only where people work on it.</li>
+  <li><b>Find the bottleneck.</b> If prototypes are made in minutes but approvals take a week, faster prototypes only make the queue longer.</li>
+  <li><b>Choose a fix:</b> remove unneeded steps, combine steps, change the order (check feasibility before taking payment), run independent checks at the same time, reduce waiting, improve the handoff, change who does it.</li>
+  <li><b>Lead time vs effort.</b> Two checks of 6 and 4 minutes done one after another take 10 minutes. Done together they take 6. The customer saves 4 minutes; staff still work 10.</li>
+  <li><b>Compare three options:</b> today’s process, the best fix without AI, the fix with AI. AI has to beat the second one, not just the first.</li>
+</ul>
+
+<h3>Launching a feature</h3>
+<p><b>Write the test first</b> as Given / When / Then. “Given my store has 1 kg sugar and 1 kg salt, when I search ‘chini 1 kg’, then the first result is sugar.”</p>
+<p><b>Add a nearby case.</b> Change one fact and check the answer changes too: searching “namak 1 kg” must return salt. This catches a lazy fix that returns sugar for every Hindi word.</p>
+<p><b>Roll out in stages:</b> watch current behaviour → replay old requests → run the new version silently beside the old → release to a few different places → widen or hold. Before widening, check peak load, language variety, local data, who owns problems, and what the feature is allowed to do without asking.</p>
+<p><b>Same request, different right answer.</b> “Aadha kilo arhar dal” at three stores: one has the 500 g pack, one has only 1 kg, one has not updated its stock. Understanding the words is the same problem each time; the correct response differs because local data differs.</p>
+
+<h3>Four smaller ideas worth having ready</h3>
+<div class="card"><b>Screening an idea:</b> is the pain real and frequent, is the data available, what happens when it is wrong (tolerable error), does the whole task improve (value), can failures be caught and recovered (risk)? A missing permission or data source blocks an idea no matter how good it sounds.</div>
+<div class="card"><b>Non-goal:</b> something useful that you deliberately leave out of this version, with a reason. “No automatic ordering in version one, so we can test discovery without payment risk.” It keeps a first release small.</div>
+<div class="card"><b>“The model is 95% accurate.”</b> Ask what was measured, and look at the 5%. An average can hide one serious error type or one group of users who are served badly. The notes’ example: 90% of valid English receipts recognised vs 60% of Kannada ones; the combined 75% hides who carries the extra work.</div>
+<div class="card"><b>Useful human review</b> needs the evidence, the skill, enough time and the authority to disagree. A person who just clicks “approve” on a long queue is not a safeguard.</div>
+
+<!-- =================================================== -->
+<h2 id="situations"><small>Part 6 · Playbook pages 2 and 3</small>Common app decisions, explained</h2>
+<p>For each, read the reasoning, then check you could rebuild it from the one-line version on the printout.</p>
+
+<h3>Swiggy: orders under Profile → Orders</h3>
+<p>Most sessions are about ordering food, so discovery and search get the home screen. Old orders are needed occasionally (an invoice, a complaint, a reorder). The one urgent order-related need, tracking a live order, does not sit in Profile at all; it appears as a strip on the home screen. So the layout matches frequency. The cost is that loyal customers who reorder the same meal take extra taps; a “Reorder” row fixes that. Watch how many sessions open Orders and why.</p>
+
+<h3>Amazon: many steps to reach customer care</h3>
+<p>A support call or chat with a person is the costliest way to serve a customer. Most contacts are about tracking, returns and refunds, which the app can resolve from the order record in seconds. Asking “which order?” and “what is wrong?” first does two jobs: it offers the instant fix, and if a person is still needed, the agent already has the context. The risk is real: customers with unusual problems feel stonewalled. So the human route must stay reachable, and success must be measured as problems resolved and repeat contacts, not as contacts avoided. (The notes’ Klarna example makes the same point: look at what happens to the customer who needs a person.)</p>
+
+<h3>Chatbot first, human later</h3>
+<p>AI handles the variety in how people phrase routine questions. Exceptions need judgment and authority that the bot should not have. The handover is where it succeeds or fails: if the customer must explain everything again, the bot has added a step instead of removing one.</p>
+
+<h3>One tap to add to cart, PIN to pay</h3>
+<p>Adding to cart is free to undo, so any friction there loses sales for no benefit. Payment is hard to reverse, so a deliberate step is justified. The same reasoning explains why “like” needs no confirmation and “delete account” does.</p>
+
+<h3>Free cancellation only until the restaurant accepts</h3>
+<p>Before acceptance, nobody has spent anything. After it, ingredients are used and a rider may be on the way, so a cancellation has a real cost that someone must bear. The rule follows the point at which cost is committed. The user-side risk is feeling trapped, so the cut-off should be shown before the order is placed.</p>
+
+<h3>Money debited, app says “failed”</h3>
+<p>The honest state is “unknown”. The app should say the payment is being confirmed, check the original transaction with the bank or gateway, and stop the user paying again in the meantime. If it stays unknown, the case needs an owner and the user needs a refund timeline.</p>
+
+<h3>“Refund initiated” vs “refund credited”</h3>
+<p>These are different facts held by different systems: the app knows it sent the refund; only the bank knows it arrived. Saying “done” early makes the customer stop checking and then feel misled. Show the true step and the expected date.</p>
+
+<h3>Fees shown only at checkout</h3>
+<p>A low headline price attracts clicks, but users decide on the total. A surprise at the last step causes abandonment and distrust. Showing the total earlier may reduce clicks and still increase completed orders, which is the outcome that matters.</p>
+
+<h3>Search returns nothing for “chini”</h3>
+<p>The item exists under another name. That is a naming problem, and a synonym list is the cheapest fix. A model is worth trying only for spellings and phrasings too varied for a list. Either way, test the nearby case.</p>
+
+<h3>Item out of stock</h3>
+<p>Tell the user and show clearly labelled alternatives with size and price. Do not swap silently: a 1 kg pack in place of 500 g costs the customer more, and the decision is theirs.</p>
+
+<h3>“Add an AI assistant”</h3>
+<p>Start with what problem it solves and compare with good filters. If you build it, begin with suggestions the user reviews and confirms. A wrong suggestion is easy to ignore; a wrong paid order is not. Measure whether people complete the task more often than with filters, and what each useful result costs.</p>
+
+<h3>Easy to subscribe, hard to cancel</h3>
+<p>Hiding the exit keeps the retention number high for a while, but it is not real value: those users are not choosing to stay. It leads to complaints and chargebacks. One clear retention offer is reasonable; a maze is not.</p>
+
+<h3>Too many notifications</h3>
+<p>Every alert spends attention. Users who are over-notified turn everything off, and then miss the delivery update that mattered. Send what helps the user act now.</p>
+
+<h3>New feature shown to a few users first</h3>
+<p>A limited release caps the damage if the feature is wrong, gives a fair comparison with the current version, and lets someone pause it. The cost is a slower launch.</p>
+
+<h2 id="diagrams"><small>Playbook page 6</small>Four diagrams you can draw in a minute</h2>
+<p>A small sketch beside a 3 to 5 mark answer shows your reasoning at a glance. Draw it by hand, replace the example labels with the app and numbers in the question, then write “As the sketch shows, …” and your decision. Skip it for 1 to 2 mark parts.</p>
+<div class="card"><h3 style="margin-top:0">Where it sits and how much friction</h3><p>Use for: placement of a feature, extra steps, confirmations.</p><svg viewBox="0 0 320 200" width="100%" role="img" aria-label="Two by two: how often used against cost of a mistake"><defs><marker id="ah" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="currentColor"/></marker></defs><line x1="46" y1="12" x2="46" y2="168" stroke="currentColor" stroke-width="1.2"/><line x1="46" y1="168" x2="312" y2="168" stroke="currentColor" stroke-width="1.2"/><line x1="179" y1="12" x2="179" y2="168" stroke="currentColor" stroke-width=".6" stroke-dasharray="3 3"/><line x1="46" y1="90" x2="312" y2="90" stroke="currentColor" stroke-width=".6" stroke-dasharray="3 3"/><text x="112" y="38" font-size="10.4" text-anchor="middle" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >Deep, double-checked</text><text x="112" y="52" font-size="9.8" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >delete account,</text><text x="112" y="64" font-size="9.8" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >late cancellation</text><text x="246" y="38" font-size="10.4" text-anchor="middle" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >Fast but confirmed</text><text x="246" y="52" font-size="9.8" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >payment:</text><text x="246" y="64" font-size="9.8" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >PIN or OTP</text><text x="112" y="116" font-size="10.4" text-anchor="middle" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >Tuck in a menu</text><text x="112" y="130" font-size="9.8" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >order history,</text><text x="112" y="142" font-size="9.8" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >settings</text><text x="246" y="116" font-size="10.4" text-anchor="middle" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >One tap, no friction</text><text x="246" y="130" font-size="9.8" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >add to cart, like,</text><text x="246" y="142" font-size="9.8" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >search</text><text x="112" y="184" font-size="9.8" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >Rare</text><text x="246" y="184" font-size="9.8" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >Frequent</text><text x="179" y="197" font-size="9.8" text-anchor="middle" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >How often it is used →</text><text x="40" y="132" font-size="9.8" text-anchor="end" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >Low</text><text x="40" y="54" font-size="9.8" text-anchor="end" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >High</text><text x="12" y="90" font-size="9.8" font-weight="700" text-anchor="middle" transform="rotate(-90 12 90)" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor">Cost of a mistake →</text></svg></div><div class="card"><h3 style="margin-top:0">Before and after flow</h3><p>Use for: “too many taps”, “would you change it?”, any redesign.</p><svg viewBox="0 0 320 200" width="100%" role="img" aria-label="Before and after user flow"><defs><marker id="ah" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="currentColor"/></marker></defs><text x="4" y="18" font-size="9.8" text-anchor="start" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >TODAY · 4 steps</text><rect x="4" y="28" width="68" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="1"/><text x="38.0" y="48.5" font-size="10.4" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >Open app</text><line x1="72" y1="45" x2="84" y2="45" stroke="currentColor" stroke-width="1" marker-end="url(#ah)"/><rect x="84" y="28" width="68" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="1"/><text x="118.0" y="48.5" font-size="10.4" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >Profile</text><line x1="152" y1="45" x2="164" y2="45" stroke="currentColor" stroke-width="1" marker-end="url(#ah)"/><rect x="164" y="28" width="68" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="1"/><text x="198.0" y="48.5" font-size="10.4" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >Orders</text><line x1="232" y1="45" x2="244" y2="45" stroke="currentColor" stroke-width="1" marker-end="url(#ah)"/><rect x="244" y="28" width="68" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="1"/><text x="278.0" y="48.5" font-size="10.4" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >Reorder</text><line x1="88" y1="30" x2="148" y2="60" stroke="currentColor" stroke-width="1"/><line x1="168" y1="30" x2="228" y2="60" stroke="currentColor" stroke-width="1"/><text x="158" y="78" font-size="9.2" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" font-style="italic">cross out the steps you remove</text><text x="4" y="110" font-size="9.8" text-anchor="start" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >PROPOSED · 2 steps</text><rect x="4" y="120" width="68" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="1"/><text x="38.0" y="140.5" font-size="10.4" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >Open app</text><line x1="72" y1="137" x2="84" y2="137" stroke="currentColor" stroke-width="1" marker-end="url(#ah)"/><rect x="84" y="120" width="110" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="1"/><text x="139.0" y="134.5" font-size="10.4" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >“Reorder” row</text><text x="139.0" y="146.5" font-size="10.4" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >on home</text><text x="4" y="176" font-size="9.8" text-anchor="start" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >Under it, write: who benefits, and the metric</text><text x="4" y="189" font-size="9.8" text-anchor="start" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >(taps to reorder, reorder rate).</text></svg></div><div class="card"><h3 style="margin-top:0">Support funnel</h3><p>Use for: customer care, chatbots, “why is it hard to reach a person?”</p><svg viewBox="0 0 320 200" width="100%" role="img" aria-label="Support funnel"><defs><marker id="ah" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="currentColor"/></marker></defs><rect x="10" y="10" width="280" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="1"/><text x="160.0" y="28" font-size="9.8" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >All customer issues</text><rect x="40" y="50" width="240" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="1"/><text x="160.0" y="68" font-size="9.8" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >Solved by self-serve (track, return, refund)</text><rect x="85" y="90" width="150" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="1"/><text x="160.0" y="108" font-size="9.8" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >Solved by chatbot</text><rect x="115" y="130" width="90" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="1"/><text x="160.0" y="148" font-size="9.8" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" ></text><text x="160" y="148" font-size="9.8" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >Human agent</text><line x1="160" y1="38" x2="160" y2="49" stroke="currentColor" stroke-width="1" marker-end="url(#ah)"/><line x1="160" y1="78" x2="160" y2="89" stroke="currentColor" stroke-width="1" marker-end="url(#ah)"/><line x1="160" y1="118" x2="160" y2="129" stroke="currentColor" stroke-width="1" marker-end="url(#ah)"/><text x="292" y="68" font-size="10.4" text-anchor="middle" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >70</text><text x="316" y="28" font-size="10.4" text-anchor="end" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor">100</text><text x="248" y="108" font-size="10.4" text-anchor="middle" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >20</text><text x="218" y="148" font-size="10.4" text-anchor="middle" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >10</text><text x="160" y="176" font-size="9.8" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >Cheapest route first; the costly human</text><text x="160" y="189" font-size="9.8" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >handles only what is left. (Numbers are illustrative.)</text></svg></div><div class="card"><h3 style="margin-top:0">Status ladder</h3><p>Use for: refund or order messages, payment timeouts, retries.</p><svg viewBox="0 0 320 200" width="100%" role="img" aria-label="Status ladder with unknown branch"><defs><marker id="ah" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="currentColor"/></marker></defs><rect x="4" y="20" width="68" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="1"/><text x="38.0" y="39.5" font-size="10.4" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >Requested</text><line x1="72" y1="36" x2="84" y2="36" stroke="currentColor" stroke-width="1" marker-end="url(#ah)"/><rect x="84" y="20" width="68" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="1"/><text x="118.0" y="39.5" font-size="10.4" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >Approved</text><line x1="152" y1="36" x2="164" y2="36" stroke="currentColor" stroke-width="1" marker-end="url(#ah)"/><rect x="164" y="20" width="68" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="1"/><text x="198.0" y="39.5" font-size="10.4" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >Sent</text><line x1="232" y1="36" x2="244" y2="36" stroke="currentColor" stroke-width="1" marker-end="url(#ah)"/><rect x="244" y="20" width="68" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="1"/><text x="278.0" y="39.5" font-size="10.4" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >Confirmed</text><text x="4" y="72" font-size="9.8" text-anchor="start" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor">Show the user only the step</text><text x="4" y="84" font-size="9.8" text-anchor="start" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor">the record proves.</text><line x1="198" y1="52" x2="198" y2="96" stroke="currentColor" stroke-width="1" marker-end="url(#ah)"/><rect x="130" y="98" width="136" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="1"/><text x="198.0" y="117.5" font-size="10.4" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >No reply = UNKNOWN</text><line x1="198" y1="130" x2="198" y2="146" stroke="currentColor" stroke-width="1" marker-end="url(#ah)"/><rect x="100" y="148" width="196" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="1"/><text x="198.0" y="167.5" font-size="10.4" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >Check the original attempt first</text><text x="206" y="80" font-size="9.8" text-anchor="start" font-style="italic" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor">if it times out</text><text x="160" y="196" font-size="9.8" text-anchor="middle" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" fill="currentColor" >Never retry blindly: it may have gone through.</text></svg></div>
+
+<!-- =================================================== -->
+<h2 id="numbers"><small>Part 7 · Playbook page 4</small>The calculation question</h2>
+<p>The professor said one simple calculation. The most likely source is the Session 02 costing walkthrough. Understand this one example fully and you can handle variations.</p>
+
+<h3>The dinner-helper example, step by step</h3>
+<p><b>Setup:</b> 100 customers try an AI dinner helper. Serving all 100 costs ₹120. Only 40 find something they wanted.</p>
+<div class="calc">Cost per attempt        = ₹120 ÷ 100 = ₹1.20
+Cost per useful result  = ₹120 ÷ 40  = ₹3
+Useful rate             = 40 ÷ 100   = 40%</div>
+<p><b>Why two numbers?</b> The company paid for all 100 attempts, including the 60 that helped nobody. So the cost of success must carry the cost of failure. If only 20 had been useful, the same ₹120 would give ₹6 per useful result. Quality changes the economics.</p>
+
+<p><b>Scaling to a month:</b> 10,000 attempts; 20% need one extra AI call; each call costs ₹0.20.</p>
+<div class="calc">Calls       = 10,000 + (20% × 10,000) = 12,000
+Model cost  = 12,000 × ₹0.20 = ₹2,400</div>
+<p>Then add the other monthly costs (data ₹1,000, hosting ₹1,500, quality review ₹2,000, upkeep ₹3,600, support ₹1,500). Total = ₹12,000. Notice the model is only ₹2,400 of it.</p>
+
+<p><b>Human time</b> always uses the same pattern:</p>
+<div class="calc">Cases × minutes each ÷ 60 × hourly rate
+100 × 3 ÷ 60 × ₹400 = 5 hours × ₹400 = ₹2,000</div>
+
+<p><b>Is it worth it?</b> The group with the helper places 2,500 orders; a matching group without it places 2,000. Each extra order contributes ₹40.</p>
+<div class="calc">Extra orders         = 2,500 − 2,000 = 500
+Monthly benefit      = 500 × ₹40 = ₹20,000
+Net monthly benefit  = ₹20,000 − ₹12,000 = ₹8,000
+Break-even           = ₹12,000 ÷ ₹40 = 300 extra orders a month</div>
+
+<p><b>Payback and ROI:</b> building it cost ₹60,000 once.</p>
+<div class="calc">Payback = ₹60,000 ÷ ₹8,000 = 7.5 months
+
+One-year ROI:
+  Benefit     = ₹20,000 × 12 = ₹2,40,000
+  Total cost  = (₹12,000 × 12) + ₹60,000 = ₹2,04,000
+  Net gain    = ₹2,40,000 − ₹2,04,000 = ₹36,000
+  ROI         = ₹36,000 ÷ ₹2,04,000 × 100 = 17.6%</div>
+
+<h3>Time-saved example</h3>
+<p>5,000 support cases a month, 8 minutes each today. With AI, 4,000 easy cases take 3 minutes and 1,000 hard ones take 10. Staff cost ₹300 an hour; the AI costs ₹25,000 a month.</p>
+<div class="calc">Before  = 5,000 × 8 = 40,000 minutes
+After   = (4,000 × 3) + (1,000 × 10) = 22,000 minutes
+Saved   = 18,000 minutes ÷ 60 = 300 hours
+Value   = 300 × ₹300 = ₹90,000
+Net     = ₹90,000 − ₹25,000 = ₹65,000</div>
+<p><b>The judgment line:</b> this is capacity, not cash. If the same people are paid the same salaries, the company has not saved ₹65,000; it has freed 300 hours that are valuable only if they are used.</p>
+
+<h3>RICE-A (which idea first)</h3>
+<div class="calc">Score = (Reach × Impact × Confidence) ÷ (Effort × 0.5 × AI Complexity)
+
+Text shortlist:  (8 × 3 × 0.8) ÷ (4 × 0.5 × 4) = 19.2 ÷ 8  = 2.40
+Voice ordering:  (6 × 5 × 0.5) ÷ (7 × 0.5 × 8) = 15 ÷ 28   = 0.54</div>
+<p>Higher score goes first. Voice has bigger impact but lower confidence, more effort and more complexity.</p>
+
+<h3>How to present any calculation</h3>
+<ol>
+  <li>Write the formula in words.</li>
+  <li>Put the numbers in, with ₹ and the period.</li>
+  <li>One line of arithmetic; underline the answer.</li>
+  <li>One sentence starting “So I would …”.</li>
+</ol>
+<div class="note"><b>Traps.</b> Dividing by attempts when the question asks about useful results. Forgetting the extra calls. Forgetting ÷ 60 for minutes. Mixing monthly and yearly figures. Adding the one-time build cost into the monthly cost.</div>
+
+<!-- =================================================== -->
+<h2 id="practice"><small>Part 8</small>Practice: 8 situations</h2>
+<p>Write your answer first (Decision + Why at least). Then open the model answer. Yours can differ and still be good if the reason holds.</p>
+
+<details><summary>1. A food app shows an “Order again” row at the top of home for returning users. Why? (2 marks)</summary>
+<p><b>Decision:</b> Keep it, for returning users only.</p>
+<p><b>Why:</b> Many returning customers repeat a familiar order, so for them reordering is a high-frequency job and deserves first-screen space. It removes search and menu steps for a decision already made.</p>
+<p><b>If 5 marks:</b> Trade-off: it takes space from discovery and promotions, and prices or availability may have changed, so show the current price before confirming. Metric: reorder rate and time to checkout; guardrail: order cancellations after reorder.</p></details>
+
+<details><summary>2. A payments app asks for the UPI PIN on every payment, even ₹10. Would you remove it for small amounts? (3 marks)</summary>
+<p><b>Decision:</b> Offer an optional no-PIN mode for small payments, with a per-payment cap and a daily limit. Keep the PIN for everything else.</p>
+<p><b>Why:</b> Friction should match consequence. A ₹10 mistake is small and the loss is capped; a PIN on every tea purchase is effort without matching protection.</p>
+<p><b>Trade-off:</b> A lost or unlocked phone can now spend small amounts. Limit it with the cap, phone-lock requirement and an easy off switch. Metric: small-payment success rate; guardrail: fraud complaints on no-PIN payments.</p></details>
+
+<details><summary>3. A grocery app replaces an out-of-stock 500 g pack with a 1 kg pack automatically to avoid cancelled orders. Your view? (3 marks)</summary>
+<p><b>Decision:</b> Stop automatic substitution. Show the 500 g pack as unavailable and offer the 1 kg pack as a labelled choice, or let users set a “substitute if unavailable” preference per item.</p>
+<p><b>Why:</b> The substitute costs the customer more and they did not choose it. Fewer cancelled orders is an activity number; refunds, complaints and lost trust are the real outcome.</p>
+<p><b>Trade-off:</b> Some orders will be smaller. Metric: acceptance of offered alternatives, refund rate.</p></details>
+
+<details><summary>4. A cab app shows the fare before booking instead of at the end of the trip. Why? (2 marks)</summary>
+<p><b>Decision:</b> Keep upfront fares.</p>
+<p><b>Why:</b> The rider decides on the total they will pay. A known fare removes the surprise that causes disputes and support contacts, and makes booking a confident one-tap decision.</p>
+<p><b>If more marks:</b> Trade-off: the company carries the risk when traffic makes the trip longer; handle with a clear rule for route changes. Metric: booking conversion, fare disputes per trip.</p></details>
+
+<details><summary>5. A social app asks “Delete this post?” but shows no confirmation when you like a post. Explain. (2 marks)</summary>
+<p><b>Decision:</b> Keep the difference.</p>
+<p><b>Why:</b> A like is reversed with one tap, so confirming it would add friction to the most frequent action. Deleting cannot easily be undone and loses content and comments, so one deliberate step is justified.</p></details>
+
+<details><summary>6. A shopping app’s support bot tells a customer “your refund has been processed”. The bank has not yet credited the money and the customer contacts support again, angry. What would you change? (5 marks)</summary>
+<p><b>User and job:</b> The customer wants to know when the money will be back in their account.</p>
+<p><b>Decision:</b> Change the message to the state the record supports: “Refund sent to your bank on 22 Dec; banks usually credit within 3–5 working days”, with a reference number and a status link.</p>
+<p><b>Why:</b> The app can prove it sent the refund; only the bank can confirm the credit. “Processed” sounded like “done”, so the customer stopped checking and then felt misled. The answer was correct in wording and wrong in effect.</p>
+<p><b>Trade-off:</b> The honest message is less reassuring and slightly longer. It reduces repeat contacts, which cost more.</p>
+<p><b>Metric:</b> “Where is my refund” contacts per refund; guardrail: satisfaction after refund.</p></details>
+
+<details><summary>7. A food-delivery company wants its AI chatbot to approve refunds up to ₹200 automatically, with no human check. Would you allow it? (5 marks)</summary>
+<p><b>User and job:</b> A customer with a missing or wrong item wants a quick, fair resolution.</p>
+<p><b>Decision:</b> Allow automatic refunds for a narrow, rule-based set of cases (for example, item marked missing by the restaurant, value under ₹200, customer with no recent refund history). Send everything else to a person.</p>
+<p><b>Why:</b> A small refund is a low-consequence, capped mistake, and a fast resolution is worth more than the review cost. But the approval should be decided by fixed rules that software enforces, with AI only reading the customer’s message. AI should not hold permission to move money on its own judgment.</p>
+<p><b>Trade-off:</b> Some customers will abuse it. Limit with the cap, frequency rules and a sample review.</p>
+<p><b>Metric:</b> time to resolution and repeat contacts; guardrails: refund amount per order and share of refunds later judged wrong.</p></details>
+
+<details><summary>8. A streaming app pauses and asks “Are you still watching?” after several episodes. Why would a PM add this? (2 marks)</summary>
+<p><b>Decision:</b> Keep it.</p>
+<p><b>Why:</b> If the viewer has fallen asleep or left, streaming continues to cost the company and the viewer loses their place and their data. One tap for an active viewer is a small cost against both.</p>
+<p><b>If more marks:</b> Trade-off: it interrupts genuine binge-watchers; limit by showing it only after long periods with no interaction.</p></details>
+
+<!-- =================================================== -->
+<h2 id="practicecalc"><small>Part 9</small>Practice: 7 calculations</h2>
+<p>New numbers, same methods. Work each on paper before opening.</p>
+
+<details><summary>1. 200 users try a feature. Serving them costs ₹500. 80 get a useful result. Find cost per attempt, cost per useful result and the useful rate.</summary>
+<div class="calc">Cost per attempt       = ₹500 ÷ 200 = ₹2.50
+Cost per useful result = ₹500 ÷ 80  = ₹6.25
+Useful rate            = 80 ÷ 200   = 40%</div>
+<p>So: each success really costs ₹6.25, because the 120 failed attempts were paid for too.</p></details>
+
+<details><summary>2. 5,000 attempts a month. 10% need one extra AI call. Each call costs ₹0.30. Find the monthly model cost.</summary>
+<div class="calc">Calls = 5,000 + (10% × 5,000) = 5,500
+Cost  = 5,500 × ₹0.30 = ₹1,650</div></details>
+
+<details><summary>3. A reviewer checks 150 cases a month at 4 minutes each. The rate is ₹300 an hour. Find the monthly review cost.</summary>
+<div class="calc">150 × 4 = 600 minutes ÷ 60 = 10 hours
+10 × ₹300 = ₹3,000</div></details>
+
+<details><summary>4. A feature costs ₹15,000 a month to run and ₹45,000 once to build. It brings 450 extra orders a month at ₹50 contribution each. Find break-even orders, net monthly benefit, payback and one-year ROI.</summary>
+<div class="calc">Break-even      = ₹15,000 ÷ ₹50 = 300 orders a month
+Monthly benefit = 450 × ₹50 = ₹22,500
+Net monthly     = ₹22,500 − ₹15,000 = ₹7,500
+Payback         = ₹45,000 ÷ ₹7,500 = 6 months
+
+Year benefit    = ₹22,500 × 12 = ₹2,70,000
+Year cost       = (₹15,000 × 12) + ₹45,000 = ₹2,25,000
+Net gain        = ₹45,000
+ROI             = ₹45,000 ÷ ₹2,25,000 × 100 = 20%</div>
+<p>So: 450 is above the 300 break-even, and the build is recovered in 6 months; I would continue, provided the 450 are truly additional orders.</p></details>
+
+<details><summary>5. 2,000 tickets a month take 6 minutes each. With AI, 1,500 take 2 minutes and 500 take 8. Staff cost ₹240 an hour; the AI costs ₹8,000 a month. Find the net value of time saved.</summary>
+<div class="calc">Before = 2,000 × 6 = 12,000 minutes
+After  = (1,500 × 2) + (500 × 8) = 3,000 + 4,000 = 7,000 minutes
+Saved  = 5,000 minutes ÷ 60 = 83.3 hours
+Value  = 83.3 × ₹240 = ₹20,000
+Net    = ₹20,000 − ₹8,000 = ₹12,000</div>
+<p>So: worthwhile on paper, but it is freed capacity. It becomes a saving only if overtime or hiring actually falls.</p></details>
+
+<details><summary>6. Idea A: Reach 6, Impact 3, Confidence 0.8, Effort 3, AI Complexity 4. Idea B: Reach 9, Impact 2, Confidence 0.5, Effort 2, AI Complexity 6. Which first?</summary>
+<div class="calc">A = (6 × 3 × 0.8) ÷ (3 × 0.5 × 4) = 14.4 ÷ 6 = 2.4
+B = (9 × 2 × 0.5) ÷ (2 × 0.5 × 6) = 9 ÷ 6   = 1.5</div>
+<p>So: A first. B reaches more people, but the evidence is weaker and the AI is harder.</p></details>
+
+<details><summary>7. Current model: 100 attempts cost ₹200 in total and give 50 useful results. A cheaper model: ₹160 in total, 32 useful results. Should you switch?</summary>
+<div class="calc">Current = ₹200 ÷ 50 = ₹4 per useful result
+Cheaper = ₹160 ÷ 32 = ₹5 per useful result</div>
+<p>So: no. The bill falls by ₹40 but each useful result costs more, and 18 more users leave without help.</p></details>
+
+<h2 id="where"><small>Part 10</small>Handout finder: match a word, open a page</h2>
+<div class="note"><b>When to open a handout.</b> Most answers need only the playbook. Open a handout in two cases: (1) the calculation, to copy the layout of a worked example with the same wording; (2) you have a decision but cannot find a reason, and a word in the question matches the left column.</div>
+<div class="scroll"><table><tr><th style="width:30%">Words in the question</th><th style="width:25%">Open</th><th>Find this on the page</th></tr>
+<tr><td colspan="3" class="grp">Numbers in the question</td></tr>
+<tr><td class="kw">attempts · useful · successful · cost per</td><td>S02 Costing walkthrough, p. 1</td><td>Table of 100 / 40 / 60 attempts, then the bold lines “Cost per attempt” and “Cost per useful choice”. Copy that layout.</td></tr>
+<tr><td class="kw">calls · per call · extra call · tokens</td><td>S02 Costing walkthrough, p. 2 (tokens: p. 6)</td><td>“120 × ₹0.20 = ₹24”. For tokens, the heading “Where did ₹0.20 per AI call come from?”</td></tr>
+<tr><td class="kw">minutes · hours · per hour · review time</td><td>S02 Costing walkthrough, p. 3</td><td>“Understand the human-time calculation”: three numbered lines ending 5 × ₹400 = ₹2,000.</td></tr>
+<tr><td class="kw">additional orders · contribution · break-even · cover the cost</td><td>S02 Costing walkthrough, p. 3–4</td><td>“Calculate the monthly benefit” and “How many additional orders cover operation?”</td></tr>
+<tr><td class="kw">payback · ROI · one-time cost · investment</td><td>S02 Costing walkthrough, p. 4</td><td>Section 6: the five numbered lines ending 17.6%.</td></tr>
+<tr><td class="kw">cheaper model · switch model</td><td>S02 Costing walkthrough, p. 4</td><td>Three-row table: ₹3, ₹2.70, ₹5.40.</td></tr>
+<tr><td class="kw">time saved · minutes per case · support staff</td><td>S02 Costing walkthrough, p. 5</td><td>Table “Straightforward / Difficult”, then five numbered lines ending ₹65,000.</td></tr>
+<tr><td class="kw">reach · impact · confidence · effort · which first</td><td>S02 Student notes, p. 8–9</td><td>“Two worked examples”: scores 2.40 and 0.54.</td></tr>
+<tr><td colspan="3" class="grp">Words in the situation</td></tr>
+<tr><td class="kw">refund · status · “completed” · pending · message shown</td><td>S01 Student notes, p. 2 and p. 5</td><td>Table “Answer / Action / Outcome” (p. 2). Table “Recorded state → What the product can communicate” (p. 5).</td></tr>
+<tr><td class="kw">timeout · payment failed · retry · charged twice · duplicate</td><td>S08 Student notes, p. 9</td><td>Table “Sent / Failed / Still unknown”: what to show, what happens next.</td></tr>
+<tr><td class="kw">confirm · approve · “are you sure” · undo</td><td>S08 Student notes, p. 8</td><td>Paragraph starting “Choose friction based on consequence”.</td></tr>
+<tr><td class="kw">slow · delay · waiting · queue · too many steps</td><td>S07 Student notes, p. 2</td><td>Table “What could you change?”: ten rows, from “Remove unnecessary work” down.</td></tr>
+<tr><td class="kw">screen · button · layout · banner · hard to find</td><td>S08 Student notes, p. 11–12</td><td>Tables “Pass 1 / Layout” and “Pass 4 / Interaction”: Hierarchy, Fewer choices.</td></tr>
+<tr><td class="kw">chatbot · add AI · automate · voice</td><td>S01 Student notes, p. 6</td><td>“Decide where AI, software, and people belong”: four bullet points.</td></tr>
+<tr><td class="kw">search · wrong item · out of stock · another city or store</td><td>S10 notes, p. 2 and p. 5–6</td><td>Three-store table (p. 2). The four stories with Given / When / Then (p. 5–6).</td></tr>
+<tr><td class="kw">accuracy · “95%” · how would you test</td><td>S02 Interview answers, p. 1 · S09 notes, p. 5</td><td>Question 5 (S02). Table “A complete test for Priya’s question” (S09).</td></tr>
+<tr><td class="kw">price · per seat · per use · subscription</td><td>S11 notes, p. 15</td><td>Table “Per seat / Per use / Per outcome / Hybrid”.</td></tr>
+<tr><td class="kw">language · one group worse · unfair · personal data</td><td>S12 notes, p. 4 and p. 6</td><td>English vs Kannada table (p. 4). “Treat data use as a product decision” (p. 6).</td></tr>
+</table></div>
+<p>Page numbers are the ones in each handout’s own footer. Session 02 has several handouts; check the title at the top of the page. The same table is page 7 of the printed playbook.</p>
+
+<!-- =================================================== -->
+<h2 id="last"><small>Part 11</small>Last 15 minutes before the exam</h2>
+<div class="card">
+<p><b>Say these to yourself once:</b></p>
+<ul>
+  <li>User and job → Decision → Why → Trade-off → Metric.</li>
+  <li>Frequent goes up front. Costly-to-undo gets friction. People are the expensive part. Say only what the record proves. Simple rule before AI.</li>
+  <li>Cost of all attempts ÷ useful results.</li>
+  <li>Cases × minutes ÷ 60 × rate.</li>
+  <li>Break-even = monthly cost ÷ contribution. Payback = one-time cost ÷ net monthly benefit.</li>
+</ul>
+</div>
+<div class="card">
+<p><b>In the hall:</b></p>
+<ol>
+  <li>Read all five questions first. Start with the one you find easiest.</li>
+  <li>Underline the facts in each situation. Your reason must use at least one.</li>
+  <li>Decide before you open the sheet. Use the sheet to sharpen the reason and pick a metric.</li>
+  <li>Match length to marks. Leave a line between parts.</li>
+  <li>Do the calculation slowly, with the formula written first. Re-check the division.</li>
+  <li>You will have spare time. Use it to re-read each answer and ask: did I actually decide?</li>
+</ol>
+</div>
+
+<footer>
+  <span><b>Exam revision</b> · TAPMI MBA in AI &amp; Data Science</span>
+  <span><b>Student notes</b> · Based on session notes curated by Ravi Teja Palanki</span>
+  <span>AI for Management-II (ADS 6601)</span>
+</footer>
+</main>
+</body>
+</html>
