@@ -1,0 +1,294 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cyber Security: top 15 questions</title><style>
+:root{--g:#1c8f5a;--gd:#03522d;--ink:#14201a;--mut:#51615a;--line:#cfdcd4;--soft:#eef6f1;--warn:#b3261e;--paper:#fff}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f3f6f4;color:var(--ink);font:15px/1.5 "DejaVu Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:26px;line-height:1.2;margin:0 0 6px;color:var(--gd)}
+.sub{color:var(--mut);margin:0 0 14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 16px}
+.qh{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+.no{flex:none;width:44px;height:44px;border-radius:50%;background:var(--gd);color:#fff;font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:center}
+.qh h2{font-size:18px;margin:0;line-height:1.25}
+.meta{color:var(--mut);font-size:12.5px;margin-top:2px}
+.must{display:inline-block;background:var(--warn);color:#fff;font-size:11px;font-weight:700;letter-spacing:.05em;padding:2px 7px;border-radius:4px;margin-left:6px;vertical-align:2px}
+.why{font-size:12.5px;color:var(--mut);margin:0 0 10px}
+h3{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--g);margin:14px 0 6px}
+.qbox{background:var(--soft);border-left:4px solid var(--g);padding:10px 12px;border-radius:0 6px 6px 0}
+.ans p{margin:0 0 7px}.ans ul,.ans ol{margin:0 0 7px;padding-left:20px}.ans li{margin:2px 0}
+.lead{font-weight:700}.formula{font-weight:700;text-align:center;border:1.5px solid var(--ink);padding:6px;border-radius:4px;margin:6px 0 8px!important}
+.tw{overflow-x:auto;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+.grid th,.grid td{border:1px solid var(--line);padding:4px 7px;text-align:left;vertical-align:top}
+.grid th{background:var(--soft);font-weight:700}
+.steps td{padding:3px 8px 3px 0;vertical-align:top}.steps td:first-child{white-space:nowrap;font-weight:700;color:var(--gd);width:1%}
+.mini{width:auto;margin-top:8px;font-size:12.5px}.mini td,.mini th{text-align:center}
+.ctab{width:auto}.ctab td,.ctab th{text-align:center;width:34px}
+.qtab{margin:8px 0;background:#fff}
+code{font-family:"DejaVu Sans Mono",Consolas,monospace;background:var(--soft);padding:0 4px;border-radius:3px;font-size:13px}
+.draw{border:1.5px dashed var(--line);border-radius:8px;padding:12px;background:#fff}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.bx{border:1.5px solid var(--ink);border-radius:6px;padding:5px 9px;font-size:13px;font-weight:600;text-align:center;background:#fff;line-height:1.25}
+.bx small,.lk small,.pt small,.sp small{display:block;font-weight:400;font-size:11px;color:var(--mut)}
+.bx.hi{background:var(--soft);border-color:var(--g);color:var(--gd)}
+.ar{font-size:17px;color:var(--mut)}.pr{display:inline-flex;align-items:center;gap:6px}
+.vflow{display:flex;flex-direction:column;align-items:center;gap:1px;max-width:440px;margin:0 auto}.vflow .bx{width:100%}
+.dn{text-align:center;color:var(--mut);line-height:1.1}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:center}.two .mini{margin:0}
+.mn{font-size:12.5px;color:var(--mut);margin:8px 0 0}
+.cube{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}.cube>div:not(.x){flex:1;min-width:140px;border:1.5px solid var(--ink);border-radius:6px;padding:6px 8px}
+.cube h5{margin:0 0 4px;font-size:12px;color:var(--g);text-transform:uppercase;letter-spacing:.05em}.cube span{display:block;font-size:13px;font-weight:600}
+.cube .x{align-self:center;font-weight:700;color:var(--mut)}
+.tl{display:flex;align-items:stretch;gap:0;flex-wrap:nowrap}
+.pt{flex:none;border:1.5px solid var(--ink);border-radius:6px;padding:5px 8px;text-align:center;font-size:13px;background:#fff}.pt.bad{border-color:var(--warn);color:var(--warn)}
+.sp{flex:1;text-align:center;font-size:12.5px;font-weight:600;border-bottom:2px solid var(--ink);margin:0 4px 14px;padding-bottom:3px;min-width:90px}
+.dec .q{max-width:440px;margin:0 auto 6px}.br{display:grid;grid-template-columns:1fr 1fr;gap:12px}.br>div{display:flex;flex-direction:column;align-items:center;gap:1px}.br .bx{width:100%}
+.lab{font-size:11.5px;font-weight:700;color:var(--g);text-transform:uppercase}
+.mitm{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}.lk{text-align:center;font-size:20px;line-height:1.1}
+.side{margin-top:8px;border:1.5px solid var(--ink);border-radius:6px;padding:4px 8px;font-size:12.5px;font-weight:600;text-align:center}
+.terms{display:flex;flex-wrap:wrap;gap:5px}.terms span{border:1px solid var(--g);color:var(--gd);border-radius:20px;padding:1px 9px;font-size:12.5px;background:#fff}
+.tip{font-size:12.5px;margin:10px 0 0;padding:6px 10px;background:#fff8e6;border-left:3px solid #d99a00;border-radius:0 4px 4px 0}
+.idx td,.idx th{padding:4px 7px;border-bottom:1px solid var(--line);text-align:left;font-size:13.5px}.idx a{color:var(--gd);text-decoration:none;font-weight:600}
+.idx tr.m td:first-child{font-weight:700;color:var(--warn)}
+.note{font-size:13px;color:var(--mut)}.note li{margin:3px 0}
+@media (max-width:560px){.two{grid-template-columns:1fr}body{font-size:14.5px}main{padding:10px}.card{padding:12px}.grid{min-width:440px}.mini,.ctab,.qtab{min-width:0}.tl{flex-wrap:wrap;gap:6px}.sp{border-bottom:0;margin:0}}
+@media print{@page{size:A4;margin:12mm 12mm 13mm}body{background:#fff;font-size:10pt;line-height:1.34}.bx{padding:3px 8px}.why{margin-bottom:6pt}.tip{margin-top:6pt;padding:4px 9px}.draw{padding:8px}.ans p{margin-bottom:4.5pt}.grid th,.grid td{padding:2.5px 6px}main{max-width:none;padding:0}
+ .card{border:0;padding:0;margin:0;border-radius:0}.q15{break-before:page}table{font-size:9.4pt}.bx{font-size:9.3pt}
+ .draw,.grid tr,.steps tr,.qbox,.terms,.tip,.chain,.vflow,.dec,.cube,.tl,.mitm{break-inside:avoid}h3{break-after:avoid;margin:7pt 0 4pt}.tw{overflow:visible}
+ .grid th,.qbox,.bx.hi,.no,.must,.tip,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body><main><section class="card"><h1>Cyber Security end-term: the 15 questions to prepare</h1>
+<p class="sub">ADS 6704 · Sat 26 Dec, 10:00 am · closed book, handwritten, 120 minutes · two questions from each professor</p>
+<div class="tw"><table class="idx"><tr><th>Rank</th><th>Question</th><th>Professor</th><th></th></tr><tr class="m"><td>1</td><td><a href="#q1">Subnetting calculation</a></td><td>Darryl</td><td>Must study</td></tr><tr class="m"><td>2</td><td><a href="#q2">FMEA risk prioritisation</a></td><td>Gurudutt</td><td>Must study</td></tr><tr class="m"><td>3</td><td><a href="#q3">OSI model and encapsulation</a></td><td>Darryl</td><td>Must study</td></tr><tr class="m"><td>4</td><td><a href="#q4">CIA triad and the McCumber cube</a></td><td>Keerthana</td><td>Must study</td></tr><tr class="m"><td>5</td><td><a href="#q5">Phases of ethical hacking</a></td><td>Samarendranath</td><td>Must study</td></tr><tr class=""><td>6</td><td><a href="#q6">BCP, DRP, RTO and RPO</a></td><td>Gurudutt</td><td></td></tr><tr class=""><td>7</td><td><a href="#q7">Passive and active attacks: case analysis</a></td><td>Keerthana</td><td></td></tr><tr class=""><td>8</td><td><a href="#q8">Ciphers and cryptography basics</a></td><td>Keerthana</td><td></td></tr><tr class=""><td>9</td><td><a href="#q9">Sniffing and ARP poisoning</a></td><td>Samarendranath</td><td></td></tr><tr class=""><td>10</td><td><a href="#q10">Risk management process and responses</a></td><td>Gurudutt</td><td></td></tr><tr class=""><td>11</td><td><a href="#q11">IP and MAC addresses, switch and router</a></td><td>Darryl</td><td></td></tr><tr class=""><td>12</td><td><a href="#q12">Social engineering</a></td><td>Samarendranath</td><td></td></tr><tr class=""><td>13</td><td><a href="#q13">Vulnerability, risk assessment and exploitation</a></td><td>Samarendranath</td><td></td></tr><tr class=""><td>14</td><td><a href="#q14">IT Act and data protection law</a></td><td>Gurudutt</td><td></td></tr><tr class=""><td>15</td><td><a href="#q15">Web basics, SQL injection and IDOR</a></td><td>Keerthana</td><td></td></tr></table></div>
+<h3>How this list was ranked</h3>
+<ul class="note"><li>This is a judgement, not a leaked paper. It uses Prof. Darryl's focus list, Prof. Keerthana's topic checklist and lab, the weight each topic gets in the decks, your two quizzes, and the two-questions-per-professor pattern.</li>
+<li>Each professor has three or four questions here, so both of their exam questions should fall inside this list. Ranks 1 to 5 cover all four professors.</li>
+<li>Numericals rank high because the method is fixed and full marks are possible: subnetting, FMEA, RTO/RPO, ciphers.</li>
+<li>Left out on purpose as less likely: VLSM, ISO 27001 and NIST detail, the 4A framework, long tool lists, and the remaining IT Act sections.</li></ul>
+<h3>How to write every answer</h3>
+<ul class="note"><li>One-line definition first, then the table or steps, then the diagram, then one example.</li><li>Underline the terms listed at the end of each question.</li><li>For numericals, write the formula, show each step, and box the final answer.</li></ul></section><section class="card q15" id="q1"><div class="qh"><div class="no">1</div><div><h2>Subnetting calculation <span class="must">MUST STUDY</span></h2><div class="meta">Prof. Darryl · Unit 1 · CO1</div></div></div>
+<p class="why"><b>Why it ranks here:</b> On his focus list twice ("subnetting and the calculations"). A numerical, so full marks are possible.</p>
+<h3>Question</h3><div class="qbox">A host has the IP address <b>192.168.10.75/26</b>.<br>(a) Write the subnet mask in dotted decimal.<br>(b) Find the network address, the broadcast address, the usable host range and the number of usable hosts.<br>(c) The company wants to divide 192.168.10.0/24 into <b>4 equal subnets</b>. List them.</div>
+<h3>Write this</h3><div class="ans"><p class="lead">Given: 192.168.10.75/26</p>
+<div class="tw"><table class="steps">
+<tr><td>Step 1</td><td>Mask: /26 = 24 bits + 2 bits. Last octet = 11000000 = 192.<br><b>Subnet mask = 255.255.255.192</b></td></tr>
+<tr><td>Step 2</td><td>Block size = 256 − 192 = <b>64</b>. Subnets start at 0, 64, 128, 192.</td></tr>
+<tr><td>Step 3</td><td>75 lies between 64 and 127. <b>Network address = 192.168.10.64</b></td></tr>
+<tr><td>Step 4</td><td>Broadcast = next network − 1 = 128 − 1. <b>Broadcast address = 192.168.10.127</b></td></tr>
+<tr><td>Step 5</td><td><b>Usable host range = 192.168.10.65 to 192.168.10.126</b></td></tr>
+<tr><td>Step 6</td><td>Host bits = 32 − 26 = 6. <b>Usable hosts = 2<sup>6</sup> − 2 = 62</b></td></tr>
+</table></div>
+<p><b>(c)</b> 4 subnets need 2 borrowed bits (2<sup>2</sup> = 4), so the prefix is /24 + 2 = <b>/26</b>, mask 255.255.255.192, block size 64, 62 hosts each.</p>
+<div class="tw"><table class="grid"><tr><th>Subnet</th><th>Usable hosts</th><th>Broadcast</th></tr><tr><td>192.168.10.0/26</td><td>.1 to .62</td><td>.63</td></tr><tr><td>192.168.10.64/26</td><td>.65 to .126</td><td>.127</td></tr><tr><td>192.168.10.128/26</td><td>.129 to .190</td><td>.191</td></tr><tr><td>192.168.10.192/26</td><td>.193 to .254</td><td>.255</td></tr></table></div></div>
+<h3>Draw this</h3><div class="draw"><div class="two"><div class="vflow"><div class="bx">Prefix → subnet mask</div><div class="dn">↓</div><div class="bx">Block size = 256 − mask value</div><div class="dn">↓</div><div class="bx">Network = multiple of block size at or below the host number</div><div class="dn">↓</div><div class="bx">Broadcast = next network − 1</div><div class="dn">↓</div><div class="bx">Usable range = network + 1 to broadcast − 1</div><div class="dn">↓</div><div class="bx hi">Usable hosts = 2<sup>host bits</sup> − 2</div></div><table class="grid mini q1t"><tr><th>Prefix</th><td>/25</td><td>/26</td><td>/27</td><td>/28</td><td>/29</td><td>/30</td></tr><tr><th>Mask</th><td>128</td><td>192</td><td>224</td><td>240</td><td>248</td><td>252</td></tr><tr><th>Block</th><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td></tr><tr><th>Hosts</th><td>126</td><td>62</td><td>30</td><td>14</td><td>6</td><td>2</td></tr></table></div></div>
+<h3>Terms you must use</h3><div class="terms"><span>subnet mask</span><span>CIDR prefix</span><span>block size</span><span>network address (host bits all 0)</span><span>broadcast address (host bits all 1)</span><span>usable hosts = 2<sup>n</sup> − 2</span><span>borrowed bits</span></div>
+<p class="tip">Write the method flow once in the margin, then show every step. The small table lets you answer any /25 to /30 question without powers of 2.</p></section><section class="card q15" id="q2"><div class="qh"><div class="no">2</div><div><h2>FMEA risk prioritisation <span class="must">MUST STUDY</span></h2><div class="meta">Prof. Gurudutt · Unit 5 · CO3</div></div></div>
+<p class="why"><b>Why it ranks here:</b> FMEA tables are worked in both of his decks (Sessions 1–3 and Session 4). A numerical with a fixed formula.</p>
+<h3>Question</h3><div class="qbox">A bank is implementing a new core banking system. The team has scored four risks on a 1–5 scale:
+<table class="grid qtab"><tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Detection difficulty</th></tr>
+<tr><td>Information security</td><td>4</td><td>5</td><td>4</td></tr><tr><td>Hardware and software installation</td><td>4</td><td>5</td><td>3</td></tr><tr><td>Software: ATM, DBMS, internet banking</td><td>3</td><td>5</td><td>4</td></tr><tr><td>Regulatory compliance</td><td>3</td><td>4</td><td>4</td></tr></table>
+(a) Using FMEA, calculate the risk value of each and rank them. (b) Suggest a response for the top risk and name the four risk response strategies.</div>
+<h3>Write this</h3><div class="ans"><p><b>FMEA</b> (Failure Mode and Effects Analysis) gives each risk three scores and multiplies them:</p>
+<p class="formula">Risk value = Likelihood × Impact × Detection difficulty</p>
+<p>Each score is 1 to 5, so the maximum is 125. A risk that is <b>hard to detect gets a high score</b>.</p>
+<div class="tw"><table class="grid"><tr><th>Risk</th><th>L</th><th>I</th><th>D</th><th>Working</th><th>Value</th><th>Rank</th></tr><tr><td>Information security</td><td>4</td><td>5</td><td>4</td><td>4 × 5 × 4</td><td><b>80</b></td><td>1</td></tr><tr><td>Hardware and software installation</td><td>4</td><td>5</td><td>3</td><td>4 × 5 × 3</td><td><b>60</b></td><td>2</td></tr><tr><td>Software: ATM, DBMS, internet banking</td><td>3</td><td>5</td><td>4</td><td>3 × 5 × 4</td><td><b>60</b></td><td>3</td></tr><tr><td>Regulatory compliance</td><td>3</td><td>4</td><td>4</td><td>3 × 4 × 4</td><td><b>48</b></td><td>4</td></tr></table></div>
+<p>The two risks at 60 are tied. I rank installation above software because its likelihood is higher (4 against 3).</p>
+<p><b>(b)</b> Information security (80) is treated first. Response: <b>mitigate</b>. Reduce likelihood with access control, multi-factor login and encryption; reduce impact with tested backups and an incident response plan. Part of the financial loss can be <b>transferred</b> through cyber insurance.</p>
+<p><b>Four strategies:</b> <b>Mitigate</b> (reduce likelihood or impact), <b>Avoid</b> (change the plan to remove the risk), <b>Transfer</b> (shift the financial burden, for example insurance or outsourcing), <b>Retain</b> (accept it knowingly because control costs more than the loss).</p></div>
+<h3>Draw this</h3><div class="draw"><div class="chain "><span class="pr"><span class="bx">List the risks</span></span><span class="pr"><span class="ar">→</span><span class="bx">Score L, I, D (1–5)</span></span><span class="pr"><span class="ar">→</span><span class="bx">Multiply</span></span><span class="pr"><span class="ar">→</span><span class="bx">Rank high to low</span></span><span class="pr"><span class="ar">→</span><span class="bx hi">Choose a response</span></span><span class="pr"><span class="ar">→</span><span class="bx">Record in risk register and monitor</span></span></div></div>
+<h3>Terms you must use</h3><div class="terms"><span>FMEA</span><span>likelihood</span><span>impact</span><span>detection difficulty</span><span>risk value</span><span>prioritise</span><span>mitigate · avoid · transfer · retain</span><span>contingency plan</span><span>risk register</span></div>
+<p class="tip">Always show the working column. If two values tie, say which you rank higher and why.</p></section><section class="card q15" id="q3"><div class="qh"><div class="no">3</div><div><h2>OSI model and encapsulation <span class="must">MUST STUDY</span></h2><div class="meta">Prof. Darryl · Unit 1 · CO1</div></div></div>
+<p class="why"><b>Why it ranks here:</b> First item on his focus list ("OSI layers and IP addresses") and the largest deck in the course.</p>
+<h3>Question</h3><div class="qbox">Explain the seven layers of the OSI model, giving the function, the data unit and one protocol or device for each layer. Show with a diagram how data is encapsulated as it moves down the layers.</div>
+<h3>Write this</h3><div class="ans"><p>The <b>OSI (Open Systems Interconnection) model</b> divides network communication into seven layers. Each layer does one job and serves the layer above it.</p>
+<div class="tw"><table class="grid"><tr><th>#</th><th>Layer</th><th>Function</th><th>Data unit</th><th>Example</th></tr>
+<tr><td>7</td><td>Application</td><td>Network services for the user's programs</td><td>Data</td><td>HTTP, FTP, SMTP, DNS</td></tr>
+<tr><td>6</td><td>Presentation</td><td>Translation, compression, encryption</td><td>Data</td><td>ASCII, JPEG, SSL/TLS</td></tr>
+<tr><td>5</td><td>Session</td><td>Set up, manage and end sessions; checkpoints</td><td>Data</td><td>NetBIOS, RPC</td></tr>
+<tr><td>4</td><td>Transport</td><td>Process-to-process delivery using <b>port numbers</b>; flow and error control</td><td><b>Segment</b></td><td>TCP, UDP</td></tr>
+<tr><td>3</td><td>Network</td><td>Logical addressing (<b>IP</b>) and routing between networks</td><td><b>Packet</b></td><td>IP, router</td></tr>
+<tr><td>2</td><td>Data link</td><td>Hop-to-hop delivery using <b>MAC addresses</b>; framing; error detection</td><td><b>Frame</b></td><td>Ethernet, switch, NIC</td></tr>
+<tr><td>1</td><td>Physical</td><td>Sends raw bits as signals over the medium</td><td><b>Bits</b></td><td>Cable, hub, repeater</td></tr></table></div>
+<p><b>Encapsulation:</b> at the sender each layer adds its own header to the data from the layer above. At the receiver each layer removes its header in reverse order (<b>de-encapsulation</b>).</p></div>
+<h3>Draw this</h3><div class="draw"><div class="chain "><span class="pr"><span class="bx">Data<br><small>layers 7–5</small></span></span><span class="pr"><span class="ar">→</span><span class="bx">Segment<br><small>+ port numbers</small></span></span><span class="pr"><span class="ar">→</span><span class="bx">Packet<br><small>+ IP addresses</small></span></span><span class="pr"><span class="ar">→</span><span class="bx">Frame<br><small>+ MAC addresses, trailer</small></span></span><span class="pr"><span class="ar">→</span><span class="bx hi">Bits<br><small>on the wire</small></span></span></div><p class="mn">Memory line, top to bottom: <b>A</b>ll <b>P</b>eople <b>S</b>eem <b>T</b>o <b>N</b>eed <b>D</b>ata <b>P</b>rocessing</p></div>
+<h3>Terms you must use</h3><div class="terms"><span>encapsulation / de-encapsulation</span><span>segment · packet · frame · bits</span><span>port number (layer 4)</span><span>IP address (layer 3)</span><span>MAC address (layer 2)</span><span>router = layer 3, switch = layer 2, hub = layer 1</span><span>TCP and UDP</span></div>
+<p class="tip">His slides place SSL/TLS at the presentation layer, so write it there.</p></section><section class="card q15" id="q4"><div class="qh"><div class="no">4</div><div><h2>CIA triad and the McCumber cube <span class="must">MUST STUDY</span></h2><div class="meta">Prof. Keerthana · Unit 2 · CO2</div></div></div>
+<p class="why"><b>Why it ranks here:</b> The security model in her deck, and her lab is the McCumber cube applied to a marks portal.</p>
+<h3>Question</h3><div class="qbox">Explain the CIA triad. Draw the McCumber cube and use it to analyse this situation: <i>in a college marks portal, a logged-in student is able to view the marks of all students.</i></div>
+<h3>Write this</h3><div class="ans"><p><b>CIA triad</b>, the three goals of security:</p>
+<ul><li><b>Confidentiality:</b> only authorised people can see the data. Protected by encryption and access control.</li>
+<li><b>Integrity:</b> data is correct and is not changed without permission. Protected by hashing, validation and digital signatures.</li>
+<li><b>Availability:</b> the system works when it is needed. Protected by backups, redundancy and DDoS protection.</li></ul>
+<p><b>McCumber cube:</b> a model with three dimensions of three items each, giving 3 × 3 × 3 = <b>27 cells</b>. It makes us check every goal, in every information state, with every kind of countermeasure.</p>
+<p><b>Analysis of the case</b></p>
+<div class="tw"><table class="grid"><tr><th>Goal broken</th><td><b>Confidentiality</b></td></tr>
+<tr><th>Information state</th><td><b>Storage</b> (stored marks being retrieved and displayed)</td></tr>
+<tr><th>Cause</th><td>Authentication worked (the student logged in) but <b>authorisation</b> failed (no check on whose record it is)</td></tr>
+<tr><th>Technology</th><td>Server-side role checks; show each student only their own record</td></tr>
+<tr><th>Policy</th><td>Students may access only their own results; only faculty may edit</td></tr>
+<tr><th>People</th><td>Train faculty to protect credentials and not share result screens</td></tr></table></div></div>
+<h3>Draw this</h3><div class="draw"><div class="cube"><div><h5>Goals</h5><span>Confidentiality</span><span>Integrity</span><span>Availability</span></div><div class="x">×</div><div><h5>Information states</h5><span>Transmission</span><span>Storage</span><span>Processing</span></div><div class="x">×</div><div><h5>Countermeasures</h5><span>Technology</span><span>Policy and practice</span><span>People</span></div></div>
+<p class="mn">Draw a cube and label its three visible faces with these three lists.</p></div>
+<h3>Terms you must use</h3><div class="terms"><span>confidentiality · integrity · availability</span><span>information states: transmission, storage, processing</span><span>countermeasures: technology, policy, people</span><span>27 cells</span><span>authentication vs authorisation</span></div>
+<p class="tip">For any other scenario use the same five lines: goal, state, technology, policy, people.</p></section><section class="card q15" id="q5"><div class="qh"><div class="no">5</div><div><h2>Phases of ethical hacking <span class="must">MUST STUDY</span></h2><div class="meta">Prof. Samarendranath · Unit 4 · CO2</div></div></div>
+<p class="why"><b>Why it ranks here:</b> The backbone of all his decks; every other topic of his is one of these phases.</p>
+<h3>Question</h3><div class="qbox">What is ethical hacking? Explain the phases of ethical hacking with a diagram. How does an ethical hacker differ from a malicious hacker?</div>
+<h3>Write this</h3><div class="ans"><p><b>Ethical hacking</b> is finding the weaknesses of a system by using the methods of an attacker, but with the <b>written permission</b> of the owner and within an agreed scope, so that the weaknesses can be fixed. It is also called penetration testing.</p>
+<div class="tw"><table class="grid"><tr><th>Phase</th><th>What happens</th><th>Tools</th></tr>
+<tr><td>1 Reconnaissance</td><td>Gather information about the target. <b>Passive</b>: website, WHOIS, social media. <b>Active</b>: ping, port scan.</td><td>Nmap, Maltego, Google dorks</td></tr>
+<tr><td>2 Scanning</td><td>Probe for live hosts, open ports and vulnerabilities</td><td>Nmap, Nessus</td></tr>
+<tr><td>3 Gaining access</td><td>Exploit a vulnerability to enter the system</td><td>Metasploit</td></tr>
+<tr><td>4 Maintaining access</td><td>Install a backdoor to return later</td><td>Metasploit</td></tr>
+<tr><td>5 Clearing tracks</td><td>Delete logs. A criminal does this; an ethical hacker does not hide.</td><td>–</td></tr>
+<tr><td>6 Reporting</td><td>Document findings, evidence and recommended fixes</td><td>–</td></tr></table></div>
+<p><b>Difference:</b> a <b>white hat</b> (ethical hacker) has permission, stays in scope and reports everything. A <b>black hat</b> has no permission and aims to steal or harm. A <b>grey hat</b> has no bad intent but also no permission, so it is still illegal.</p></div>
+<h3>Draw this</h3><div class="draw"><div class="chain "><span class="pr"><span class="bx">1 Reconnaissance</span></span><span class="pr"><span class="ar">→</span><span class="bx">2 Scanning</span></span><span class="pr"><span class="ar">→</span><span class="bx">3 Gaining access</span></span><span class="pr"><span class="ar">→</span><span class="bx">4 Maintaining access</span></span><span class="pr"><span class="ar">→</span><span class="bx">5 Clearing tracks</span></span><span class="pr"><span class="ar">→</span><span class="bx hi">6 Reporting</span></span></div></div>
+<h3>Terms you must use</h3><div class="terms"><span>written permission / authorisation</span><span>scope</span><span>reconnaissance (passive and active)</span><span>footprinting</span><span>scanning</span><span>exploit</span><span>backdoor</span><span>reporting</span><span>white, black and grey hat</span><span>penetration testing</span></div>
+<p class="tip">The one difference that earns the mark is permission. Say it in the first line.</p></section><section class="card q15" id="q6"><div class="qh"><div class="no">6</div><div><h2>BCP, DRP, RTO and RPO</h2><div class="meta">Prof. Gurudutt · Unit 5 · CO3</div></div></div>
+<p class="why"><b>Why it ranks here:</b> A large part of Sessions 1–3 and his second numerical type.</p>
+<h3>Question</h3><div class="qbox">Distinguish between BCP and DRP. Define RTO and RPO. A company backs up its database every night at <b>12 midnight</b>. The server crashes at <b>4 pm</b> and is restored at <b>7 pm</b>. Targets: RTO = 4 hours, RPO = 1 hour. Were the targets met? Suggest improvements.</div>
+<h3>Write this</h3><div class="ans"><div class="tw"><table class="grid"><tr><th></th><th>BCP (Business Continuity Plan)</th><th>DRP (Disaster Recovery Plan)</th></tr>
+<tr><th>Purpose</th><td>Keep the business functions running during and after a disruption</td><td>Restore IT systems, applications and data</td></tr>
+<tr><th>Level</th><td>Whole business; owned by senior management</td><td>The IT part of the BCP; owned by IT</td></tr></table></div>
+<p><b>RTO (Recovery Time Objective):</b> the maximum permissible outage time. "How long can we be down?" Measured <b>forward</b> from the disaster.</p>
+<p><b>RPO (Recovery Point Objective):</b> the furthest point to which data loss is permitted. "How much data can we lose?" Measured <b>backward</b> from the disaster to the last backup.</p>
+<div class="tw"><table class="steps">
+<tr><td>Downtime</td><td>4 pm to 7 pm = <b>3 hours</b>. 3 ≤ 4, so the <b>RTO is met</b>.</td></tr>
+<tr><td>Data lost</td><td>12 midnight to 4 pm = <b>16 hours</b>. 16 &gt; 1, so the <b>RPO is missed</b> by 15 hours.</td></tr>
+<tr><td>Improve</td><td>RPO: copy data at least every hour using replication, mirroring or remote journaling. RTO: a hot site or clustering gives faster recovery.</td></tr></table></div></div>
+<h3>Draw this</h3><div class="draw"><div class="tl"><div class="pt"><b>12 am</b><small>last backup</small></div><div class="sp rpo">data lost = 16 h<br><small>compare with RPO</small></div><div class="pt bad"><b>4 pm</b><small>crash</small></div><div class="sp rto">downtime = 3 h<br><small>compare with RTO</small></div><div class="pt"><b>7 pm</b><small>restored</small></div></div></div>
+<h3>Terms you must use</h3><div class="terms"><span>business impact analysis (BIA)</span><span>RTO = maximum permissible outage</span><span>RPO = permitted data loss</span><span>backup frequency</span><span>replication / mirroring</span><span>hot site · cold site · mirrored site</span><span>clustering</span><span>tested and rehearsed plan</span></div>
+<p class="tip">RPO looks back to the last backup; RTO looks forward to recovery. Draw the timeline first and the answer follows.</p></section><section class="card q15" id="q7"><div class="qh"><div class="no">7</div><div><h2>Passive and active attacks: case analysis</h2><div class="meta">Prof. Keerthana · Unit 2 · CO2</div></div></div>
+<p class="why"><b>Why it ranks here:</b> Her deck has ten cases, each asked under the same four headings. A case question is the natural exam form.</p>
+<h3>Question</h3><div class="qbox">Differentiate between passive and active attacks. For each case give the name of the attack, its type, the security goal attacked and one prevention:<br>(a) An employee gets a "password expired" email and types credentials into micros0ft-secure-update.com.<br>(b) An enrolment website receives millions of junk requests from thousands of IP addresses and stops responding.<br>(c) All files are renamed .locked and a note demands 2 Bitcoin.<br>(d) An intruder silently copies unencrypted HR mail from the network for three weeks.</div>
+<h3>Write this</h3><div class="ans"><div class="tw"><table class="grid"><tr><th></th><th>Passive attack</th><th>Active attack</th></tr>
+<tr><th>Attacker</th><td>Only observes or copies; nothing is changed</td><td>Changes data, disrupts a service or tricks a person</td></tr>
+<tr><th>Goal hit</th><td>Confidentiality</td><td>Integrity and availability</td></tr>
+<tr><th>Detection</th><td>Hard to detect, so <b>prevent</b> (encrypt)</td><td>Easier to detect, so <b>detect and respond</b></td></tr>
+<tr><th>Examples</th><td>Eavesdropping, sniffing, shoulder surfing</td><td>Phishing, DDoS, ransomware, SQL injection</td></tr></table></div>
+<div class="tw"><table class="grid"><tr><th>Case</th><th>Name</th><th>Type</th><th>Attack on</th><th>Prevention</th></tr>
+<tr><td>(a)</td><td><b>Phishing</b></td><td>Active</td><td>Confidentiality</td><td>Check the URL, awareness training, multi-factor authentication</td></tr>
+<tr><td>(b)</td><td><b>DDoS</b> (distributed denial of service)</td><td>Active</td><td>Availability</td><td>DDoS protection service, rate limiting, spare capacity</td></tr>
+<tr><td>(c)</td><td><b>Ransomware</b></td><td>Active</td><td>Availability (also integrity)</td><td>Offline backups, patching, anti-malware</td></tr>
+<tr><td>(d)</td><td><b>Sniffing</b> (eavesdropping)</td><td>Passive</td><td>Confidentiality</td><td>Encrypt traffic, monitor the network</td></tr></table></div></div>
+<h3>Draw this</h3><div class="draw"><div class="dec"><div class="bx q">Did the attacker change or disrupt anything?</div><div class="br"><div><span class="lab">No</span><div class="bx">Passive</div><div class="dn">↓</div><div class="bx">Hits confidentiality</div><div class="dn">↓</div><div class="bx hi">Prevent: encrypt</div></div><div><span class="lab">Yes</span><div class="bx">Active</div><div class="dn">↓</div><div class="bx">Hits integrity or availability</div><div class="dn">↓</div><div class="bx hi">Detect and respond</div></div></div></div></div>
+<h3>Terms you must use</h3><div class="terms"><span>passive / active</span><span>confidentiality · integrity · availability</span><span>phishing</span><span>DDoS</span><span>ransomware</span><span>sniffing / eavesdropping</span><span>multi-factor authentication</span><span>encryption</span><span>backups</span></div>
+<p class="tip">Other cases from her deck: tailgating (active, physical access), shoulder surfing (passive), SQL injection (active), logic bomb by an insider (active, integrity and availability).</p></section><section class="card q15" id="q8"><div class="qh"><div class="no">8</div><div><h2>Ciphers and cryptography basics</h2><div class="meta">Prof. Keerthana · Unit 2 · CO2</div></div></div>
+<p class="why"><b>Why it ranks here:</b> Her Day 1 checklist lists shift cipher, ROT13, columnar and columnar with keyword. Easy numerical marks.</p>
+<h3>Question</h3><div class="qbox">(a) Encrypt <b>ATTACK</b> using a shift cipher with key 3. (b) Encrypt <b>HELLO</b> using ROT13. (c) Encrypt <b>WE ARE DISCOVERED</b> using a columnar cipher with 5 columns, and again with the keyword <b>ZEBRA</b>. (d) Distinguish symmetric from asymmetric encryption, and encryption from hashing.</div>
+<h3>Write this</h3><div class="ans"><p><b>(a) Shift cipher, key 3:</b> move each letter 3 places forward. A→D, T→W, T→W, A→D, C→F, K→N. <b>Ciphertext = DWWDFN</b></p>
+<p><b>(b) ROT13:</b> a shift of 13. H→U, E→R, L→Y, L→Y, O→B. <b>Ciphertext = URYYB</b>. Applying ROT13 again gives HELLO back, because 13 + 13 = 26.</p>
+<p><b>(c) Columnar cipher:</b> write the message in rows of 5, then read down the columns.</p>
+<div class="tw"><table class="grid ctab"><tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>W</td><td>E</td><td>A</td><td>R</td><td>E</td></tr><tr><td>D</td><td>I</td><td>S</td><td>C</td><td>O</td></tr><tr><td>V</td><td>E</td><td>R</td><td>E</td><td>D</td></tr></table></div>
+<p>Columns 1 to 5: <b>WDV EIE ASR RCE EOD</b></p>
+<p>With keyword ZEBRA (Z E B R A over columns 1–5), read the columns in alphabetical order of the keyword: A (col 5), B (col 3), E (col 2), R (col 4), Z (col 1). <b>Ciphertext = EOD ASR EIE RCE WDV</b></p>
+<p><b>(d)</b> <b>Symmetric:</b> the same key encrypts and decrypts; fast; the problem is sharing the key (shift, ROT13, columnar). <b>Asymmetric:</b> a key pair; the public key encrypts and the private key decrypts; slower.<br><b>Encryption</b> is reversible with the key and gives confidentiality. <b>Hashing</b> is one-way, produces a fixed-length <b>message digest</b> and checks integrity.</p></div>
+<h3>Draw this</h3><div class="draw"><div class="chain "><span class="pr"><span class="bx">Plaintext</span></span><span class="pr"><span class="ar">→</span><span class="bx">Encryption algorithm<br><small>+ key</small></span></span><span class="pr"><span class="ar">→</span><span class="bx hi">Ciphertext<br><small>interceptor sees only this</small></span></span><span class="pr"><span class="ar">→</span><span class="bx">Decryption algorithm<br><small>+ key</small></span></span><span class="pr"><span class="ar">→</span><span class="bx">Plaintext</span></span></div></div>
+<h3>Terms you must use</h3><div class="terms"><span>plaintext</span><span>ciphertext</span><span>key</span><span>substitution (letters change)</span><span>transposition (letters move)</span><span>symmetric = same key</span><span>asymmetric = public and private key</span><span>hashing is one-way</span><span>message digest</span></div>
+<p class="tip">If the last row of a columnar grid is short, fill it with X.</p></section><section class="card q15" id="q9"><div class="qh"><div class="no">9</div><div><h2>Sniffing and ARP poisoning</h2><div class="meta">Prof. Samarendranath · Unit 4 · CO2</div></div></div>
+<p class="why"><b>Why it ranks here:</b> Covered in his information-gathering deck, and it links his unit to the networking unit (ARP, MAC, switch).</p>
+<h3>Question</h3><div class="qbox">What is sniffing? Differentiate between passive and active sniffing. Explain with a diagram how ARP poisoning leads to a man-in-the-middle attack, and give four defences.</div>
+<h3>Write this</h3><div class="ans"><p><b>Sniffing</b> is capturing and reading the packets that pass through a network, like wiretapping. The sniffer puts the network card in <b>promiscuous mode</b> so that it accepts all traffic, not only its own.</p>
+<div class="tw"><table class="grid"><tr><th></th><th>Passive sniffing</th><th>Active sniffing</th></tr>
+<tr><th>Where</th><td>On a <b>hub</b>, which sends every packet to every port</td><td>On a <b>switch</b>, which sends each frame only to the right port</td></tr>
+<tr><th>How</th><td>Only listens</td><td>Injects traffic: MAC flooding, ARP poisoning, DNS poisoning</td></tr></table></div>
+<p><b>ARP poisoning.</b> ARP maps an IP address to a MAC address and accepts any reply without checking who sent it.</p>
+<ol><li>The attacker sends a forged ARP reply to the victim: "the gateway's IP is at <i>my</i> MAC".</li>
+<li>The attacker sends another to the gateway: "the victim's IP is at <i>my</i> MAC".</li>
+<li>Both update their ARP caches with the attacker's MAC address.</li>
+<li>All traffic between them now passes through the attacker, who can read or change it and forward it. This is a <b>man-in-the-middle (MITM)</b> attack on confidentiality and integrity.</li></ol>
+<p><b>Defences:</b> (1) encrypt traffic with HTTPS, SSH or a VPN; (2) use switches with port security; (3) static ARP entries for the gateway; (4) replace Telnet and FTP with SSH and SFTP.</p></div>
+<h3>Draw this</h3><div class="draw"><div class="mitm"><div class="bx">Victim PC</div><div class="lk">⇄<small>forged ARP reply:<br>"gateway is at my MAC"</small></div><div class="bx hi">Attacker<br><small>reads, alters, forwards</small></div><div class="lk">⇄<small>forged ARP reply:<br>"victim is at my MAC"</small></div><div class="bx">Gateway (router)</div></div></div>
+<h3>Terms you must use</h3><div class="terms"><span>promiscuous mode</span><span>hub vs switch</span><span>MAC flooding</span><span>ARP has no authentication</span><span>ARP cache</span><span>forged ARP reply</span><span>man-in-the-middle</span><span>clear-text protocols (HTTP, FTP, Telnet)</span><span>encryption</span></div>
+</section><section class="card q15" id="q10"><div class="qh"><div class="no">10</div><div><h2>Risk management process and responses</h2><div class="meta">Prof. Gurudutt · Unit 5 · CO3</div></div></div>
+<p class="why"><b>Why it ranks here:</b> The theory half of his risk sessions; pairs with the FMEA numerical.</p>
+<h3>Question</h3><div class="qbox">Explain the risk management process with a diagram. Describe the four risk response strategies with an example of each.</div>
+<h3>Write this</h3><div class="ans"><p><b>Risk</b> is the chance that an uncertain event will happen and affect the organisation's objectives. <b>Risk management</b> is a proactive attempt to recognise and manage such events.</p>
+<p><b>Four steps:</b></p>
+<ol><li><b>Risk identification:</b> list what could go wrong (brainstorming, checklists, past data).</li>
+<li><b>Risk assessment:</b> judge likelihood, impact and detectability (risk matrix, FMEA).</li>
+<li><b>Risk response development:</b> choose a strategy for each risk and prepare contingency plans.</li>
+<li><b>Risk response control:</b> carry out the plan, monitor, and watch for new risks (risk register).</li></ol>
+<p><b>ISO 31000</b> gives the same idea as: establish the context → identify → analyse → evaluate → treat, with <b>communication and consultation</b> and <b>monitoring and review</b> running beside every step.</p>
+<div class="tw"><table class="grid"><tr><th>Strategy</th><th>Meaning</th><th>Example</th></tr>
+<tr><td><b>Mitigate</b></td><td>Reduce the likelihood or the impact</td><td>Multi-factor login; tested backups</td></tr>
+<tr><td><b>Avoid</b></td><td>Change the plan so the risk disappears</td><td>Drop a risky feature</td></tr>
+<tr><td><b>Transfer</b></td><td>Shift the financial burden to another party</td><td>Cyber insurance; outsourcing contract</td></tr>
+<tr><td><b>Retain</b></td><td>Accept it knowingly</td><td>A small risk where the control costs more than the loss</td></tr></table></div>
+<p>A <b>contingency plan</b> is the prepared "plan B" used only if the risk actually happens.</p></div>
+<h3>Draw this</h3><div class="draw"><div class="chain "><span class="pr"><span class="bx">Establish context</span></span><span class="pr"><span class="ar">→</span><span class="bx">Identify</span></span><span class="pr"><span class="ar">→</span><span class="bx">Analyse</span></span><span class="pr"><span class="ar">→</span><span class="bx">Evaluate</span></span><span class="pr"><span class="ar">→</span><span class="bx hi">Treat</span></span></div><div class="side">Communication and consultation · Monitoring and review <small>(beside every step)</small></div></div>
+<h3>Terms you must use</h3><div class="terms"><span>risk identification</span><span>risk assessment = identify + analyse + evaluate</span><span>risk treatment</span><span>monitoring and review</span><span>communication and consultation</span><span>risk register</span><span>contingency plan</span><span>mitigate · avoid · transfer · retain</span></div>
+<p class="tip">Transfer moves the money, not the responsibility. One line like this shows understanding.</p></section><section class="card q15" id="q11"><div class="qh"><div class="no">11</div><div><h2>IP and MAC addresses, switch and router</h2><div class="meta">Prof. Darryl · Unit 1 · CO1</div></div></div>
+<p class="why"><b>Why it ranks here:</b> The rest of his focus list: "area networks, routers, switches, protocols" and "MAC addresses".</p>
+<h3>Question</h3><div class="qbox">(a) Differentiate between an IP address and a MAC address. (b) Differentiate between a hub, a switch and a router. (c) Explain how a PC that has just joined a LAN gets an address and reaches www.example.com, naming the role of DHCP, DNS and ARP.</div>
+<h3>Write this</h3><div class="ans"><div class="tw"><table class="grid"><tr><th></th><th>IP address</th><th>MAC address</th></tr>
+<tr><th>Type</th><td>Logical address</td><td>Physical address, burned into the network card</td></tr>
+<tr><th>Size</th><td>32 bits (IPv4), dotted decimal, e.g. 192.168.1.10</td><td>48 bits, 12 hexadecimal digits, e.g. 00:1A:2B:3C:4D:5E</td></tr>
+<tr><th>OSI layer</th><td>Layer 3 (network)</td><td>Layer 2 (data link)</td></tr>
+<tr><th>Used for</th><td>Delivery <b>between</b> networks (routing)</td><td>Delivery <b>inside</b> the local network</td></tr></table></div>
+<div class="tw"><table class="grid"><tr><th>Device</th><th>Layer</th><th>What it does</th></tr>
+<tr><td>Hub</td><td>1</td><td>Repeats every signal to all ports</td></tr>
+<tr><td>Switch</td><td>2</td><td>Sends each frame only to the correct port, using MAC addresses</td></tr>
+<tr><td>Router</td><td>3</td><td>Connects different networks; forwards packets using IP addresses</td></tr></table></div>
+<p><b>(c)</b></p><ol><li><b>DHCP</b> gives the PC an IP address, subnet mask, default gateway and DNS server.</li>
+<li><b>DNS</b> converts www.example.com into an IP address.</li>
+<li>The destination is not in the PC's own subnet, so the packet must go to the <b>default gateway</b> (the router).</li>
+<li><b>ARP</b> finds the MAC address of the gateway from its IP address.</li>
+<li>The frame goes through the <b>switch</b> to the <b>router</b>, which forwards the packet towards the destination network.</li></ol></div>
+<h3>Draw this</h3><div class="draw"><div class="chain "><span class="pr"><span class="bx">DHCP<br><small>get an IP address</small></span></span><span class="pr"><span class="ar">→</span><span class="bx">DNS<br><small>name → IP</small></span></span><span class="pr"><span class="ar">→</span><span class="bx">Same subnet?<br><small>no → gateway</small></span></span><span class="pr"><span class="ar">→</span><span class="bx">ARP<br><small>IP → MAC</small></span></span><span class="pr"><span class="ar">→</span><span class="bx">Switch<br><small>frame, by MAC</small></span></span><span class="pr"><span class="ar">→</span><span class="bx hi">Router<br><small>packet, by IP</small></span></span></div><p class="mn">Area networks by size: PAN (a few metres) → LAN (building) → CAN (campus) → MAN (city) → WAN (countries)</p></div>
+<h3>Terms you must use</h3><div class="terms"><span>logical vs physical address</span><span>32 bits vs 48 bits</span><span>layer 3 vs layer 2</span><span>DHCP</span><span>DNS</span><span>ARP</span><span>default gateway</span><span>frame vs packet</span><span>LAN · MAN · WAN</span></div>
+</section><section class="card q15" id="q12"><div class="qh"><div class="no">12</div><div><h2>Social engineering</h2><div class="meta">Prof. Samarendranath · Unit 4 · CO2</div></div></div>
+<p class="why"><b>Why it ranks here:</b> A full deck topic and the easiest of his questions to write from everyday examples.</p>
+<h3>Question</h3><div class="qbox">What is social engineering? Explain its attack cycle and any five types of social engineering attack. How can an organisation defend against it?</div>
+<h3>Write this</h3><div class="ans"><p><b>Social engineering</b> is tricking people, not machines, into giving away information or access. It relies on human error and on trust, fear, curiosity and urgency.</p>
+<p><b>Attack cycle:</b> (1) <b>Prepare</b>: gather background on the victim. (2) <b>Infiltrate</b>: make contact and build trust. (3) <b>Exploit</b>: get the victim to reveal a password or click a link. (4) <b>Disengage</b>: leave without a trace.</p>
+<div class="tw"><table class="grid"><tr><th>Type</th><th>What it is</th></tr>
+<tr><td><b>Phishing</b></td><td>A fake email or website that steals credentials. Spear phishing targets one person; whaling targets senior executives; vishing uses calls; smishing uses SMS.</td></tr>
+<tr><td><b>Baiting</b></td><td>Tempting the victim, e.g. an infected USB drive left in a car park</td></tr>
+<tr><td><b>Pretexting</b></td><td>A made-up story or identity ("I am from IT, tell me your password")</td></tr>
+<tr><td><b>Tailgating</b></td><td>Following an authorised person through a secure door</td></tr>
+<tr><td><b>Quid pro quo</b></td><td>Offering a favour in exchange for information</td></tr></table></div>
+<p><b>Defences:</b> awareness training and phishing simulations; verify requests through a second, known channel; multi-factor authentication; least privilege; easy no-blame reporting.</p></div>
+<h3>Draw this</h3><div class="draw"><div class="chain "><span class="pr"><span class="bx">Prepare</span></span><span class="pr"><span class="ar">→</span><span class="bx">Infiltrate</span></span><span class="pr"><span class="ar">→</span><span class="bx">Exploit</span></span><span class="pr"><span class="ar">→</span><span class="bx hi">Disengage</span></span></div><p class="mn">Warning signs: strong emotion, urgency, a claim of authority.</p></div>
+<h3>Terms you must use</h3><div class="terms"><span>human error</span><span>trust · fear · urgency</span><span>phishing / spear phishing / whaling</span><span>vishing · smishing</span><span>baiting</span><span>pretexting</span><span>tailgating</span><span>quid pro quo</span><span>awareness training</span><span>multi-factor authentication</span></div>
+</section><section class="card q15" id="q13"><div class="qh"><div class="no">13</div><div><h2>Vulnerability, risk assessment and exploitation</h2><div class="meta">Prof. Samarendranath · Unit 4 · CO2</div></div></div>
+<p class="why"><b>Why it ranks here:</b> His notes end with a "summary for exam purposes" built on exactly these four terms.</p>
+<h3>Question</h3><div class="qbox">Differentiate between a vulnerability, a threat and a risk. Explain how an organisation moves from vulnerability assessment to risk assessment to exploitation, and the manager's role at each stage.</div>
+<h3>Write this</h3><div class="ans"><p><b>Vulnerability:</b> a weakness that could be exploited (an unpatched server). <b>Threat:</b> something that could exploit it (an attacker). <b>Risk:</b> the likelihood of that happening × its impact.</p>
+<div class="tw"><table class="grid"><tr><th>Stage</th><th>What it is</th><th>Owner</th></tr>
+<tr><td><b>Vulnerability assessment</b></td><td>Systematically find and score weaknesses, using scanners such as Nessus. It tells you what is wrong, not what to do.</td><td>Security team / CISO</td></tr>
+<tr><td><b>Risk assessment</b></td><td>Rate each finding by likelihood × impact and rank it critical, high, medium or low. Decides where money goes.</td><td>Management</td></tr>
+<tr><td><b>Exploitation</b></td><td>An authorised, controlled test that proves the weakness can really be used</td><td>Authorised testers, CISO oversight</td></tr>
+<tr><td><b>Remediation</b></td><td>Patch or reconfigure, then retest. Anything exploited in the test is fixed first.</td><td>IT, tracked by management</td></tr></table></div>
+<p><b>Before exploitation the manager ensures:</b> signed Rules of Engagement (what is in scope), an emergency "stop testing" procedure, and sign-off from HR and legal if staff will be tested by social engineering.</p></div>
+<h3>Draw this</h3><div class="draw"><div class="chain "><span class="pr"><span class="bx">Vulnerability assessment<br><small>what is wrong?</small></span></span><span class="pr"><span class="ar">→</span><span class="bx">Risk assessment<br><small>what matters?</small></span></span><span class="pr"><span class="ar">→</span><span class="bx">Exploitation<br><small>can it be used?</small></span></span><span class="pr"><span class="ar">→</span><span class="bx hi">Remediate and retest</span></span></div><table class="grid mini mx"><tr><th>Likelihood ↓ / Impact →</th><th>Low</th><th>Medium</th><th>High</th></tr><tr><th>High</th><td>Medium</td><td>High</td><td><b>Critical</b></td></tr><tr><th>Medium</th><td>Low</td><td>Medium</td><td>High</td></tr><tr><th>Low</th><td>Low</td><td>Low</td><td>Medium</td></tr></table></div>
+<h3>Terms you must use</h3><div class="terms"><span>vulnerability · threat · risk</span><span>risk = likelihood × impact</span><span>vulnerability assessment</span><span>risk matrix</span><span>exploitation</span><span>Rules of Engagement</span><span>scope</span><span>remediation</span><span>CISO</span></div>
+</section><section class="card q15" id="q14"><div class="qh"><div class="no">14</div><div><h2>IT Act and data protection law</h2><div class="meta">Prof. Gurudutt · Unit 5 · CO3</div></div></div>
+<p class="why"><b>Why it ranks here:</b> About 25 slides of Sessions 1–3 are on the IT Act, DPDPA and GDPR. Usually asked as a short note or a comparison.</p>
+<h3>Question</h3><div class="qbox">(a) Explain Sections 43, 43A and 66 of the Information Technology Act 2000. (b) Compare India's DPDPA 2023 with the EU's GDPR on any five points.</div>
+<h3>Write this</h3><div class="ans"><ul><li><b>Section 43:</b> unauthorised access, downloading or copying data, introducing a virus, damaging or disrupting a computer. It is a <b>civil</b> wrong: the person pays compensation.</li>
+<li><b>Section 66:</b> the same acts done <b>dishonestly or fraudulently</b>. It is a <b>criminal</b> offence: up to 3 years in prison, a fine up to ₹5 lakh, or both.</li>
+<li><b>Section 43A:</b> a company (body corporate) that holds <b>sensitive personal data</b> and is negligent in maintaining <b>reasonable security practices</b>, causing wrongful loss or gain, must pay compensation.</li>
+<li>Also: 66C identity theft, 66D cheating by personation, 66F cyber terrorism (life imprisonment).</li></ul>
+<div class="tw"><table class="grid"><tr><th></th><th>DPDPA 2023 (India)</th><th>GDPR (EU)</th></tr>
+<tr><th>Data covered</th><td>Digital personal data only</td><td>All personal data, digital or paper</td></tr>
+<tr><th>Terms</th><td>Data principal, data fiduciary</td><td>Data subject, controller</td></tr>
+<tr><th>Basis</th><td>Consent and certain legitimate uses</td><td>Six lawful bases</td></tr>
+<tr><th>Child</th><td>Under 18; verifiable parental consent</td><td>Under 16</td></tr>
+<tr><th>Breach</th><td>Inform the Data Protection Board and each affected person</td><td>Inform the authority within 72 hours</td></tr>
+<tr><th>Penalty</th><td>Up to ₹250 crore</td><td>Up to €20 million or 4% of global turnover, whichever is higher</td></tr></table></div></div>
+<h3>Draw this</h3><div class="draw"><div class="dec"><div class="bx q">Unauthorised act on a computer. Was it done dishonestly or fraudulently?</div><div class="br"><div><span class="lab">No</span><div class="bx hi">Section 43<br><small>civil: compensation</small></div></div><div><span class="lab">Yes</span><div class="bx hi">Section 66<br><small>criminal: 3 years, ₹5 lakh</small></div></div></div></div>
+<p class="mn">Company negligent with sensitive personal data → Section 43A: compensation.</p></div>
+<h3>Terms you must use</h3><div class="terms"><span>civil vs criminal</span><span>dishonestly or fraudulently</span><span>body corporate</span><span>sensitive personal data</span><span>reasonable security practices</span><span>data principal / data fiduciary</span><span>consent</span><span>72 hours</span><span>₹250 crore</span><span>4% of turnover</span></div>
+<p class="tip">His slide says "minimum penalty ₹50 crore"; the Act sets maximums up to ₹250 crore. Write: "penalties up to ₹250 crore (the slide cites ₹50 crore)".</p></section><section class="card q15" id="q15"><div class="qh"><div class="no">15</div><div><h2>Web basics, SQL injection and IDOR</h2><div class="meta">Prof. Keerthana · Units 2–3 · CO2</div></div></div>
+<p class="why"><b>Why it ranks here:</b> Day 2 covered client, server, request and response, and two of her ten cases are web attacks.</p>
+<h3>Question</h3><div class="qbox">Explain how a client and a server communicate on the web. Explain SQL injection with an example, and IDOR. Give two preventive measures for each.</div>
+<h3>Write this</h3><div class="ans"><p><b>Web:</b> the <b>client</b> (browser) sends a <b>request</b>; the <b>server</b> processes it, often reading a database, and sends back a <b>response</b>. The client always starts.</p>
+<p><b>SQL injection:</b> the attacker types SQL code into an input field, and the application puts it into its database query without checking it.</p>
+<p>Example: typing <code>' OR 1=1; --</code> in a search box.</p>
+<ul><li><code>'</code> closes the text early.</li><li><code>OR 1=1</code> is always true, so every row matches.</li><li><code>--</code> turns the rest of the query into a comment.</li></ul>
+<p>Result: the database returns every user's details. It is an active attack on confidentiality (and can change data, so integrity too).</p>
+<p><b>Prevention:</b> parameterised queries (prepared statements); validate input; give the application a least-privilege database account.</p>
+<p><b>IDOR (Insecure Direct Object Reference):</b> the site uses a record number in the URL and does not check that the logged-in user owns that record. Changing 88432 to 88431 shows another patient's record. It is a failure of <b>authorisation</b>, not authentication.</p>
+<p><b>Prevention:</b> check on the server, on every request, that this user may see this record; use IDs that cannot be guessed.</p></div>
+<h3>Draw this</h3><div class="draw"><div class="chain "><span class="pr"><span class="bx">Client<br><small>browser</small></span></span><span class="pr"><span class="ar">→</span><span class="bx">Request</span></span><span class="pr"><span class="ar">→</span><span class="bx">Server<br><small>checks input and permission</small></span></span><span class="pr"><span class="ar">→</span><span class="bx">Database</span></span><span class="pr"><span class="ar">→</span><span class="bx hi">Response<br><small>back to client</small></span></span></div></div>
+<h3>Terms you must use</h3><div class="terms"><span>client · server · request · response</span><span>unchecked user input</span><span>always-true condition</span><span>parameterised query</span><span>input validation</span><span>least privilege</span><span>authorisation vs authentication</span><span>server-side check</span></div>
+</section></main></body></html>
