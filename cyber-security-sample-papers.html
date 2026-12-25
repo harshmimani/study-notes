@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Security sample papers</title>
+<meta name="description" content="Two full ADS 6704 Cyber Security practice papers with two questions per professor, and a 14-question subnetting drill. Each model answer sits directly under its question.">
+<style>
+:root{
+  --bg:#f3f6f4;--card:#fff;--ink:#1b2420;--muted:#5a6661;--line:#d8e1dc;
+  --g:#1c8f5a;--gdeep:#03522d;--soft:#e7f4ec;--th:#03522d;--thi:#fff;
+  --red:#b3261e;--redsoft:#fcebe9;--amber:#7a5200;--ambersoft:#fff4d9;
+  --blue:#235a9c;--bluesoft:#eaf2fb;--purp:#5d43a8;--purpsoft:#f1edfb;
+  --code:#eef2f0;--shadow:0 1px 2px rgba(0,0,0,.05),0 6px 18px rgba(0,0,0,.05);
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  --mono:Consolas,"Cascadia Mono",Menlo,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1412;--card:#161d1a;--ink:#e5ece8;--muted:#9aa8a1;--line:#2a3530;
+  --g:#44cf8e;--gdeep:#0a3323;--soft:#14291e;--th:#1d3a2c;--thi:#e5ece8;
+  --red:#f08a80;--redsoft:#331c1a;--amber:#e6b450;--ambersoft:#2b2311;
+  --blue:#86b6ee;--bluesoft:#14233a;--purp:#b7a3f0;--purpsoft:#221c36;
+  --code:#1e2824;--shadow:none;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1412;--card:#161d1a;--ink:#e5ece8;--muted:#9aa8a1;--line:#2a3530;
+  --g:#44cf8e;--gdeep:#0a3323;--soft:#14291e;--th:#1d3a2c;--thi:#e5ece8;
+  --red:#f08a80;--redsoft:#331c1a;--amber:#e6b450;--ambersoft:#2b2311;
+  --blue:#86b6ee;--bluesoft:#14233a;--purp:#b7a3f0;--purpsoft:#221c36;
+  --code:#1e2824;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.58}
+a{color:var(--g)}
+h1,h2,h3,h4{line-height:1.25;margin:0;text-wrap:balance}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+button{font:inherit}
+#top{background:var(--gdeep);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px}
+#top .brand{font-weight:700}
+#top .brand small{display:block;font-weight:400;opacity:.8;font-size:.78rem}
+#top nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+#top nav a,.tbtn{border:1px solid rgba(255,255,255,.4);color:#fff;text-decoration:none;border-radius:999px;padding:5px 12px;font-size:.86rem;font-weight:600;background:transparent;cursor:pointer}
+#top nav a.cur{background:#fff;color:#03522d;border-color:#fff}
+.tbtn{border-radius:8px;font-weight:500}
+#toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow);display:flex;gap:4px;overflow-x:auto;padding:7px 12px;scrollbar-width:thin}
+#toc a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:.84rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+#toc a:hover{background:var(--soft);color:var(--g)}
+main{max-width:980px;margin:0 auto;padding:18px 16px 90px}
+.hero{padding:8px 2px 4px}
+.hero h1{font-size:clamp(1.5rem,4.5vw,2.1rem)}
+.hero p{color:var(--muted);max-width:70ch;margin:8px 0 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stats b{display:block;font-size:1.3rem;color:var(--g);font-variant-numeric:tabular-nums}
+.stats span{font-size:.82rem;color:var(--muted)}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px clamp(14px,3.4vw,26px);margin:18px 0;scroll-margin-top:56px}
+section.card>h2{font-size:1.4rem;padding-bottom:8px;border-bottom:3px solid var(--g);margin-bottom:12px}
+h3{font-size:1.12rem;margin:22px 0 6px;color:var(--g);scroll-margin-top:56px}
+h4{font-size:1rem;margin:14px 0 4px}
+p{margin:6px 0 10px}
+ul,ol{margin:6px 0 10px;padding-left:1.25rem}
+li{margin:3px 0}
+.lead{color:var(--muted);max-width:72ch}
+.who{font-size:.8rem;color:var(--muted);margin:-6px 0 10px}
+.tw{overflow-x:auto;margin:8px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--th);color:var(--thi);font-weight:600;font-size:.86rem}
+td.n,th.n{text-align:center}
+tr.hl td{background:var(--soft);font-weight:600}
+code,.mono{font-family:var(--mono);background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre.work{font-family:var(--mono);font-size:.9rem;background:var(--code);border-radius:8px;padding:10px 12px;margin:8px 0 10px;overflow-x:auto;line-height:1.65;white-space:pre}
+.co{border-left:4px solid var(--g);background:var(--soft);border-radius:0 8px 8px 0;padding:9px 14px;margin:12px 0;font-size:.95rem}
+.co>b:first-child{display:block;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--g);margin-bottom:2px}
+.co p:last-child,.co ul:last-child,.co ol:last-child{margin-bottom:0}
+.co.trap{border-color:var(--red);background:var(--redsoft)}.co.trap>b:first-child{color:var(--red)}
+.co.tip{border-color:var(--amber);background:var(--ambersoft)}.co.tip>b:first-child{color:var(--amber)}
+.co.write{border-color:var(--blue);background:var(--bluesoft)}.co.write>b:first-child{color:var(--blue)}
+.co.add{border-color:var(--purp);background:var(--purpsoft)}.co.add>b:first-child{color:var(--purp)}
+.add-t{font-size:.7rem;font-weight:700;letter-spacing:.04em;color:var(--purp);border:1px solid var(--purp);border-radius:4px;padding:0 4px;white-space:nowrap;vertical-align:1px}
+.pill{display:inline-block;font-size:.74rem;font-weight:700;border-radius:999px;padding:1px 9px;border:1px solid var(--g);color:var(--g);background:var(--soft);white-space:nowrap}
+.pill.r{border-color:var(--red);color:var(--red);background:var(--redsoft)}
+.pill.b{border-color:var(--blue);color:var(--blue);background:var(--bluesoft)}
+.pill.a{border-color:var(--amber);color:var(--amber);background:var(--ambersoft)}
+.pill.p{border-color:var(--purp);color:var(--purp);background:var(--purpsoft)}
+.boxed{display:inline-block;border:2px solid var(--ink);padding:1px 8px;font-weight:700;border-radius:3px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 10px;font-size:.88rem}
+.flow span{border:1.5px solid var(--g);background:var(--soft);padding:4px 10px;border-radius:6px}
+.flow i{font-style:normal;color:var(--muted)}
+.flow span.d{border-style:dashed;background:transparent}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin:10px 0}
+.grid2>div{min-width:0;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.grid2 h4{margin-top:0}
+/* tree */
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{margin-left:14px;padding-left:16px;border-left:2px solid var(--line)}
+.tree li{position:relative;margin:6px 0}
+.tree ul>li::before{content:"";position:absolute;left:-16px;top:.85em;width:12px;border-top:2px solid var(--line)}
+.tree .u{display:block;border:1px solid var(--line);border-left:5px solid var(--g);border-radius:8px;padding:8px 12px;background:var(--card)}
+.tree .u b{font-size:1.02rem}
+.tree .u small{display:block;color:var(--muted)}
+.tree .root{font-weight:700;font-size:1.05rem;background:var(--gdeep);color:#fff;border-radius:8px;padding:8px 12px;display:inline-block}
+/* checklist */
+.chk{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:8px;cursor:pointer}
+.chk:hover{background:var(--soft)}
+.chk input{margin:4px 0 0;accent-color:var(--g);width:17px;height:17px;flex:none}
+.chk input:checked+span{color:var(--muted);text-decoration:line-through}
+.meter{height:10px;border-radius:6px;background:var(--code);overflow:hidden;margin:6px 0 2px}
+.meter i{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
+/* number line for subnets */
+.nl{display:flex;border:1px solid var(--ink);border-radius:6px;overflow:hidden;font-family:var(--mono);font-size:.74rem;margin:8px 0 4px}
+.nl div{padding:6px 4px;text-align:center;border-right:1px solid var(--ink);min-width:0;overflow:hidden;white-space:nowrap}
+.nl div:last-child{border-right:none}
+.nl .c1{background:#cfe9db;color:#12301f}.nl .c2{background:#cfdff3;color:#122a47}.nl .c3{background:#f6e3b4;color:#3d2c00}.nl .c4{background:#e4d8f7;color:#2b1d55}.nl .c5{background:#f6cfcb;color:#4a1511}.nl .c0{background:var(--code);color:var(--muted)}
+/* stack diagram */
+.stack{display:grid;gap:3px;max-width:520px;margin:8px 0 10px;font-size:.88rem}
+.stack div{display:grid;grid-template-columns:1.6rem 7.2rem 1fr;gap:8px;align-items:center;border:1.5px solid var(--g);border-radius:6px;padding:4px 8px;background:var(--soft)}
+.stack div b{color:var(--g)}
+.encap{font-family:var(--mono);font-size:.8rem;display:grid;gap:4px;margin:8px 0 10px;overflow-x:auto;max-width:100%;padding-bottom:2px}
+.encap div{min-width:0}
+.encap div{display:flex;gap:0}
+.encap span{border:1.5px solid var(--ink);padding:3px 8px;margin-right:-1.5px;white-space:nowrap}
+.encap span.h{background:var(--soft)}.encap em{font-style:normal;color:var(--muted);padding:3px 8px;font-family:var(--sans)}
+/* papers */
+.q{border:1px solid var(--line);border-radius:12px;margin:16px 0;overflow:hidden}
+.q>.qh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;background:var(--soft);padding:8px 14px;font-weight:700}
+.q>.qb{padding:12px 14px;border-bottom:1px dashed var(--line)}
+.q>.a{padding:12px 14px 14px;border-left:5px solid var(--g)}
+.q>.a>.al{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g);margin-bottom:4px}
+.q .mk{font-weight:700;white-space:nowrap;color:var(--muted)}
+.hideans .q>.a{display:none}
+.q .how{font-size:.88rem;color:var(--muted);border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+.parts{list-style:none;padding:0;margin:6px 0 0}
+.parts li{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;gap:4px}
+.sect{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;border-bottom:2px solid var(--ink);margin:26px 0 4px;padding-bottom:4px}
+.sect h3{margin:0;color:var(--ink)}
+.sect span{color:var(--muted);font-size:.9rem}
+@media (max-width:560px){#top nav{margin-left:0}.stack div{grid-template-columns:1.4rem 6rem 1fr}
+  .tw table:has(tr>*:nth-child(3)){min-width:480px}.tw table:has(tr>*:nth-child(5)){min-width:680px}.tw table:has(tr>*:nth-child(7)){min-width:860px}
+  pre.work{font-size:.78rem}.nl{font-size:.64rem}.nl div{padding:6px 1px}}
+@media print{#top,#toc,.noprint{display:none!important}body{background:#fff}section.card{box-shadow:none;border:none;padding:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ---- tabs, flowcharts, last look (guide) ---- */
+#bar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+#bar #toc{position:static;box-shadow:none;border-bottom:none;padding-top:0}
+#tabs{display:flex;gap:6px;padding:8px 12px 6px;overflow-x:auto}
+#tabs button{border:1.5px solid var(--g);background:transparent;color:var(--g);border-radius:999px;padding:6px 16px;font-weight:700;font-size:.92rem;cursor:pointer;white-space:nowrap}
+#tabs button[aria-selected="true"]{background:var(--g);color:var(--card)}
+.tabpane{display:none}.tabpane.on{display:block}
+body[data-page="guide"] section.card,body[data-page="guide"] .fcard{scroll-margin-top:104px}
+.fcard{border:1px solid var(--line);border-radius:12px;margin:14px 0;overflow:hidden;background:var(--card)}
+.fcard>header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--soft);padding:8px 14px;font-weight:700}
+.fcard>header .code{font-family:var(--mono);font-size:.78rem;color:var(--muted);font-weight:600}
+.fcard>.fb{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;padding:14px}
+.fc{display:flex;flex-direction:column;gap:22px;font-size:.88rem;line-height:1.35;padding-bottom:2px}
+.fc>*{position:relative}
+.fc>*:not(:last-child)::after{content:"\2193";position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);color:var(--muted);font-size:1rem;line-height:1}
+.fc .b,.fc .sp>div{border:1.6px solid var(--ink);border-radius:6px;padding:6px 10px;text-align:center;background:var(--card)}
+.fc .d{border:1.8px dashed var(--amber);border-radius:999px;padding:7px 16px;text-align:center;background:var(--ambersoft)}
+.fc .e{border:2.4px solid var(--g);border-radius:6px;padding:6px 10px;text-align:center;background:var(--soft);font-weight:600}
+.fc .sp{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.fc .sp>div{padding:6px 6px}
+.fc .lab{display:block;font-size:.74rem;font-weight:700;color:var(--amber)}
+.fc small{display:block;color:var(--muted);font-size:.84em}
+.fnotes p{margin:0 0 9px;font-size:.93rem}
+.fnotes .l{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fnotes ul{margin:0 0 9px}
+.hook{font-family:var(--mono);background:var(--code);border-radius:6px;padding:3px 8px;display:inline-block;font-size:.84rem}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:.86rem;margin:8px 0}
+.legend span{display:inline-block;padding:2px 10px}
+.legend .b{border:1.6px solid var(--ink);border-radius:6px}.legend .d{border:1.8px dashed var(--amber);border-radius:999px;background:var(--ambersoft)}.legend .e{border:2.4px solid var(--g);border-radius:6px;background:var(--soft);font-weight:600}
+.first a{display:inline-block;margin:2px 4px 2px 0;font-size:.86rem;padding:1px 9px;border:1px solid var(--line);border-radius:999px;text-decoration:none}
+.ll3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.ll3>div{min-width:0}
+.ll pre.work{font-size:.76rem;line-height:1.5}
+.ll li{font-size:.9rem}
+.ll h4{margin-top:0;color:var(--g)}
+.chain{font-size:.86rem;margin:0 0 6px;padding:5px 9px;border-left:3px solid var(--g);background:var(--soft);border-radius:0 6px 6px 0}
+.chain b{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--g)}
+@media (max-width:700px){.fcard>.fb{grid-template-columns:1fr}.fc{max-width:360px}}
+@media print{#bar{display:none!important}.tabpane{display:block!important}.fcard{break-inside:avoid}}
+#toc [data-pane]{display:contents}#toc [data-pane][hidden]{display:none}
+.fc .note{border-style:dashed;font-size:.92em}.fc>*:has(+ .note)::after{display:none}
+</style>
+</head>
+<body data-page="papers">
+<header id="top">
+  <div class="brand">Cyber Security sample papers<small>ADS 6704 · MBA AI &amp; DS · Term 5 end-term</small></div>
+  <nav aria-label="Pages"><a href="cyber-security-exam-guide.html">Guide</a><a href="cyber-security-exam-prep.html">Prep</a><a href="cyber-security-sample-papers.html" class="cur">Sample papers</a></nav>
+  <button class="tbtn" id="theme" aria-label="Switch between light and dark">Light / dark</button>
+</header>
+<div id="toc" role="navigation" aria-label="Sections"><a href="#pattern">Pattern</a><a href="#pa">Paper A</a><a href="#pb">Paper B</a><a href="#drill">Subnetting drill</a><a href="#quick">Quick-fire</a></div>
+<main>
+<div class="hero">
+  <h1>Cyber Security sample papers</h1>
+  <p>ADS 6704 · two full practice papers and a subnetting drill. Every model answer sits directly under its question, written at the length that earns full marks.</p>
+  <p class="noprint"><button class="tbtn" id="hideans" style="color:var(--ink);border-color:var(--line);background:var(--card)">Hide answers (test mode)</button></p>
+</div>
+
+<section class="card" id="pattern">
+  <h2>The pattern these papers follow</h2>
+  <ul>
+    <li><b>What is known:</b> 120 minutes, closed book, 50 marks' worth of the grade. There is no past paper and the outline gives no question pattern.</li>
+    <li><b>What your class was told:</b> each professor sets about two questions. Four professors gives eight questions.</li>
+    <li><b>Paper A</b> gives each professor about the same marks. <b>Paper B</b> gives Prof. Darryl more, because he taught 8 of the 24 sessions and gave a focus list.</li>
+    <li><b>Timing:</b> 13 to 14 minutes a question, numericals first, 10 minutes at the end to recheck arithmetic.</li>
+  </ul>
+  <div class="tw"><table>
+    <tr><th>Section</th><th>Professor and unit</th><th>Outcome</th><th class="n">Paper A marks</th><th class="n">Paper B marks</th></tr>
+    <tr><td>1</td><td>Darryl · Unit 1 Networks</td><td>CO1</td><td class="n">13</td><td class="n">16</td></tr>
+    <tr><td>2</td><td>Keerthana (assumed) · Units 2 and 3 Fundamentals, Web</td><td>CO2, CO3</td><td class="n">12</td><td class="n">11</td></tr>
+    <tr><td>3</td><td>Samarendranath · Unit 4 Ethical hacking</td><td>CO2</td><td class="n">12</td><td class="n">11</td></tr>
+    <tr><td>4</td><td>Gurudutt · Unit 5 Risk management</td><td>CO3</td><td class="n">13</td><td class="n">12</td></tr>
+    <tr class="hl"><td colspan="3">Total</td><td class="n">50</td><td class="n">50</td></tr>
+  </table></div>
+  <p>Content marked <span class="add-t">ADDED</span> in an answer is standard material that was not on your slides.</p>
+  <p>After the two papers there is a subnetting drill and 24 quick-fire one-liners. Each answer names the flowcharts to draw; the links open the Flowcharts tab of the guide.</p>
+</section>
+
+<!-- ============================ PAPER A ============================ -->
+<section class="card" id="pa">
+  <h2>Paper A · equal weight per professor</h2>
+  <p class="who">120 minutes · 50 marks · answer all eight questions</p>
+
+  <div class="sect"><h3>Section 1 · Networks</h3><span>Prof. Darryl · CO1 · 13 marks</span></div>
+
+  <div class="q" id="a1">
+    <div class="qh"><span>Question A1</span><span class="mk">[6 marks]</span></div>
+    <div class="qb">
+      <ol class="parts">
+        <li><i>(a)</i><span>For the transport, network and data link layers of the OSI model, state the layer number, its main function, its data unit, the address it uses and one device or protocol.</span><b>(3)</b></li>
+        <li><i>(b)</i><span>A laptop with IP 10.1.1.11 sends a web request to a server with IP 10.3.3.33. The path is laptop → Router 1 → Router 2 → server. Explain which addresses change along the path and which do not, and the role of ARP.</span><b>(3)</b></li>
+      </ol>
+    </div>
+    <div class="a"><div class="al">Model answer</div>
+      <p><b>(a)</b></p>
+      <div class="tw"><table>
+        <tr><th>Layer</th><th>Main function</th><th>Data unit</th><th>Address</th><th>Device / protocol</th></tr>
+        <tr><td>4 Transport</td><td>Service-to-service delivery: segmentation, flow control, error control</td><td>Segment</td><td>Port number (0–65535)</td><td>TCP, UDP</td></tr>
+        <tr><td>3 Network</td><td>End-to-end delivery: logical addressing, routing, path determination</td><td>Packet</td><td>IP address (32 bits)</td><td>Router; IP</td></tr>
+        <tr><td>2 Data link</td><td>Hop-to-hop delivery: physical addressing, framing, media access control</td><td>Frame</td><td>MAC address (48 bits)</td><td>Switch, NIC; Ethernet</td></tr>
+      </table></div>
+      <p><b>(b)</b> The <b>IP addresses do not change</b>. The packet header carries source 10.1.1.11 and destination 10.3.3.33 from the laptop to the server, because IP gives end-to-end delivery (layer 3).</p>
+      <p>The <b>MAC addresses change at every hop</b>, because MAC gives hop-to-hop delivery (layer 2). Each router removes the incoming frame header and adds a new one:</p>
+      <div class="tw"><table>
+        <tr><th>Hop</th><th>Source MAC → destination MAC</th><th>Source IP → destination IP</th></tr>
+        <tr><td>Laptop → Router 1</td><td>Laptop → Router 1</td><td rowspan="3">10.1.1.11 → 10.3.3.33</td></tr>
+        <tr><td>Router 1 → Router 2</td><td>Router 1 → Router 2</td></tr>
+        <tr><td>Router 2 → server</td><td>Router 2 → server</td></tr>
+      </table></div>
+      <p><b>ARP (Address Resolution Protocol)</b> links the two: it finds the MAC address that belongs to a known IP address. The laptop sees that the server is on another network, so it uses ARP to get the MAC address of its default gateway (Router 1) and sends the frame there. Each router does the same for the next hop.</p>
+      <div class="how"><b>Marks:</b> (a) one mark per correct row. (b) IP unchanged with reason 1, MAC changes with the hop table 1, ARP 1. <b>Flowcharts to draw:</b> <a href="cyber-security-exam-guide.html#f-d2">the seven layers</a> · <a href="cyber-security-exam-guide.html#f-d4">MAC changes, IP stays</a>.</div>
+    </div>
+  </div>
+
+  <div class="q" id="a2">
+    <div class="qh"><span>Question A2</span><span class="mk">[7 marks]</span></div>
+    <div class="qb">
+      <p>A company has been given the network <b>192.168.10.0/24</b>. It has four departments and none will have more than 50 hosts.</p>
+      <ol class="parts">
+        <li><i>(a)</i><span>State the class of this address, its default subnet mask, and whether it is public or private.</span><b>(1)</b></li>
+        <li><i>(b)</i><span>Find the prefix length, subnet mask, block size and usable hosts per subnet for a design with four equal subnets.</span><b>(2)</b></li>
+        <li><i>(c)</i><span>List the Network ID, first host, last host and Broadcast ID of all four subnets.</span><b>(3)</b></li>
+        <li><i>(d)</i><span>To which subnet does the host 192.168.10.141 belong, and what is that subnet's broadcast address?</span><b>(1)</b></li>
+      </ol>
+    </div>
+    <div class="a"><div class="al">Model answer</div>
+      <p><b>(a)</b> First octet 192 lies in 192–223, so it is <b>class C</b>. Default mask <b>255.255.255.0</b> (/24). It is a <b>private</b> address (192.168.0.0 – 192.168.255.255).</p>
+      <p><b>(b)</b></p>
+      <pre class="work">Hosts needed = 50 → 2^n − 2 ≥ 50 → n = 6 host bits (2^6 − 2 = 62; 5 bits give only 30)
+Borrowed bits = 8 − 6 = 2 → subnets = 2^2 = 4 ✓
+Prefix       = 24 + 2 = /26
+Mask         = 255.255.255.192      (11000000 = 128 + 64 = 192)
+Block size   = 256 − 192 = 64
+Usable hosts = 2^6 − 2 = 62 per subnet</pre>
+      <p><b>(c)</b> The subnets start at multiples of 64: 0, 64, 128, 192.</p>
+      <div class="nl"><div class="c1" style="flex:1">.0 – .63</div><div class="c2" style="flex:1">.64 – .127</div><div class="c3" style="flex:1">.128 – .191</div><div class="c4" style="flex:1">.192 – .255</div></div>
+      <div class="tw"><table>
+        <tr><th>Subnet</th><th>Network ID</th><th>First host</th><th>Last host</th><th>Broadcast ID</th></tr>
+        <tr><td>1</td><td>192.168.10.0/26</td><td>192.168.10.1</td><td>192.168.10.62</td><td>192.168.10.63</td></tr>
+        <tr><td>2</td><td>192.168.10.64/26</td><td>192.168.10.65</td><td>192.168.10.126</td><td>192.168.10.127</td></tr>
+        <tr><td>3</td><td>192.168.10.128/26</td><td>192.168.10.129</td><td>192.168.10.190</td><td>192.168.10.191</td></tr>
+        <tr><td>4</td><td>192.168.10.192/26</td><td>192.168.10.193</td><td>192.168.10.254</td><td>192.168.10.255</td></tr>
+      </table></div>
+      <p><b>(d)</b> 141 lies between 128 and 191, so the host is in <span class="boxed">192.168.10.128/26</span> and the broadcast address is <span class="boxed">192.168.10.191</span>.</p>
+      <p>Check in binary: 141 = 10|001101. The first two bits 10 = 128 ✓</p>
+      <div class="how"><b>Marks:</b> (a) ½ class and mask, ½ private. (b) ½ each for prefix, mask, block size, hosts. (c) ¾ per correct row. (d) ½ subnet, ½ broadcast. <b>Flowcharts to draw:</b> <a href="cyber-security-exam-guide.html#f-n2">design for H hosts</a> · <a href="cyber-security-exam-guide.html#f-n1">network, broadcast, hosts</a>.</div>
+    </div>
+  </div>
+
+  <div class="sect"><h3>Section 2 · Fundamentals and web</h3><span>Prof. Keerthana (assumed) · CO2, CO3 · 12 marks</span></div>
+
+  <div class="q" id="a3">
+    <div class="qh"><span>Question A3</span><span class="mk">[6 marks]</span></div>
+    <div class="qb">
+      <p>For each case give: the name of the attack, whether it is passive or active, which of confidentiality, integrity or availability it attacks, and one preventive measure.</p>
+      <ol class="parts">
+        <li><i>(i)</i><span>An HR executive gets a phone call from "the bank's fraud team" saying a suspicious payment is in progress and asking her to read out the OTP just sent to her phone.</span><b>(2)</b></li>
+        <li><i>(ii)</i><span>Minutes after concert tickets go on sale, a ticketing website receives millions of junk requests from thousands of infected devices around the world and stops responding to real buyers.</span><b>(2)</b></li>
+        <li><i>(iii)</i><span>A person on a hostel Wi-Fi network runs a tool that quietly records other students' usernames and passwords as they log in to a portal that uses HTTP. He changes nothing.</span><b>(2)</b></li>
+      </ol>
+    </div>
+    <div class="a"><div class="al">Model answer</div>
+      <div class="tw"><table>
+        <tr><th></th><th>Name of the attack</th><th>Type</th><th>Attack on</th><th>Prevent</th></tr>
+        <tr><td><b>(i)</b></td><td><b>Vishing</b> (voice phishing), a social engineering attack using a false identity and urgency</td><td>Active</td><td>Confidentiality (the OTP and the account)</td><td>Awareness training: never share an OTP; call the bank back on its known number</td></tr>
+        <tr><td><b>(ii)</b></td><td><b>DDoS</b>, distributed denial of service, using a botnet</td><td>Active</td><td>Availability</td><td>Anti-DDoS service or content delivery network; rate limiting</td></tr>
+        <tr><td><b>(iii)</b></td><td><b>Eavesdropping / sniffing</b> of unencrypted traffic</td><td>Passive</td><td>Confidentiality</td><td>Encrypt the traffic: HTTPS on the portal, or a VPN on public Wi-Fi</td></tr>
+      </table></div>
+      <p>Clues: (i) a person is tricked, not a system; (ii) "thousands of devices" and "stops responding"; (iii) "records" and "changes nothing".</p>
+      <div class="how"><b>Marks:</b> for each case ½ for the name, ½ type, ½ CIA, ½ prevention. <b>Flowcharts to draw:</b> <a href="cyber-security-exam-guide.html#f-k1">solve a mini-case</a>.</div>
+    </div>
+  </div>
+
+  <div class="q" id="a4">
+    <div class="qh"><span>Question A4</span><span class="mk">[6 marks]</span></div>
+    <div class="qb">
+      <ol class="parts">
+        <li><i>(a)</i><span>Describe the McCumber cube. Use it to suggest protections for patient records in a hospital while they are being sent to an insurer.</span><b>(3)</b></li>
+        <li><i>(b)</i><span>Draw a labelled diagram of the components of a cryptosystem and explain each component in one line.</span><b>(3)</b></li>
+      </ol>
+    </div>
+    <div class="a"><div class="al">Model answer</div>
+      <p><b>(a)</b> The McCumber cube is a security model with three dimensions of three parts each (27 cells):</p>
+      <ul>
+        <li><b>Security principles:</b> confidentiality, integrity, availability.</li>
+        <li><b>Information states:</b> transmission, storage, processing.</li>
+        <li><b>Countermeasures:</b> technology, policies and practice, people.</li>
+      </ul>
+      <p>Its value is that it makes you consider every goal in every state using every kind of countermeasure, so that nothing is protected by technology alone.</p>
+      <p><b>Applied:</b> the cell is <i>confidentiality</i> × <i>transmission</i>. <b>Technology:</b> send the records only over an encrypted channel (TLS or VPN). <b>Policy:</b> a written rule that patient records are never sent by ordinary email, and only the minimum data is shared. <b>People:</b> train billing staff to check the recipient before sending.</p>
+      <p><b>(b)</b></p>
+      <div class="flow"><span class="d">Sender</span><i>→</i><span>Plaintext</span><i>→</i><span><b>Encryption algorithm</b><br>+ encryption key</span><i>→</i><span>Ciphertext</span><i>→</i><span><b>Decryption algorithm</b><br>+ decryption key</span><i>→</i><span>Plaintext</span><i>→</i><span class="d">Receiver</span></div>
+      <p style="margin-left:35%"><b>↑ Interceptor</b> (sees only the ciphertext)</p>
+      <ul>
+        <li><b>Plaintext:</b> the original readable message.</li>
+        <li><b>Encryption algorithm and key:</b> the method and the secret value that turn plaintext into ciphertext.</li>
+        <li><b>Ciphertext:</b> the unreadable form that travels over the network.</li>
+        <li><b>Decryption algorithm and key:</b> reverse the process at the receiver.</li>
+        <li><b>Interceptor:</b> an attacker on the channel; without the key the ciphertext is useless to him.</li>
+      </ul>
+      <div class="how"><b>Marks:</b> (a) 1½ for the three dimensions, 1½ for a correct application using all three countermeasures. (b) 1½ diagram, 1½ explanations. <b>Flowcharts to draw:</b> <a href="cyber-security-exam-guide.html#f-k7">McCumber</a> · <a href="cyber-security-exam-guide.html#f-k2">cryptosystem</a>.</div>
+    </div>
+  </div>
+
+  <div class="sect"><h3>Section 3 · Ethical hacking</h3><span>Prof. Samarendranath · CO2 · 12 marks</span></div>
+
+  <div class="q" id="a5">
+    <div class="qh"><span>Question A5</span><span class="mk">[6 marks]</span></div>
+    <div class="qb">
+      <ol class="parts">
+        <li><i>(a)</i><span>List the phases of the hacking process and explain each in one line.</span><b>(3)</b></li>
+        <li><i>(b)</i><span>Distinguish passive from active reconnaissance, with two examples of each, and state two things an organisation can do to reduce what an attacker learns.</span><b>(3)</b></li>
+      </ol>
+    </div>
+    <div class="a"><div class="al">Model answer</div>
+      <p><b>(a)</b></p>
+      <div class="flow"><span>Reconnaissance</span><i>→</i><span>Scanning</span><i>→</i><span>Gaining access</span><i>→</i><span>Maintaining access</span><i>→</i><span>Clearing tracks</span><i>→</i><span>Reporting</span></div>
+      <ol>
+        <li><b>Reconnaissance:</b> gather information about the target (Nmap, Maltego, Google dorks).</li>
+        <li><b>Scanning:</b> probe the target for open ports, services and weaknesses (Nessus, Nmap).</li>
+        <li><b>Gaining access:</b> exploit a vulnerability to enter the system (Metasploit).</li>
+        <li><b>Maintaining access:</b> install a backdoor so the attacker can return.</li>
+        <li><b>Clearing tracks:</b> delete logs to hide the activity. This is unethical and an ethical hacker does not do it.</li>
+        <li><b>Reporting:</b> the ethical hacker documents findings, evidence and recommended fixes.</li>
+      </ol>
+      <p><b>(b)</b></p>
+      <div class="tw"><table>
+        <tr><th></th><th>Passive reconnaissance</th><th>Active reconnaissance</th></tr>
+        <tr><td>Meaning</td><td>Collects information without touching the target's systems</td><td>Interacts directly with the target's systems</td></tr>
+        <tr><td>Examples</td><td>Whois lookup of the domain; reading the company website, job advertisements and archive.org</td><td>Nmap port scan; ping sweep to find live hosts</td></tr>
+        <tr><td>Detection</td><td>Very hard to detect</td><td>Can be detected and logged, but gives more accurate results</td></tr>
+      </table></div>
+      <p><b>To reduce exposure:</b> (1) limit what is published in job posts, websites and social media; (2) keep an accurate inventory of the organisation's own assets, close unused ports and place servers behind a firewall or proxy.</p>
+      <div class="how"><b>Marks:</b> (a) ½ per phase. (b) 1 distinction, 1 examples, 1 defences. <b>Flowcharts to draw:</b> <a href="cyber-security-exam-guide.html#f-s1">hacking process</a> · <a href="cyber-security-exam-guide.html#f-s3">passive or active</a>.</div>
+    </div>
+  </div>
+
+  <div class="q" id="a6">
+    <div class="qh"><span>Question A6</span><span class="mk">[6 marks]</span></div>
+    <div class="qb">
+      <p>A penetration-test report for your company lists 40 findings. The budget allows full remediation of only 10 this quarter. You are the accountable manager.</p>
+      <ol class="parts">
+        <li><i>(a)</i><span>Distinguish vulnerability assessment, risk assessment and exploitation, and state who should own each.</span><b>(3)</b></li>
+        <li><i>(b)</i><span>How will you choose the 10 findings, and how will you justify the other 30 to the board?</span><b>(3)</b></li>
+      </ol>
+    </div>
+    <div class="a"><div class="al">Model answer</div>
+      <p><b>(a)</b></p>
+      <div class="tw"><table>
+        <tr><th></th><th>What it is</th><th>Question it answers</th><th>Owner</th></tr>
+        <tr><td>Vulnerability assessment</td><td>The systematic process of finding and scoring weaknesses</td><td>What is on our list, and how bad is it technically?</td><td>CISO / security function</td></tr>
+        <tr><td>Risk assessment</td><td>Judging each finding by likelihood × impact to decide what deserves attention and budget</td><td>What matters to the business?</td><td><b>Management / business leadership</b></td></tr>
+        <tr><td>Exploitation</td><td>Authorised, controlled confirmation that a vulnerability is really usable</td><td>Can it actually be used against us?</td><td>External testers, with CISO oversight under signed Rules of Engagement</td></tr>
+      </table></div>
+      <p>A vulnerability assessment tells you what is wrong. It does not tell you what to do about it; that is a business judgment.</p>
+      <p><b>(b) Choosing the 10.</b> I would not pick the ten highest CVSS scores alone. I would ask the testers to translate each finding into business terms:</p>
+      <ul>
+        <li>Was it actually exploited in the test? Those go to the top.</li>
+        <li>Is it reachable from the internet? Is exploit code public? (likelihood)</li>
+        <li>Does it touch regulated or customer data, revenue or safety? (impact)</li>
+        <li>Is the system being switched off next quarter anyway?</li>
+      </ul>
+      <p>Then place each on the risk matrix (Risk = Likelihood × Impact) and fund the Critical and High cells first. A "Critical" technical score on an isolated test server can be a low business risk; a "Medium" on a public system can be high.</p>
+      <p><b>Justifying the other 30.</b> Show the board a risk register: each remaining finding with its rating, a named owner, the reason it is accepted for now, any compensating control, and a date for review and retest. That is risk retained as a conscious decision, not neglect. I would report progress with a metric: percentage of critical findings fixed within the agreed time.</p>
+      <div class="how"><b>Marks:</b> (a) 1 per row. (b) 2 for a likelihood × impact method with business factors, 1 for the register and metric. <b>Flowcharts to draw:</b> <a href="cyber-security-exam-guide.html#f-s4">vulnerability to exploitation</a> · <a href="cyber-security-exam-guide.html#f-s5">fixing on a budget</a>.</div>
+    </div>
+  </div>
+
+  <div class="sect"><h3>Section 4 · Risk management</h3><span>Prof. Gurudutt · CO3 · 13 marks</span></div>
+
+  <div class="q" id="a7">
+    <div class="qh"><span>Question A7</span><span class="mk">[7 marks]</span></div>
+    <div class="qb">
+      <p>A hospital has scored four IT risks on a 1 to 5 scale.</p>
+      <div class="tw"><table>
+        <tr><th>Risk event</th><th class="n">Likelihood</th><th class="n">Impact</th><th class="n">Detection difficulty</th></tr>
+        <tr><td>R1 Phishing leads to theft of staff passwords</td><td class="n">4</td><td class="n">4</td><td class="n">3</td></tr>
+        <tr><td>R2 Ransomware on the billing server</td><td class="n">3</td><td class="n">5</td><td class="n">4</td></tr>
+        <tr><td>R3 An employee copies patient data</td><td class="n">2</td><td class="n">5</td><td class="n">5</td></tr>
+        <tr><td>R4 The public website is defaced</td><td class="n">4</td><td class="n">2</td><td class="n">1</td></tr>
+      </table></div>
+      <ol class="parts">
+        <li><i>(a)</i><span>Compute the FMEA risk value of each risk and rank them.</span><b>(3)</b></li>
+        <li><i>(b)</i><span>How would the ranking change on a likelihood × impact matrix, and why?</span><b>(1)</b></li>
+        <li><i>(c)</i><span>Suggest a response strategy for the top two risks, including one contingency plan.</span><b>(2)</b></li>
+        <li><i>(d)</i><span>Write a risk statement for the top risk.</span><b>(1)</b></li>
+      </ol>
+    </div>
+    <div class="a"><div class="al">Model answer</div>
+      <p><b>(a)</b> Risk value = Impact × Probability (likelihood) × Detection difficulty. Each is scored 1 to 5; maximum 125; the highest value is treated first.</p>
+      <div class="tw"><table>
+        <tr><th>Risk</th><th class="n">L</th><th class="n">I</th><th class="n">D</th><th>Working</th><th class="n">Risk value</th><th class="n">Rank</th></tr>
+        <tr><td>R2 Ransomware</td><td class="n">3</td><td class="n">5</td><td class="n">4</td><td>3 × 5 = 15; 15 × 4</td><td class="n"><b>60</b></td><td class="n">1</td></tr>
+        <tr><td>R3 Employee copies data</td><td class="n">2</td><td class="n">5</td><td class="n">5</td><td>2 × 5 = 10; 10 × 5</td><td class="n"><b>50</b></td><td class="n">2</td></tr>
+        <tr><td>R1 Phishing</td><td class="n">4</td><td class="n">4</td><td class="n">3</td><td>4 × 4 = 16; 16 × 3</td><td class="n"><b>48</b></td><td class="n">3</td></tr>
+        <tr><td>R4 Defacement</td><td class="n">4</td><td class="n">2</td><td class="n">1</td><td>4 × 2 = 8; 8 × 1</td><td class="n"><b>8</b></td><td class="n">4</td></tr>
+      </table></div>
+      <p><span class="boxed">Ranking: R2 (60) &gt; R3 (50) &gt; R1 (48) &gt; R4 (8)</span></p>
+      <p><b>(b)</b> Likelihood × impact gives R1 = 16, R2 = 15, R3 = 10, R4 = 8. On the matrix <b>R1 becomes first</b> and R3 drops to third. The matrix ignores detection. FMEA lifts R2 and R3 because they are hard to detect (scores 4 and 5): an employee copying data looks like normal work.</p>
+      <p><b>(c)</b> <b>R2, mitigate:</b> patch the server, anti-malware, and keep offline backups. <b>Contingency plan:</b> if the server is encrypted, switch billing to the manual paper process and restore from the offline backup under the disaster recovery plan. Part of the cost can be <b>transferred</b> through cyber insurance.</p>
+      <p><b>R3, mitigate:</b> least-privilege access to patient data, activity logs with alerts on bulk downloads (this reduces detection difficulty), and separation of duties.</p>
+      <p><b>(d)</b> "Because the billing server is unpatched and its backups are kept online <i>(cause)</i>, there is a medium likelihood within the year that ransomware encrypts it <i>(probability)</i>, resulting in several days without billing, loss of revenue and a possible penalty for failing to protect patient data <i>(consequence)</i>."</p>
+      <div class="how"><b>Marks:</b> (a) ½ formula, 2 for the four values with working, ½ ranking. (b) 1. (c) 1 per risk; the contingency must be a Plan B used after the event. (d) 1 for cause + probability + consequence. <b>Flowcharts to draw:</b> <a href="cyber-security-exam-guide.html#f-g19">FMEA</a> · <a href="cyber-security-exam-guide.html#f-g4">choosing a response</a> · <a href="cyber-security-exam-guide.html#f-g3">risk statement</a>.</div>
+    </div>
+  </div>
+
+  <div class="q" id="a8">
+    <div class="qh"><span>Question A8</span><span class="mk">[6 marks]</span></div>
+    <div class="qb">
+      <ol class="parts">
+        <li><i>(a)</i><span>Distinguish a business continuity plan from a disaster recovery plan.</span><b>(2)</b></li>
+        <li><i>(b)</i><span>A retailer backs up its order database every 4 hours (00:00, 04:00, 08:00, 12:00 …). The database server fails at 14:20. IT restores the latest backup and the system is back at 17:05. Staff need 40 minutes to verify the data. The targets are RTO 3 hours, RPO 30 minutes and maximum tolerable downtime 4 hours. Compute the data lost, the recovery time and the total downtime, and state which targets were met.</span><b>(3)</b></li>
+        <li><i>(c)</i><span>Recommend one change, with a reason.</span><b>(1)</b></li>
+      </ol>
+    </div>
+    <div class="a"><div class="al">Model answer</div>
+      <p><b>(a)</b></p>
+      <div class="tw"><table>
+        <tr><th></th><th>BCP</th><th>DRP</th></tr>
+        <tr><td>Purpose</td><td>Keep the whole business running through a disruption: a documented, tested, rehearsed plan to minimise financial loss and serve customers with minimal disruption</td><td>The IT component of the BCP: recover systems, applications and data</td></tr>
+        <tr><td>Covers</td><td>People, processes, premises, suppliers, communication</td><td>Servers, applications, data, data centre</td></tr>
+        <tr><td>Owner</td><td>A senior business person</td><td>IT</td></tr>
+        <tr><td>Recovery horizon</td><td>Days to months</td><td>Minutes to days</td></tr>
+      </table></div>
+      <p><b>(b)</b> RTO = maximum permissible outage time. RPO = the furthest point to which data loss is permitted.</p>
+      <pre class="work">Last good backup before 14:20 = 12:00
+Data lost      = 14:20 − 12:00 = 2 h 20 min        RPO 30 min → NOT met
+Recovery time  = 17:05 − 14:20 = 2 h 45 min        RTO 3 h    → met
+Total downtime = 2 h 45 min + 40 min = 3 h 25 min  MTD 4 h    → met</pre>
+      <p><b>(c)</b> Add <b>remote journaling or disk replication</b> of orders to a second site. A 4-hourly backup can lose up to 4 hours of orders, so it can never meet a 30-minute RPO; replication brings the loss down to minutes. The recovery site itself is adequate, since the RTO was met.</p>
+      <div class="how"><b>Marks:</b> (a) ½ per row. (b) 1 for each of the three figures with its verdict. (c) 1 for a technique that fixes RPO, with the reason. <b>Flowcharts to draw:</b> <a href="cyber-security-exam-guide.html#f-g20">RTO and RPO timeline</a> · <a href="cyber-security-exam-guide.html#f-g7">site and backup</a>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PAPER B ============================ -->
+<section class="card" id="pb">
+  <h2>Paper B · more weight on networks</h2>
+  <p class="who">120 minutes · 50 marks · answer all eight questions</p>
+
+  <div class="sect"><h3>Section 1 · Networks</h3><span>Prof. Darryl · CO1 · 16 marks</span></div>
+
+  <div class="q" id="b1">
+    <div class="qh"><span>Question B1</span><span class="mk">[8 marks]</span></div>
+    <div class="qb">
+      <ol class="parts">
+        <li><i>(a)</i><span>You have been given the network 172.16.0.0/16. Your company needs 100 subnets with at least 500 hosts in each. Find the prefix length, the subnet mask and the usable hosts per subnet. Give the Network ID, host range and Broadcast ID of the first two subnets. To which subnet does the host 172.16.37.200 belong?</span><b>(5)</b></li>
+        <li><i>(b)</i><span>Using VLSM, divide 192.168.5.0/24 among four LANs needing 100, 50, 25 and 10 hosts, and one point-to-point link between two routers.</span><b>(3)</b></li>
+      </ol>
+    </div>
+    <div class="a"><div class="al">Model answer</div>
+      <p><b>(a)</b></p>
+      <pre class="work">Subnets: 2^x ≥ 100 → x = 7 borrowed bits (2^7 = 128; 2^6 = 64 is too few)
+Prefix  = 16 + 7 = /23
+Hosts:  host bits = 32 − 23 = 9 → 2^9 − 2 = 510 ≥ 500 ✓
+Mask    = 255.255.254.0        (third octet 11111110 = 254)
+Block size = 256 − 254 = 2 in the third octet → subnets at 0, 2, 4, 6 … 254</pre>
+      <div class="tw"><table>
+        <tr><th>Subnet</th><th>Network ID</th><th>First host</th><th>Last host</th><th>Broadcast ID</th></tr>
+        <tr><td>1</td><td>172.16.0.0/23</td><td>172.16.0.1</td><td>172.16.1.254</td><td>172.16.1.255</td></tr>
+        <tr><td>2</td><td>172.16.2.0/23</td><td>172.16.2.1</td><td>172.16.3.254</td><td>172.16.3.255</td></tr>
+      </table></div>
+      <pre class="work">Host 172.16.37.200: third octet 37 → multiples of 2 → 36 is the one at or below 37
+Subnet    = 172.16.36.0/23     (hosts 172.16.36.1 to 172.16.37.254)
+Broadcast = 172.16.37.255      (next network is 172.16.38.0)</pre>
+      <p><span class="boxed">/23 · 255.255.254.0 · 510 hosts per subnet · host is in 172.16.36.0/23</span></p>
+      <p><b>(b)</b> Assign the largest first. For each LAN choose the smallest block with 2<sup>n</sup> − 2 ≥ hosts. Each network starts at the previous broadcast + 1.</p>
+      <div class="nl"><div class="c1" style="flex:128">/25 · .0–.127</div><div class="c2" style="flex:64">/26 · .128–.191</div><div class="c3" style="flex:32">/27</div><div class="c4" style="flex:16">/28</div><div class="c5" style="flex:4"></div><div class="c0" style="flex:12"></div></div>
+      <div class="tw"><table>
+        <tr><th>Need</th><th>Host bits → prefix</th><th>Network ID</th><th>Usable range</th><th>Broadcast ID</th><th class="n">Usable</th></tr>
+        <tr><td>100 hosts</td><td>7 → /25</td><td>192.168.5.0/25</td><td>.1 – .126</td><td>192.168.5.127</td><td class="n">126</td></tr>
+        <tr><td>50 hosts</td><td>6 → /26</td><td>192.168.5.128/26</td><td>.129 – .190</td><td>192.168.5.191</td><td class="n">62</td></tr>
+        <tr><td>25 hosts</td><td>5 → /27</td><td>192.168.5.192/27</td><td>.193 – .222</td><td>192.168.5.223</td><td class="n">30</td></tr>
+        <tr><td>10 hosts</td><td>4 → /28</td><td>192.168.5.224/28</td><td>.225 – .238</td><td>192.168.5.239</td><td class="n">14</td></tr>
+        <tr><td>Router link (2)</td><td>2 → /30</td><td>192.168.5.240/30</td><td>.241 – .242</td><td>192.168.5.243</td><td class="n">2</td></tr>
+      </table></div>
+      <p>Addresses 192.168.5.244 to 192.168.5.255 remain free for future use.</p>
+      <div class="how"><b>Marks:</b> (a) 1 prefix with reasoning, 1 mask and hosts, 2 for the two subnets, 1 for the host's subnet. (b) ½ per correct row plus ½ for the largest-first method. <b>Flowcharts to draw:</b> <a href="cyber-security-exam-guide.html#f-n3">design for S subnets</a> · <a href="cyber-security-exam-guide.html#f-n4">VLSM</a>.</div>
+    </div>
+  </div>
+
+  <div class="q" id="b2">
+    <div class="qh"><span>Question B2</span><span class="mk">[8 marks]</span></div>
+    <div class="qb">
+      <ol class="parts">
+        <li><i>(a)</i><span>Convert 172.16.37.200 to binary. State its class and whether it is a private address.</span><b>(2)</b></li>
+        <li><i>(b)</i><span>Compare a hub, a switch and a router.</span><b>(3)</b></li>
+        <li><i>(c)</i><span>Classify each as PAN, LAN, CAN, MAN or WAN, with a reason: (i) a phone connected to a wireless headset; (ii) six buildings of one university; (iii) a bank's offices in Mumbai, Delhi and London.</span><b>(2)</b></li>
+        <li><i>(d)</i><span>How long will a 60 MB file take to download on a 40 Mbps connection?</span><b>(1)</b></li>
+      </ol>
+    </div>
+    <div class="a"><div class="al">Model answer</div>
+      <p><b>(a)</b> Place values: 128 64 32 16 8 4 2 1.</p>
+      <pre class="work">172 = 128 + 32 + 8 + 4         = 10101100
+ 16 = 16                       = 00010000
+ 37 = 32 + 4 + 1               = 00100101
+200 = 128 + 64 + 8             = 11001000
+172.16.37.200 = 10101100.00010000.00100101.11001000</pre>
+      <p>First octet 172 lies in 128–191 (it starts with bits 10), so it is <b>class B</b>, default mask 255.255.0.0. It is <b>private</b>, because it falls in 172.16.0.0 – 172.31.255.255.</p>
+      <p><b>(b)</b></p>
+      <div class="tw"><table>
+        <tr><th></th><th>Hub</th><th>Switch</th><th>Router</th></tr>
+        <tr><td>OSI layer</td><td>1 Physical</td><td>2 Data link</td><td>3 Network</td></tr>
+        <tr><td>What it is</td><td>A multi-port repeater</td><td>A combination of hubs and bridges with many ports</td><td>The device that connects networks</td></tr>
+        <tr><td>How it forwards</td><td>Repeats the signal to every port; everyone receives everyone's data</td><td>Learns which host (MAC address) is on each port and sends a frame only to that port</td><td>Uses the IP address and its routing table to choose a path</td></tr>
+        <tr><td>Scope</td><td>Within a network</td><td>Within a network</td><td>Between networks; acts as the default gateway</td></tr>
+        <tr><td>Security</td><td>Easy to sniff</td><td>Each host sees only its own traffic and broadcasts</td><td>A traffic control point for filtering</td></tr>
+      </table></div>
+      <p><b>(c)</b> (i) <b>PAN</b>: one person's devices within a few metres, using Bluetooth. (ii) <b>CAN</b>: several LANs joined within one campus, all owned by the university. (iii) <b>WAN</b>: sites more than 100 km apart, across cities and countries.</p>
+      <p><b>(d)</b></p>
+      <pre class="work">File size = 60 MB × 8 = 480 Mb
+Time      = 480 Mb ÷ 40 Mbps = 12 seconds</pre>
+      <div class="how"><b>Marks:</b> (a) 1 binary, ½ class, ½ private. (b) 1 per device. (c) ⅔ each. (d) ½ conversion, ½ answer. <b>Flowcharts to draw:</b> <a href="cyber-security-exam-guide.html#f-n5">binary</a> · <a href="cyber-security-exam-guide.html#f-d6">repeater to router</a> · <a href="cyber-security-exam-guide.html#f-d7">area networks</a> · <a href="cyber-security-exam-guide.html#f-n6">download time</a>.</div>
+    </div>
+  </div>
+
+  <div class="sect"><h3>Section 2 · Fundamentals and web</h3><span>Prof. Keerthana (assumed) · CO2, CO3 · 11 marks</span></div>
+
+  <div class="q" id="b3">
+    <div class="qh"><span>Question B3</span><span class="mk">[5 marks]</span></div>
+    <div class="qb">
+      <ol class="parts">
+        <li><i>(a)</i><span>Differentiate passive and active attacks, with two examples of each.</span><b>(2)</b></li>
+        <li><i>(b)</i><span>A clinic encrypts its patient database and has a firewall. A journalist finds printed lab reports with patient names in the ordinary rubbish bin outside. Using the people, policy and technology view, explain what failed and what should be done.</span><b>(3)</b></li>
+      </ol>
+    </div>
+    <div class="a"><div class="al">Model answer</div>
+      <p><b>(a)</b></p>
+      <div class="tw"><table>
+        <tr><th></th><th>Passive attack</th><th>Active attack</th></tr>
+        <tr><td>Action</td><td>The attacker only observes or copies; nothing is changed</td><td>The attacker changes data, disrupts a service or deceives someone</td></tr>
+        <tr><td>Affects</td><td>Confidentiality</td><td>Integrity and availability, and often confidentiality</td></tr>
+        <tr><td>Detection</td><td>Hard to detect, so prevent it with encryption</td><td>Easier to detect</td></tr>
+        <tr><td>Examples</td><td>Eavesdropping (snooping) on public Wi-Fi; footprinting / reconnaissance</td><td>DDoS; ransomware (also phishing, SQL injection)</td></tr>
+      </table></div>
+      <p><b>(b)</b> Confidentiality of patient information was breached, and not through the computer systems.</p>
+      <ul>
+        <li><b>Technology</b> did its job: the database was encrypted and firewalled. But technology protected the data only while it was inside the system.</li>
+        <li><b>Policy failed:</b> there was no secure-disposal procedure for printed records, and no check that it was followed.</li>
+        <li><b>People failed:</b> staff were not trained that a printed report is as sensitive as the database record.</li>
+      </ul>
+      <p><b>Action:</b> a written disposal policy (shred or use locked bins collected by an approved vendor), training for all staff, and periodic checks by a supervisor. This is the lesson of the CVS pharmacy case: information security must continue until the records are securely destroyed.</p>
+      <div class="how"><b>Marks:</b> (a) 1 distinction, 1 examples. (b) 1 for identifying policy and people as the failure, 1 for the controls, 1 for the life-cycle point or the CVS parallel. <b>Flowcharts to draw:</b> <a href="cyber-security-exam-guide.html#f-k1">mini-case</a> · <a href="cyber-security-exam-guide.html#f-k8">people, policy, technology</a>.</div>
+    </div>
+  </div>
+
+  <div class="q" id="b4">
+    <div class="qh"><span>Question B4</span><span class="mk">[6 marks]</span></div>
+    <div class="qb">
+      <p>A college results portal has two flaws. (1) After logging in, a student sees her marks at a URL ending in <code>?roll=25A108</code>; changing it to <code>25A109</code> shows another student's marks. (2) Typing <code>' OR 1=1; --</code> into the search box returns the full list of students with their phone numbers.</p>
+      <ol class="parts">
+        <li><i>(a)</i><span>Name each attack and explain how it works.</span><b>(3)</b></li>
+        <li><i>(b)</i><span>Which security principle is affected, and what controls would you recommend before the portal goes live again?</span><b>(3)</b></li>
+      </ol>
+    </div>
+    <div class="a"><div class="al">Model answer</div>
+      <p><b>(a) Flaw 1 is IDOR, Insecure Direct Object Reference</b> (a form of broken access control). The portal uses the roll number in the URL to fetch a record and never checks whether the logged-in student is allowed to see that record. Anyone who changes the number gets someone else's data.</p>
+      <p><b>Flaw 2 is SQL injection.</b> The portal builds its database query by pasting in whatever the user types. The input <code>' OR 1=1; --</code> closes the quoted text, adds a condition that is always true (1=1) and turns the rest of the query into a comment. The database therefore returns every row.</p>
+      <p><b>(b)</b> Both are active attacks on <b>confidentiality</b> (students' marks and phone numbers are disclosed). SQL injection can also damage <b>integrity</b>, because the same trick can change or delete data.</p>
+      <div class="tw"><table>
+        <tr><th>Type</th><th>Control</th></tr>
+        <tr><td>Preventive</td><td>For IDOR: on every request the server checks that the record belongs to the logged-in user. For SQL injection: input validation and parameterised queries; a database account with the least privileges; a web application firewall. <span class="add-t">ADDED</span></td></tr>
+        <tr><td>Detective</td><td>Log all requests and alert on many different roll numbers from one account or on error-producing input.</td></tr>
+        <tr><td>Process</td><td>No web application goes live without a security test (vulnerability assessment or penetration test), and a retest after the fix.</td></tr>
+      </table></div>
+      <div class="how"><b>Marks:</b> (a) 1½ per attack: ½ name, 1 mechanism. (b) 1 for the principle, 2 for controls matched to each flaw. <b>Flowcharts to draw:</b> <a href="cyber-security-exam-guide.html#f-k12">IDOR</a> · <a href="cyber-security-exam-guide.html#f-k11">SQL injection</a> · <a href="cyber-security-exam-guide.html#f-k10">web request</a>.</div>
+    </div>
+  </div>
+
+  <div class="sect"><h3>Section 3 · Ethical hacking</h3><span>Prof. Samarendranath · CO2 · 11 marks</span></div>
+
+  <div class="q" id="b5">
+    <div class="qh"><span>Question B5</span><span class="mk">[5 marks]</span></div>
+    <div class="qb">
+      <ol class="parts">
+        <li><i>(a)</i><span>What is sniffing? Distinguish passive from active sniffing.</span><b>(2)</b></li>
+        <li><i>(b)</i><span>Explain ARP poisoning and what it allows an attacker to do.</span><b>(2)</b></li>
+        <li><i>(c)</i><span>State two defences against sniffing.</span><b>(1)</b></li>
+      </ol>
+    </div>
+    <div class="a"><div class="al">Model answer</div>
+      <p><b>(a) Sniffing</b> is monitoring and capturing the packets that pass through a network, like wiretapping applied to computer networks. The sniffer puts its network card in promiscuous mode so that it accepts all traffic. It can reveal email, web traffic and passwords sent by clear-text protocols such as HTTP, FTP and Telnet.</p>
+      <div class="tw"><table>
+        <tr><th></th><th>Passive sniffing</th><th>Active sniffing</th></tr>
+        <tr><td>Network</td><td>Hub-based: the hub sends all traffic to every port</td><td>Switch-based: a switch sends traffic only to the correct port</td></tr>
+        <tr><td>Method</td><td>The attacker only listens</td><td>The attacker injects packets to redirect traffic: MAC flooding, ARP poisoning, DNS poisoning, DHCP attacks</td></tr>
+      </table></div>
+      <p><b>(b) ARP poisoning.</b> ARP maps an IP address to a MAC address and accepts any reply. The attacker sends forged ARP replies telling the victim that the gateway's IP address belongs to the attacker's MAC address (and tells the gateway the same about the victim). The switch then delivers their frames to the attacker, who passes them on. This is a <b>man-in-the-middle</b> attack: the attacker can read the traffic (confidentiality) and change it (integrity). It works at layer 2 of the OSI model.</p>
+      <p><b>(c)</b> (1) Encrypt traffic: HTTPS, SSH or a VPN in place of HTTP, Telnet and FTP. (2) Use switches with port security in place of hubs, and monitor the network for sniffers.</p>
+      <div class="how"><b>Marks:</b> (a) 1 definition, 1 distinction. (b) 1 mechanism, 1 consequence. (c) ½ each. <b>Flowcharts to draw:</b> <a href="cyber-security-exam-guide.html#f-s9">sniffing</a> · <a href="cyber-security-exam-guide.html#f-s8">ARP poisoning</a>.</div>
+    </div>
+  </div>
+
+  <div class="q" id="b6">
+    <div class="qh"><span>Question B6</span><span class="mk">[6 marks]</span></div>
+    <div class="qb">
+      <p>A finance executive receives a WhatsApp message from an unknown number with the CEO's photo: "I am in a board meeting and cannot talk. Pay ₹18 lakh to this new vendor account in the next 30 minutes. I will explain later." She makes the payment alone. The CEO had sent no such message. The CEO's name and the executive's role were both listed on the company website.</p>
+      <ol class="parts">
+        <li><i>(a)</i><span>What happened? Identify the type of attack and trace it through the social engineering attack cycle.</span><b>(2)</b></li>
+        <li><i>(b)</i><span>What went wrong from a management point of view?</span><b>(2)</b></li>
+        <li><i>(c)</i><span>What is the one thing you would fix first, and why? Give a one-line lesson.</span><b>(2)</b></li>
+      </ol>
+    </div>
+    <div class="a"><div class="al">Model answer</div>
+      <p><b>(a)</b> This is <b>social engineering</b>: the attacker manipulated a person, and no system was hacked. The type is <b>pretexting</b> (a made-up identity) delivered as a targeted phishing message, using two classic pressures: <b>authority</b> (the CEO) and <b>urgency</b> (30 minutes).</p>
+      <div class="flow"><span><b>Prepare</b><br>found the CEO's name and who handles payments from the website</span><i>→</i><span><b>Infiltrate</b><br>posed as the CEO with his photo</span><i>→</i><span><b>Exploit</b><br>urgent payment request</span><i>→</i><span><b>Disengage</b><br>money received, number abandoned</span></div>
+      <p><b>(b) Management failures.</b></p>
+      <ul>
+        <li>No rule to verify a payment request through a second, known channel.</li>
+        <li>One person could approve and release a large payment: no separation of duties.</li>
+        <li>No process for adding a new vendor account before paying it.</li>
+        <li>Training was not proportional to the human risk (68% of breaches involve human error), and the company published more staff detail than it needed to.</li>
+      </ul>
+      <p><b>(c) Fix first: a payment-control rule.</b> Any request to pay a new or changed account needs two approvals and a call-back to the requester on a number already on record. Reason: it breaks the attack at the only point that matters, the payment, and it works even when an employee is fooled. It needs a policy, not a budget.</p>
+      <p>Metric: percentage of payments above the limit with two approvals; click rate in phishing simulations.</p>
+      <p><b>Lesson:</b> the attacker did not break the system; he asked a trusted person to do it for him.</p>
+      <div class="how"><b>Marks:</b> (a) 1 type with the pressures, 1 cycle. (b) 1 per two valid governance failures. (c) 1 for one fix with a reason, 1 for the lesson or metric. Naming five "first" fixes loses the mark. <b>Flowcharts to draw:</b> <a href="cyber-security-exam-guide.html#f-s6">social engineering cycle</a> · <a href="cyber-security-exam-guide.html#f-s7">his four moves</a>.</div>
+    </div>
+  </div>
+
+  <div class="sect"><h3>Section 4 · Risk management</h3><span>Prof. Gurudutt · CO3 · 12 marks</span></div>
+
+  <div class="q" id="b7">
+    <div class="qh"><span>Question B7</span><span class="mk">[6 marks]</span></div>
+    <div class="qb">
+      <ol class="parts">
+        <li><i>(a)</i><span>Differentiate ISO 27001 and ISO 27002.</span><b>(2)</b></li>
+        <li><i>(b)</i><span>Explain the PDCA cycle as used in an information security management system.</span><b>(2)</b></li>
+        <li><i>(c)</i><span>Place each control under the correct NIST Cybersecurity Framework function: asset inventory; multi-factor authentication; log monitoring; incident response plan; restoring from backup.</span><b>(2)</b></li>
+      </ol>
+    </div>
+    <div class="a"><div class="al">Model answer</div>
+      <p><b>(a)</b></p>
+      <div class="tw"><table>
+        <tr><th></th><th>ISO 27001</th><th>ISO 27002</th></tr>
+        <tr><td>Nature</td><td>Specifies the <b>requirements</b> to establish, implement, monitor and improve an Information Security Management System</td><td>A <b>code of practice</b> giving best-practice guidance on each control</td></tr>
+        <tr><td>Certification</td><td>Yes: an organisation is audited and certified against it</td><td>No: it is advisory</td></tr>
+        <tr><td>Use</td><td>Says what must be in place</td><td>Explains how to implement the controls</td></tr>
+        <tr><td>Controls</td><td>Lists them in Annex A (2022 version: 93 controls in 4 themes)</td><td>Describes each of those controls in detail</td></tr>
+      </table></div>
+      <p><b>(b)</b></p>
+      <div class="flow"><span><b>Plan</b></span><i>→</i><span><b>Do</b></span><i>→</i><span><b>Check</b></span><i>→</i><span><b>Act</b></span><i>↺</i></div>
+      <ul>
+        <li><b>Plan</b> (establish the ISMS): define scope and policy, identify and assess risks, select controls.</li>
+        <li><b>Do</b> (implement and operate): carry out the risk treatment plan and deploy the controls.</li>
+        <li><b>Check</b> (monitor and review): monitor, review regularly, run internal audits.</li>
+        <li><b>Act</b> (maintain and improve): take corrective and preventive actions and improve; the cycle then repeats.</li>
+      </ul>
+      <p><b>(c)</b></p>
+      <div class="tw"><table>
+        <tr><th>Function</th><th>Control</th></tr>
+        <tr><td>Identify</td><td>Asset inventory</td></tr>
+        <tr><td>Protect</td><td>Multi-factor authentication</td></tr>
+        <tr><td>Detect</td><td>Log monitoring</td></tr>
+        <tr><td>Respond</td><td>Incident response plan</td></tr>
+        <tr><td>Recover</td><td>Restoring from backup</td></tr>
+      </table></div>
+      <div class="how"><b>Marks:</b> (a) ½ per row. (b) ½ per stage. (c) 2 for all five; lose ½ for each one misplaced. <b>Flowcharts to draw:</b> <a href="cyber-security-exam-guide.html#f-g10">PDCA</a> · <a href="cyber-security-exam-guide.html#f-g11">NIST</a> · <a href="cyber-security-exam-guide.html#f-g12">ISO 27001 steps</a>.</div>
+    </div>
+  </div>
+
+  <div class="q" id="b8">
+    <div class="qh"><span>Question B8</span><span class="mk">[6 marks]</span></div>
+    <div class="qb">
+      <p>LearnNest (fictional), an Indian ed-tech company, stores the names, phone numbers, school marks and parents' payment details of 8 lakh students, most of them under 18. A developer left a cloud storage folder open to the public. The data was copied and offered for sale. The company learnt of it from a journalist three weeks later and has no incident response plan.</p>
+      <ol class="parts">
+        <li><i>(a)</i><span>Identify the security principle affected and the root causes, separating technical from management causes.</span><b>(2)</b></li>
+        <li><i>(b)</i><span>State the company's legal obligations in India.</span><b>(2)</b></li>
+        <li><i>(c)</i><span>Give one example of each of the four risk response strategies that LearnNest could use for this risk.</span><b>(2)</b></li>
+      </ol>
+    </div>
+    <div class="a"><div class="al">Model answer</div>
+      <p><b>(a)</b> <b>Confidentiality</b> (and the privacy of children) was breached.</p>
+      <ul>
+        <li><b>Technical causes:</b> a storage folder configured as public; data not encrypted; no monitoring or alert on bulk downloads.</li>
+        <li><b>Management causes:</b> no review or approval of configuration changes; no owner for monitoring, so the breach went unnoticed for three weeks; no incident response plan; more data kept than needed. The three core disciplines were weak: foundation, risk governance process and risk-aware culture.</li>
+      </ul>
+      <p><b>(b)</b></p>
+      <ul>
+        <li><b>DPDPA 2023:</b> as data fiduciary, notify the Data Protection Board and every affected data principal. Because the students are under 18, verifiable parental consent is required and tracking or targeted advertising is not allowed. Penalties run up to ₹250 crore for failing to take reasonable security safeguards (the slide cites ₹50 crore).</li>
+        <li><b>IT Act, section 43A:</b> payment details are sensitive personal data, so a company negligent in reasonable security practices must pay compensation. Under <b>section 85</b>, directors and responsible managers can be held liable.</li>
+        <li><b>CERT-In Directions:</b> report the incident within 6 hours of noticing it.</li>
+      </ul>
+      <p><b>(c)</b></p>
+      <div class="tw"><table>
+        <tr><th>Strategy</th><th>Example for LearnNest</th></tr>
+        <tr><td>Mitigate</td><td>Automatic checks on cloud configuration, encryption of stored data, alerts on bulk downloads</td></tr>
+        <tr><td>Avoid</td><td>Stop storing parents' payment details; delete marks data that is no longer needed</td></tr>
+        <tr><td>Transfer</td><td>Cyber insurance; liability clauses in the contract with the cloud provider</td></tr>
+        <tr><td>Retain</td><td>Accept the small remaining risk, with a contingency plan: a tested incident response plan</td></tr>
+      </table></div>
+      <div class="how"><b>Marks:</b> (a) ½ principle, 1½ causes with both kinds present. (b) 1 for DPDPA with notification, 1 for IT Act and CERT-In. (c) ½ per strategy. <b>Flowcharts to draw:</b> <a href="cyber-security-exam-guide.html#f-g18">case template</a> · <a href="cyber-security-exam-guide.html#f-g15">who must be told</a> · <a href="cyber-security-exam-guide.html#f-g4">choosing a response</a>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ DRILL ============================ -->
+<section class="card" id="drill">
+  <h2>Subnetting drill · 14 quick questions</h2>
+  <p class="lead">Do these on paper with the answers hidden. Questions marked "slide" are the exact ones from Prof. Darryl's deck.</p>
+
+  <div class="q"><div class="qh"><span>D1 · Convert 10101100.00010000.00100101.11001000 to dotted decimal</span></div>
+    <div class="a"><pre class="work">10101100 = 128 + 32 + 8 + 4 = 172     00010000 = 16
+00100101 = 32 + 4 + 1 = 37           11001000 = 128 + 64 + 8 = 200      → 172.16.37.200</pre></div></div>
+
+  <div class="q"><div class="qh"><span>D2 · Convert 221 to binary</span></div>
+    <div class="a"><pre class="work">221 − 128 = 93 (1); 93 − 64 = 29 (1); 32 no (0); 29 − 16 = 13 (1); 13 − 8 = 5 (1); 5 − 4 = 1 (1); 2 no (0); 1 − 1 = 0 (1)
+221 = 11011101</pre><p>The slide's 11011100 is a slip; that value is 220.</p></div></div>
+
+  <div class="q"><div class="qh"><span>D3 · Give the class and default mask of 9.4.3.2, 150.10.2.1, 200.1.1.1 and 230.0.0.1</span></div>
+    <div class="a"><pre class="work">9.4.3.2      first octet 1–126    → class A, 255.0.0.0 (/8)
+150.10.2.1   first octet 128–191  → class B, 255.255.0.0 (/16)
+200.1.1.1    first octet 192–223  → class C, 255.255.255.0 (/24)
+230.0.0.1    first octet 224–239  → class D, multicast, no subnet mask</pre></div></div>
+
+  <div class="q"><div class="qh"><span>D4 · How many usable hosts does a /28 have? What is its mask?</span></div>
+    <div class="a"><pre class="work">Host bits = 32 − 28 = 4 → 2^4 − 2 = 14 usable hosts
+Mask = 255.255.255.240 (11110000);  block size = 256 − 240 = 16</pre></div></div>
+
+  <div class="q"><div class="qh"><span>D5 · Find the Network ID and Broadcast ID of 192.168.225.212/27 (slide)</span></div>
+    <div class="a"><pre class="work">Mask 255.255.255.224; block = 32; multiples: 0, 32, 64, 96, 128, 160, 192, 224
+212 is in the 192 block → Network ID 192.168.225.192;  Broadcast ID 192.168.225.223
+Hosts 192.168.225.193 – 192.168.225.222 (30 hosts)</pre></div></div>
+
+  <div class="q"><div class="qh"><span>D6 · What subnet do 192.168.5.57/27 and 192.168.29.219/29 belong to? (slide)</span></div>
+    <div class="a"><pre class="work">192.168.5.57/27:    block 32 → 57 is in the 32 block             → 192.168.5.32/27
+192.168.29.219/29:  block 8  → 219 ÷ 8 = 27 r 3 → 27 × 8 = 216  → 192.168.29.216/29</pre></div></div>
+
+  <div class="q"><div class="qh"><span>D7 · What is the broadcast address of the network 192.168.91.78/26 belongs to? (slide)</span></div>
+    <div class="a"><pre class="work">Block 64 → 78 is in the 64 block; next network is 128 → broadcast = 192.168.91.127</pre></div></div>
+
+  <div class="q"><div class="qh"><span>D8 · Give the network, host range and broadcast of 200.10.5.130/28</span></div>
+    <div class="a"><pre class="work">Block 16 → 130 ÷ 16 = 8 r 2 → 8 × 16 = 128
+Network 200.10.5.128;  hosts 200.10.5.129 – 200.10.5.142;  broadcast 200.10.5.143;  14 hosts</pre></div></div>
+
+  <div class="q"><div class="qh"><span>D9 · Give the network, broadcast and number of hosts of 172.30.99.14/22</span></div>
+    <div class="a"><pre class="work">/22 → mask 255.255.252.0 → block 4 in the third octet
+99 ÷ 4 = 24 r 3 → 24 × 4 = 96 → network 172.30.96.0
+Next network 172.30.100.0 → broadcast 172.30.99.255
+Hosts = 2^10 − 2 = 1,022   (172.30.96.1 – 172.30.99.254)</pre></div></div>
+
+  <div class="q"><div class="qh"><span>D10 · You are given 10.0.0.0/8 and must create 2000 subnets. What prefix, and how many hosts in each? (slide)</span></div>
+    <div class="a"><pre class="work">2^11 = 2048 ≥ 2000 → borrow 11 bits → prefix = 8 + 11 = /19
+Host bits = 32 − 19 = 13 → 2^13 − 2 = 8,190 hosts per subnet</pre></div></div>
+
+  <div class="q"><div class="qh"><span>D11 · Divide 172.22.0.0/16 into 500 subnets. What prefix? How many hosts each? (slide)</span></div>
+    <div class="a"><pre class="work">2^9 = 512 ≥ 500 → borrow 9 bits → /25
+Host bits = 7 → 2^7 − 2 = 126 hosts per subnet</pre></div></div>
+
+  <div class="q"><div class="qh"><span>D12 · Divide 192.168.20.0/24 into 8 equal subnets. Which one holds 192.168.20.75?</span></div>
+    <div class="a"><pre class="work">2^3 = 8 → borrow 3 → /27; mask 255.255.255.224; block 32; 30 hosts each
+Subnets: .0, .32, .64, .96, .128, .160, .192, .224
+75 is in the 64 block → 192.168.20.64/27; hosts .65 – .94; broadcast 192.168.20.95</pre></div></div>
+
+  <div class="q"><div class="qh"><span>D13 · In the /27 network that contains 192.168.40.200, is .200 a host, the network address or the broadcast? What about .223?</span></div>
+    <div class="a"><pre class="work">Block 32 → the block is 192 – 223
+192.168.40.192 = network address;  192.168.40.223 = broadcast address
+192.168.40.200 lies between them → a valid host address</pre></div></div>
+
+  <div class="q"><div class="qh"><span>D14 · Harder: find the network and broadcast of 10.50.200.77/12</span></div>
+    <div class="a"><pre class="work">/12 → the mask stops in the second octet: 12 − 8 = 4 bits → mask value 240 → mask 255.240.0.0
+Block = 256 − 240 = 16 in the second octet → 50 ÷ 16 = 3 r 2 → 3 × 16 = 48
+Network 10.48.0.0;  next network 10.64.0.0 → broadcast 10.63.255.255</pre></div></div>
+</section>
+
+<!-- ============================ QUICK-FIRE ============================ -->
+<section class="card" id="quick">
+  <h2>Quick-fire basics · 24 one-liners</h2>
+  <p class="lead">Short questions in the style of your two quizzes, six per professor. None is copied from the quizzes. Cover the answer line, say yours aloud, then check.</p>
+
+  <div class="sect"><h3>Networks</h3><span>Prof. Darryl</span></div>
+  <div class="q"><div class="qh"><span>Q1 · At which OSI layer does a switch work, and what address does it use?</span></div><div class="a"><p>Layer 2, data link. It uses MAC addresses.</p></div></div>
+  <div class="q"><div class="qh"><span>Q2 · What is the data unit at the transport, network and data link layers?</span></div><div class="a"><p>Segment, packet, frame.</p></div></div>
+  <div class="q"><div class="qh"><span>Q3 · What is the default subnet mask of the address 150.20.3.4?</span></div><div class="a"><p>First octet 150 is in 128–191, so class B: 255.255.0.0.</p></div></div>
+  <div class="q"><div class="qh"><span>Q4 · What is the network address of host 10.20.30.40 with mask 255.255.0.0?</span></div><div class="a"><p>10.20.0.0. The mask keeps the first two octets; the host part becomes 0.</p></div></div>
+  <div class="q"><div class="qh"><span>Q5 · Which protocol finds the MAC address for a known IP address?</span></div><div class="a"><p>ARP, the Address Resolution Protocol.</p></div></div>
+  <div class="q"><div class="qh"><span>Q6 · How many usable hosts are there in a /27 network?</span></div><div class="a"><p>Host bits = 32 − 27 = 5, so 2<sup>5</sup> − 2 = 30.</p></div></div>
+
+  <div class="sect"><h3>Fundamentals and web</h3><span>Prof. Keerthana (assumed)</span></div>
+  <div class="q"><div class="qh"><span>Q7 · A hacker changes the amount in a bank transfer while it is in transit. Which principle is violated?</span></div><div class="a"><p>Integrity: the data was changed without authorisation.</p></div></div>
+  <div class="q"><div class="qh"><span>Q8 · A cipher turns STOP into TSPO by swapping neighbouring letters. Which type is it?</span></div><div class="a"><p>Transposition: the same letters in new positions.</p></div></div>
+  <div class="q"><div class="qh"><span>Q9 · Riya wants to send Arjun a confidential message using public-key encryption. Whose key does she use, and which one?</span></div><div class="a"><p>Arjun's public key. Only Arjun's private key can decrypt it.</p></div></div>
+  <div class="q"><div class="qh"><span>Q10 · Staff are trained every quarter to spot fake emails. Is this people, policy or technology?</span></div><div class="a"><p>People.</p></div></div>
+  <div class="q"><div class="qh"><span>Q11 · Name the three information states of the McCumber cube.</span></div><div class="a"><p>Transmission, storage and processing.</p></div></div>
+  <div class="q"><div class="qh"><span>Q12 · A user submits a registration form. Which HTTP method carries the data?</span></div><div class="a"><p>POST. GET is used to retrieve a page.</p></div></div>
+
+  <div class="sect"><h3>Ethical hacking</h3><span>Prof. Samarendranath</span></div>
+  <div class="q"><div class="qh"><span>Q13 · What two things make hacking "ethical"?</span></div><div class="a"><p>Written permission and an agreed scope.</p></div></div>
+  <div class="q"><div class="qh"><span>Q14 · Is looking up a company's domain in whois passive or active reconnaissance?</span></div><div class="a"><p>Passive: it does not touch the target's own systems.</p></div></div>
+  <div class="q"><div class="qh"><span>Q15 · A caller pretends to be from IT and asks for a password. Which type of social engineering?</span></div><div class="a"><p>Vishing (voice phishing), using a pretext.</p></div></div>
+  <div class="q"><div class="qh"><span>Q16 · Which of the four steps belongs to management: vulnerability, vulnerability assessment, risk assessment or exploitation?</span></div><div class="a"><p>Risk assessment: deciding by likelihood × impact what deserves attention and budget.</p></div></div>
+  <div class="q"><div class="qh"><span>Q17 · On what kind of network device is passive sniffing possible?</span></div><div class="a"><p>A hub, because it sends all traffic to every port.</p></div></div>
+  <div class="q"><div class="qh"><span>Q18 · A tester is given no information about the target. Which type of test?</span></div><div class="a"><p>Black box.</p></div></div>
+
+  <div class="sect"><h3>Risk management</h3><span>Prof. Gurudutt</span></div>
+  <div class="q"><div class="qh"><span>Q19 · How does ISO 31000 define risk?</span></div><div class="a"><p>The effect of uncertainty on objectives. It can be positive or negative.</p></div></div>
+  <div class="q"><div class="qh"><span>Q20 · A risk scores likelihood 3, impact 4, detection difficulty 5. What is its FMEA risk value?</span></div><div class="a"><p>3 × 4 = 12; 12 × 5 = 60.</p></div></div>
+  <div class="q"><div class="qh"><span>Q21 · Buying cyber insurance is which risk response?</span></div><div class="a"><p>Transfer.</p></div></div>
+  <div class="q"><div class="qh"><span>Q22 · Backups run every 2 hours. What is the most data that can be lost, and which objective does that relate to?</span></div><div class="a"><p>Up to 2 hours of data. That is the recovery point objective (RPO).</p></div></div>
+  <div class="q"><div class="qh"><span>Q23 · Which is certifiable: ISO 27001 or ISO 27002?</span></div><div class="a"><p>ISO 27001. ISO 27002 is a code of practice.</p></div></div>
+  <div class="q"><div class="qh"><span>Q24 · Under which NIST function does "log monitoring" fall?</span></div><div class="a"><p>Detect.</p></div></div>
+</section>
+
+</main>
+<script>
+(function(){
+  var P=document.body.getAttribute('data-page')||'p';
+  var st={get:function(k){try{return localStorage.getItem('cs26.'+k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem('cs26.'+k,v)}catch(e){}}};
+  var t=st.get('theme');if(t)document.documentElement.setAttribute('data-theme',t);
+  var tb=document.getElementById('theme');
+  if(tb)tb.addEventListener('click',function(){
+    var c=document.documentElement.getAttribute('data-theme');
+    if(!c)c=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+    var n=c==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);st.set('theme',n);
+  });
+  var boxes=[].slice.call(document.querySelectorAll('input[type=checkbox][data-k]'));
+  function meter(){
+    [].slice.call(document.querySelectorAll('[data-meter]')).forEach(function(m){
+      var g=m.getAttribute('data-meter');
+      var bs=boxes.filter(function(b){return g==='all'||b.getAttribute('data-g')===g});
+      var d=bs.filter(function(b){return b.checked}).length;
+      var bar=m.querySelector('i');if(bar)bar.style.width=(bs.length?Math.round(100*d/bs.length):0)+'%';
+      var lab=m.parentNode.querySelector('[data-count]');if(lab)lab.textContent=d+' of '+bs.length+' done';
+    });
+  }
+  boxes.forEach(function(b){
+    var k=P+'.'+b.getAttribute('data-k');
+    if(st.get(k)==='1')b.checked=true;
+    b.addEventListener('change',function(){st.set(k,b.checked?'1':'0');meter()});
+  });
+  meter();
+
+  /* tabs (guide) */
+  var tb2=[].slice.call(document.querySelectorAll('#tabs button'));
+  if(tb2.length){
+    var show=function(id){
+      [].slice.call(document.querySelectorAll('.tabpane')).forEach(function(p){p.classList.toggle('on',p.id===id)});
+      tb2.forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-tab')===id?'true':'false')});
+      [].slice.call(document.querySelectorAll('#toc [data-pane]')).forEach(function(g){g.hidden=g.getAttribute('data-pane')!==id});
+      st.set('tab',id);
+    };
+    var route=function(){
+      var h=decodeURIComponent(location.hash.slice(1));if(!h)return false;
+      var el=document.getElementById(h);if(!el)return false;
+      var pane=el.classList.contains('tabpane')?el:el.closest('.tabpane');if(!pane)return false;
+      show(pane.id);if(el!==pane){try{el.scrollIntoView({behavior:'instant',block:'start'})}catch(e){el.scrollIntoView()}}else window.scrollTo(0,0);return true;
+    };
+    tb2.forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-tab'));window.scrollTo(0,0)})});
+    window.addEventListener('hashchange',route);
+    if(!route()){var last=st.get('tab');show(last&&document.getElementById(last)?last:tb2[0].getAttribute('data-tab'))}
+  }
+  var ha=document.getElementById('hideans');
+  if(ha)ha.addEventListener('click',function(){
+    var on=document.body.classList.toggle('hideans');
+    ha.textContent=on?'Show answers':'Hide answers (test mode)';
+  });
+})();
+</script>
+</body>
+</html>
