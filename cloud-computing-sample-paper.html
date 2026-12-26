@@ -1,0 +1,576 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sample paper with answers, ADS 6602</title><style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#000;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:auto;padding:22px max(16px,4vw) 70px}
+h1,h2,h3,.n{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Serif",serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(32px,8vw,46px);margin:0 0 8px}h2{font-size:clamp(25px,6.4vw,32px);margin:46px 0 10px;padding-top:14px;border-top:3px solid #000}h3{font-size:20px;margin:26px 0 6px}h4{font-size:17px;margin:20px 0 4px}
+p{margin:0 0 12px}ul,ol{margin:0 0 14px;padding-left:1.35em}li{margin-bottom:6px}li>p{margin:0}a{color:#000;text-underline-offset:3px}
+.bar{position:sticky;top:0;background:#fff;border-bottom:1px solid #000;z-index:5}.bar div{max-width:760px;margin:auto;padding:6px max(16px,4vw);display:flex;gap:8px;justify-content:space-between}
+.bar a,.bar button{font-family:inherit;font-size:15px;font-weight:600;line-height:1;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1.5px solid #000;background:#fff;color:#000;text-decoration:none;cursor:pointer}.bar button{background:#000;color:#fff}
+:focus-visible{outline:3px solid #000;outline-offset:3px}
+details.q{border-top:1.5px solid #000}
+details.q>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:42px minmax(0,1fr) 22px;gap:4px 8px;padding:16px 0}summary::-webkit-details-marker{display:none}
+summary .n{font-size:30px;font-weight:700;line-height:1}summary b{font-size:17.5px;line-height:1.35;display:block}summary small{display:block;font-size:14.5px;color:#444;margin-top:4px}
+details.q>summary::after{content:"+";font-size:28px;line-height:1;text-align:right}details.q[open]>summary::after{content:"\2212"}
+.in{padding:0 0 26px}
+.quick{background:#eee;padding:13px 15px;margin:0 0 18px}.quick>:last-child,.hook>:last-child,.trap>:last-child,.addb>:last-child{margin-bottom:0}
+.hook{background:#000;color:#fff;padding:12px 15px;margin:16px 0}.trap{border:2px solid #000;padding:12px 15px;margin:16px 0}.addb{border:1.5px dashed #000;padding:12px 15px;margin:16px 0}
+.add{display:inline-block;border:1.2px dashed currentColor;font-size:13px;font-weight:700;line-height:1.4;padding:0 5px}
+.calc{border-left:0;background:#f3f3f3;padding:12px 15px;margin:0 0 14px;font-variant-numeric:tabular-nums;line-height:1.8}
+figure{margin:18px 0 20px;break-inside:avoid;border:1px solid #bbb;padding:12px}svg{width:100%;max-width:520px;height:auto;display:block;margin:auto;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}figcaption{font-size:14.5px;line-height:1.5;margin-top:8px;color:#222}.dt{font-size:14px;font-weight:700;margin-bottom:8px}.dt::before{content:"\270E\FE0E  "}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45;margin:0 0 16px}th,td{border:1px solid #888;padding:7px 8px;text-align:left;vertical-align:top}th{background:#e8e8e8}td:first-child{font-weight:600}
+.ask{border:2px solid #000;padding:14px 15px;margin:22px 0 0;break-inside:avoid-page}.ask p:last-child,.ask ul:last-child{margin-bottom:0}.ask .m{float:right;font-weight:700;margin-left:12px}
+.ansr{border:2px solid #000;border-top:0;padding:14px 15px;margin:0 0 26px;background:#fff}.ansr::before{content:"Answer";display:inline-block;background:#000;color:#fff;font-weight:700;font-size:14px;padding:2px 9px;margin-bottom:10px}.hide .ansr{display:none}.hide .ask{margin-bottom:26px}
+.ansr>:last-child{margin-bottom:0}.mk{font-weight:700;white-space:nowrap}
+.tree,.tree ul{list-style:none;margin:0;padding:0}.tree ul{margin-left:13px;padding-left:20px;border-left:1.6px solid #000}.tree ul li{position:relative;margin:0;padding:6px 0}.tree ul li::before{content:"";position:absolute;left:-20px;top:19px;width:15px;border-top:1.6px solid #000}.tree ul li:last-child::after{content:"";position:absolute;left:-22px;top:20px;bottom:0;width:4px;background:#fff}
+.tree details{margin:0 0 6px}.tree summary{cursor:pointer;border:1.6px solid #000;padding:10px 12px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}.tree summary::after{content:"+"}.tree details[open]>summary{background:#000;color:#fff}.tree details[open]>summary::after{content:"\2212"}.tree small{font-size:14.5px;font-weight:400}
+@media(max-width:480px){figure{margin-inline:-10px;padding:10px 6px!important}figcaption,.dt{margin-left:6px;margin-right:6px}}
+@media(max-width:400px){table{font-size:14px}th,td{padding:6px;hyphens:auto;overflow-wrap:break-word}}
+@media(max-width:620px){table.w4 thead th:first-child{display:none}table.w4 tr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}table.w4 td:first-child{grid-column:1/-1;background:#e8e8e8;border-bottom:0;padding:4px 8px}table.w4 thead th{background:#000;color:#fff}table.w4 td,table.w4 th{font-size:14.5px;overflow-wrap:break-word;hyphens:auto;border-width:0 1px 1px 0;border-color:#888}table.w4{border:1px solid #888;display:block}table.w4 thead,table.w4 tbody{display:block}}
+@media print{.bar{display:none}body{font-size:11pt}main{max-width:none;padding:0}h2{break-after:avoid}figure{max-width:420px}.hook,.quick,th,.calc{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body><div class="bar"><div><a href="#contents">Contents</a><button id="ha">Hide answers</button></div></div><main><h1>Sample end-term paper</h1>
+<p><strong>Cloud Computing for Business, ADS 6602.</strong> MBA AI and DS, Term 5. 50 marks. 120 minutes. Closed book.</p>
+<p>Each answer comes right after its question. To test yourself first, tap <strong>Hide answers</strong> at the top.</p>
+<p>This is a practice paper that I set. Your outline gives only "closed book, 120 minutes, CO1 and CO2". The 50 marks and the three sections are my assumption. The companies and their numbers are made up.</p>
+<h2 id="contents">Paper at a glance</h2>
+
+<table class="w4" style="--n:3">
+<thead>
+<tr>
+<th>Section</th>
+<th>Questions</th>
+<th>Marks</th>
+<th>Minutes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reading</td>
+<td>Choose your questions</td>
+<td>0</td>
+<td>5</td>
+</tr>
+<tr>
+<td><a href="#sa">Section A</a></td>
+<td>All 5, 2 marks each</td>
+<td>10</td>
+<td>15</td>
+</tr>
+<tr>
+<td><a href="#sb">Section B</a></td>
+<td>Any 4 of 6, 5 marks each</td>
+<td>20</td>
+<td>40</td>
+</tr>
+<tr>
+<td><a href="#sc">Section C</a></td>
+<td>C1, then C2 or C3, 10 marks each</td>
+<td>20</td>
+<td>50</td>
+</tr>
+<tr>
+<td>Checking</td>
+<td>Sums, labels, underlining</td>
+<td>0</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<h4>How it follows your outline</h4>
+<table>
+<thead>
+<tr>
+<th>Outline topic</th>
+<th>Session</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Introduction to cloud</td>
+<td>1 and 2</td>
+<td>B6</td>
+</tr>
+<tr>
+<td>Cloud paradigms</td>
+<td>3</td>
+<td>B1</td>
+</tr>
+<tr>
+<td>Delivery models</td>
+<td>4</td>
+<td>A5, C2(b)</td>
+</tr>
+<tr>
+<td>Deployment models</td>
+<td>5</td>
+<td>C2(a)</td>
+</tr>
+<tr>
+<td>Cloud-enabling technology</td>
+<td>6</td>
+<td>A3</td>
+</tr>
+<tr>
+<td>Management mechanisms</td>
+<td>7</td>
+<td>A1, B1</td>
+</tr>
+<tr>
+<td>Infrastructure mechanisms</td>
+<td>9</td>
+<td>A2, B2, C2(c)</td>
+</tr>
+<tr>
+<td>Cost metrics and pricing</td>
+<td>11</td>
+<td>A4, B5, C1</td>
+</tr>
+<tr>
+<td>Service quality and SLAs</td>
+<td>13</td>
+<td>B4</td>
+</tr>
+<tr>
+<td>Migration (objective 6)</td>
+<td>None</td>
+<td>B3, C3</td>
+</tr>
+</tbody>
+</table>
+<p>The marks in square brackets show where each mark comes from. The split is mine.</p>
+<h2 id="sa">Section A</h2>
+
+<p>Answer all five. 5 × 2 = 10 marks.</p>
+<div class="ask">
+<p><span class="m">2</span> <strong>A1.</strong> Define elasticity. Give one business example.</p>
+</div>
+<div class="ansr">
+<p><strong>Elasticity</strong> is the ability to quickly add and release computing resources as demand rises and falls. <span class="mk">[1]</span></p>
+<p><strong>Example:</strong> an e-commerce site adds servers for Big Billion Day and releases them after the sale. So it pays only for what it uses. <span class="mk">[1]</span></p>
+</div>
+<div class="ask">
+<p><span class="m">2</span> <strong>A2.</strong> What is an edge location? Can a company host its full database there?</p>
+</div>
+<div class="ansr">
+<p>An <strong>edge location</strong> is a small data centre placed close to users, also known as a Point of Presence. It is mainly used for caching, for faster response. <span class="mk">[1]</span></p>
+<p><strong>No.</strong> Edge locations do not usually host full applications or databases, and do not offer all the services. <span class="mk">[1]</span></p>
+</div>
+<div class="ask">
+<p><span class="m">2</span> <strong>A3.</strong> State two differences between a Type-1 and a Type-2 hypervisor.</p>
+</div>
+<div class="ansr">
+<table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Type-1</th>
+<th>Type-2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Runs on <span class="mk">[1]</span></td>
+<td>Directly on system hardware</td>
+<td>On top of a host operating system</td>
+</tr>
+<tr>
+<td>Used in <span class="mk">[1]</span></td>
+<td>Data centres</td>
+<td>Personal computers</td>
+</tr>
+</tbody>
+</table>
+<p>If time allows, add this drawing.</p>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 210" role="img" aria-label="Type-1 and Type-2 hypervisor stacks"><text x="88" y="14" font-size="14" text-anchor="middle" fill="#000" font-weight="700">Type-1</text><text x="272" y="14" font-size="14" text-anchor="middle" fill="#000" font-weight="700">Type-2</text><rect x="4" y="56" width="168" height="30" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="88.0" y="75.7" font-size="13" text-anchor="middle" fill="#000">Apps</text><rect x="4" y="88" width="168" height="30" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="88.0" y="107.7" font-size="13" text-anchor="middle" fill="#000">Guest OS</text><rect x="4" y="120" width="168" height="30" fill="#000" stroke="#000" stroke-width="1.6"/><text x="88.0" y="139.7" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">HYPERVISOR</text><rect x="4" y="152" width="168" height="30" fill="#e4e4e4" stroke="#000" stroke-width="1.6"/><text x="88.0" y="171.7" font-size="13" text-anchor="middle" fill="#000">CPU, RAM, NIC</text><rect x="188" y="24" width="168" height="30" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="272.0" y="43.7" font-size="13" text-anchor="middle" fill="#000">Apps</text><rect x="188" y="56" width="168" height="30" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="272.0" y="75.7" font-size="13" text-anchor="middle" fill="#000">Guest OS</text><rect x="188" y="88" width="168" height="30" fill="#000" stroke="#000" stroke-width="1.6"/><text x="272.0" y="107.7" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">HYPERVISOR</text><rect x="188" y="120" width="168" height="30" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="272.0" y="139.7" font-size="13" text-anchor="middle" fill="#000">Desktop (host) OS</text><rect x="188" y="152" width="168" height="30" fill="#e4e4e4" stroke="#000" stroke-width="1.6"/><text x="272.0" y="171.7" font-size="13" text-anchor="middle" fill="#000">CPU, RAM, NIC</text><text x="88" y="204" font-size="13" text-anchor="middle" fill="#000">Data centres</text><text x="272" y="204" font-size="13" text-anchor="middle" fill="#000">Personal computers</text></svg><figcaption>Slide 39. Draw both stacks to the same floor. The one extra box in Type-2 is the whole difference.</figcaption></figure>
+</div>
+<div class="ask">
+<p><span class="m">2</span> <strong>A4.</strong> A project VM runs 9 hours a day for 20 days at $0.40 per hour, pay-as-you-go. Find the bill. Name one risk of this pricing model.</p>
+</div>
+<div class="ansr">
+<div class="calc">
+<p>Hours = 9 × 20 = 180<br>Bill = 180 × 0.40 = <strong>$72</strong> <span class="mk">[1]</span></p>
+</div>
+<p><strong>Risk:</strong> forgotten resources. If nobody turns the VM off, it keeps billing. <span class="mk">[1]</span> (Also correct: it can be more expensive than other models.)</p>
+</div>
+<div class="ask">
+<p><span class="m">2</span> <strong>A5.</strong> "Google is a SaaS company." Correct this statement.</p>
+</div>
+<div class="ansr">
+<p>The product decides the model, not the company. <span class="mk">[1]</span></p>
+<p>Google offers all three: SaaS (Gmail, Google Docs), PaaS (Google App Engine) and IaaS (Google Compute Engine). <span class="mk">[1]</span></p>
+</div>
+<h2 id="sb">Section B</h2>
+
+<p>Answer any four. 4 × 5 = 20 marks.</p>
+<div class="ask">
+<p><span class="m">5</span> <strong>B1.</strong> Draw the graph of on-premises capacity against demand. Mark over-provisioning and under-provisioning. Explain how cloud solves the problem.</p>
+</div>
+<div class="ansr">
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 222" role="img" aria-label="On-premises capacity staircase against demand curve"><path d="M38 8V200H352" fill="none" stroke="#000" stroke-width="2"/><text x="300" y="218" font-size="13" text-anchor="middle" fill="#000">Time</text><text x="22" y="106.0" font-size="13" text-anchor="middle" fill="#000" transform="rotate(-90 22 106.0)">Capacity</text><path d="M39 146H95V118H155V90H218V64H288V42H350" fill="none" stroke="#000" stroke-width="3"/><path d="M39 198C62 146 100 144 150 136S205 116 236 66S300 16 350 28" fill="none" stroke="#000" stroke-width="2.6" stroke-dasharray="7 5"/><text x="46" y="76" font-size="13" text-anchor="start" fill="#000" font-weight="700">Capacity bought</text><text x="178" y="164" font-size="13" text-anchor="start" fill="#000" font-weight="700">Actual demand</text><text x="186" y="108" font-size="12" text-anchor="middle" fill="#000" font-weight="700">IDLE</text><text x="172" y="30" font-size="12" text-anchor="start" fill="#000" font-weight="700">SHORTFALL</text><path d="M250 32L268 48" fill="none" stroke="#000" stroke-width="1.6"/></svg><figcaption>Slide 47. Solid staircase = capacity you bought. Dashed curve = demand. Staircase above curve is <strong>over-provisioning</strong> (idle money). Curve above staircase is <strong>under-provisioning</strong> (slow systems, outages).</figcaption></figure>
+<p>Correct axes, staircase, demand curve and both gaps marked. <span class="mk">[2]</span></p>
+<p><strong>The problem.</strong> On-premises capacity runs in a loop: a large initial investment, wait for it to get full, then buy more. Actual demand does not match this staircase. <span class="mk">[1]</span></p>
+<ul>
+<li><strong>Over-provisioning:</strong> idle capacity, so money is wasted.</li>
+<li><strong>Under-provisioning:</strong> slow systems and outages, so customers are dissatisfied. <span class="mk">[1]</span></li>
+</ul>
+<p><strong>The cloud solution.</strong> Auto-scaling increases or decreases resources dynamically. Capacity follows demand, and the company pays only for what it uses. <span class="mk">[1]</span></p>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 182" role="img" aria-label="Cloud capacity following demand"><path d="M38 8V160H352" fill="none" stroke="#000" stroke-width="2"/><text x="300" y="178" font-size="13" text-anchor="middle" fill="#000">Time</text><text x="22" y="86.0" font-size="13" text-anchor="middle" fill="#000" transform="rotate(-90 22 86.0)">Capacity</text><path d="M39 158C90 120 130 112 180 92S270 24 350 34" fill="none" stroke="#000" stroke-width="2.6" stroke-dasharray="7 5"/><path d="M39 146H60V130H84V116H112V104H146V92H176V78H204V58H232V40H262V22H350" fill="none" stroke="#000" stroke-width="2.4"/><text x="56" y="84" font-size="13" text-anchor="start" fill="#000" font-weight="700">Cloud capacity</text><text x="222" y="124" font-size="13" text-anchor="start" fill="#000" font-weight="700">Demand</text></svg><figcaption>Slide 48. With auto-scaling, capacity goes up in small steps and stays just above demand.</figcaption></figure>
+</div>
+<div class="ask">
+<p><span class="m">5</span> <strong>B2.</strong> A data centre offers 99.982% availability. Calculate its annual downtime. Identify its tier and give two features. Should a small firm pay for it to host a rarely used internal website?</p>
+</div>
+<div class="ansr">
+<p><strong>Calculation</strong> <span class="mk">[2]</span></p>
+<div class="calc">
+<p>Downtime = (100% − 99.982%) × 8,760 hours<br>= 0.00018 × 8,760<br>= 1.58, about <strong>1.6 hours a year</strong></p>
+</div>
+<p><strong>Tier 3.</strong> <span class="mk">[1]</span> Two features: <span class="mk">[1]</span></p>
+<ul>
+<li>It has one extra power source and can sustain a 72-hour power outage.</li>
+<li>Its components can be maintained while operations continue.</li>
+</ul>
+<p><strong>Recommendation.</strong> No. A rarely used internal website has a low uptime need. Tier 1 is the cheapest and suits small businesses with less demanding uptime needs, even with 28.8 hours of downtime a year. <span class="mk">[1]</span></p>
+</div>
+<div class="ask">
+<p><span class="m">5</span> <strong>B3.</strong> Distinguish (i) Rehost and Relocate, (ii) Retire and Retain. Give an example of each.</p>
+</div>
+<div class="ansr">
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rehost <span class="mk">[1]</span></td>
+<td>Lift and shift. Move the application without significant change.</td>
+<td>Old on-premises server to EC2</td>
+</tr>
+<tr>
+<td>Relocate <span class="mk">[1]</span></td>
+<td>Move the entire infrastructure environment together</td>
+<td>Emergency data centre exit</td>
+</tr>
+<tr>
+<td>Retire <span class="mk">[1]</span></td>
+<td>Decommission what is redundant and no longer used, after checking dependencies</td>
+<td>A reporting tool nobody opens</td>
+</tr>
+<tr>
+<td>Retain <span class="mk">[1]</span></td>
+<td>Decide not to move it right now. Keep it running on-premises.</td>
+<td>Sensitive records that the law keeps on local servers</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key difference.</strong> Rehost moves one application, but Relocate moves everything. Retire ends the system, but Retain keeps it alive in the old place. <span class="mk">[1]</span></p>
+</div>
+<div class="ask">
+<p><span class="m">5</span> <strong>B4.</strong> A vendor's SLA says only: "We promise 99.9% uptime. Credits on request." Identify five things missing from this SLA and say why each matters.</p>
+</div>
+<div class="ansr">
+<p>An SLA is a formal contract that must define the service, its quality, and what happens on failure. This one gives only an uptime number. Any five of these: half a mark for the point, half for the reason. <span class="mk">[5]</span></p>
+<table>
+<thead>
+<tr>
+<th>Missing</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Service scope</td>
+<td>We do not know which services and regions the 99.9% covers</td>
+</tr>
+<tr>
+<td>Measurement rules</td>
+<td>No monitoring method or reporting period, so uptime cannot be checked</td>
+</tr>
+<tr>
+<td>Incident handling</td>
+<td>No escalation path or RCA timeline during an outage</td>
+</tr>
+<tr>
+<td>RPO/RTO</td>
+<td>No limit on data loss or recovery time</td>
+</tr>
+<tr>
+<td>Maintenance</td>
+<td>No notice of planned downtime, so work may stop in business hours</td>
+</tr>
+<tr>
+<td>Remedies</td>
+<td>"On request" gives no amount and no claim process</td>
+</tr>
+<tr>
+<td>Exclusions</td>
+<td>We do not know what voids the SLA, such as misconfiguration or external networks</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Extra line for a better answer:</strong> even 99.9% allows 0.001 × 8,760 = 8.76 hours of downtime a year.</p>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 217" role="img" aria-label="SLA questions and contents"><rect x="4" y="4" width="352" height="32" fill="#000" stroke="#000" stroke-width="1.6"/><text x="180.0" y="25.0" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">SLA: A FORMAL CONTRACT</text><path d="M16 36V184" fill="none" stroke="#000" stroke-width="1.6"/><path d="M16 58H36" fill="none" stroke="#000" stroke-width="1.6"/><path d="M16 105H36" fill="none" stroke="#000" stroke-width="1.6"/><path d="M16 184H36" fill="none" stroke="#000" stroke-width="1.6"/><rect x="36" y="44" width="320" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="46" y="61" font-size="13.5" text-anchor="start" fill="#000" font-weight="700">What service will be delivered?</text><text x="46" y="78" font-size="12.5" text-anchor="start" fill="#000">1 Service scope</text><rect x="36" y="91" width="320" height="72" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="46" y="108" font-size="13.5" text-anchor="start" fill="#000" font-weight="700">What quality is guaranteed?</text><text x="46" y="125" font-size="12.5" text-anchor="start" fill="#000">2 SLO targets   3 Measurement rules</text><text x="46" y="141" font-size="12.5" text-anchor="start" fill="#000">4 Incident handling   5 RPO/RTO</text><text x="46" y="157" font-size="12.5" text-anchor="start" fill="#000">6 Maintenance</text><rect x="36" y="170" width="320" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="46" y="187" font-size="13.5" text-anchor="start" fill="#000" font-weight="700">What if the provider fails?</text><text x="46" y="204" font-size="12.5" text-anchor="start" fill="#000">7 Remedies   8 Exclusions</text></svg><figcaption>Slides 153 and 154. The 3 questions and the 8 contents are from the slides. Grouping them like this is mine, to help you remember.</figcaption></figure>
+</div>
+<div class="ask">
+<p><span class="m">5</span> <strong>B5.</strong> Recommend a pricing model, with a reason, for each: (i) a payroll database that runs all day for the next three years, (ii) a 10-hour model training job, (iii) a two-week pilot with unknown traffic, (iv) a new app that wants students to try it, (v) an office email suite for 200 staff.</p>
+</div>
+<div class="ansr">
+<p>One mark each: half for the model, half for the reason. <span class="mk">[5]</span></p>
+<table>
+<thead>
+<tr>
+<th>Workload</th>
+<th>Model</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(i) Payroll database</td>
+<td>Reserved, 3 years</td>
+<td>Steady use. Lower price and a predictable budget.</td>
+</tr>
+<tr>
+<td>(ii) Training job</td>
+<td>Spot</td>
+<td>It can be interrupted. Save progress every 5 to 10 minutes and continue from the checkpoint.</td>
+</tr>
+<tr>
+<td>(iii) Pilot</td>
+<td>Pay-as-you-go</td>
+<td>Unpredictable, short, no long-term contract</td>
+</tr>
+<tr>
+<td>(iv) Student app</td>
+<td>Freemium</td>
+<td>Free up to a limit. Low friction brings users into the ecosystem.</td>
+</tr>
+<tr>
+<td>(v) Email suite</td>
+<td>Per user per month</td>
+<td>Usual SaaS pricing. Cost = 200 × price per user, regardless of hours.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="ask">
+<p><span class="m">5</span> <strong>B6.</strong> Compare on-premises, colocation and cloud on ownership, cost type, speed of getting capacity, forecasting risk and focus on clients.</p>
+</div>
+<div class="ansr">
+<p>One mark for each row. <span class="mk">[5]</span></p>
+<table class="w4" style="--n:3">
+<thead>
+<tr>
+<th>Point</th>
+<th>On-premises</th>
+<th>Colocation</th>
+<th>Cloud</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ownership</td>
+<td>You own servers and building</td>
+<td>You own servers, they own the building</td>
+<td>Provider owns everything, you rent</td>
+</tr>
+<tr>
+<td>Cost type</td>
+<td>Huge CapEx, plus running cost</td>
+<td>CapEx for equipment, OpEx for monthly fee</td>
+<td>Variable, pay as you use</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Slow procurement</td>
+<td>Similar time</td>
+<td>Quick to start and end</td>
+</tr>
+<tr>
+<td>Forecasting</td>
+<td>Your risk</td>
+<td>Still your risk</td>
+<td>No need to guess</td>
+</tr>
+<tr>
+<td>Client focus</td>
+<td>Less</td>
+<td>More</td>
+<td>Most</td>
+</tr>
+</tbody>
+</table>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 134" role="img" aria-label="Who owns what in on-premises, colocation and cloud"><text x="60" y="14" font-size="13.5" text-anchor="middle" fill="#000" font-weight="700">On-premises</text><rect x="4" y="22" width="113" height="52" fill="#000" stroke="#000" stroke-width="1.6"/><text x="60.5" y="36.9" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">Servers, storage,</text><text x="60.5" y="52.5" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">network</text><text x="60.5" y="68.1" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">YOU</text><rect x="4" y="78" width="113" height="52" fill="#000" stroke="#000" stroke-width="1.6"/><text x="60.5" y="92.9" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">Building, power,</text><text x="60.5" y="108.5" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">cooling, security</text><text x="60.5" y="124.1" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">YOU</text><text x="179" y="14" font-size="13.5" text-anchor="middle" fill="#000" font-weight="700">Colocation</text><rect x="123" y="22" width="113" height="52" fill="#000" stroke="#000" stroke-width="1.6"/><text x="179.5" y="36.9" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">Servers, storage,</text><text x="179.5" y="52.5" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">network</text><text x="179.5" y="68.1" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">YOU</text><rect x="123" y="78" width="113" height="52" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="179.5" y="92.9" font-size="12.5" text-anchor="middle" fill="#000">Building, power,</text><text x="179.5" y="108.5" font-size="12.5" text-anchor="middle" fill="#000">cooling, security</text><text x="179.5" y="124.1" font-size="12.5" text-anchor="middle" fill="#000">PROVIDER</text><text x="298" y="14" font-size="13.5" text-anchor="middle" fill="#000" font-weight="700">Cloud</text><rect x="242" y="22" width="113" height="52" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="298.5" y="36.9" font-size="12.5" text-anchor="middle" fill="#000">Servers, storage,</text><text x="298.5" y="52.5" font-size="12.5" text-anchor="middle" fill="#000">network</text><text x="298.5" y="68.1" font-size="12.5" text-anchor="middle" fill="#000">PROVIDER</text><rect x="242" y="78" width="113" height="52" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="298.5" y="92.9" font-size="12.5" text-anchor="middle" fill="#000">Building, power,</text><text x="298.5" y="108.5" font-size="12.5" text-anchor="middle" fill="#000">cooling, security</text><text x="298.5" y="124.1" font-size="12.5" text-anchor="middle" fill="#000">PROVIDER</text></svg><figcaption>Slide 67. Dark = you own it. White = the provider owns it. The dark area shrinks from left to right.</figcaption></figure>
+</div>
+<h2 id="sc">Section C</h2>
+
+<p>C1 is compulsory. Answer either C2 or C3. 2 × 10 = 20 marks.</p>
+<div class="ask">
+<p><span class="m">10</span> <strong>C1.</strong> FreshKart must decide where to run its ordering application for the next 3 years.</p>
+<p><strong>On-premises.</strong> Servers and storage $18,000. Software licences $22,000. Deployment labour $8,000. Every month: power and cooling $900, licensing $400, maintenance $200, admin $2,100.</p>
+<p><strong>Cloud.</strong> Migration and training $6,000. 6 servers deployed, average billed usage 2.5 servers, $1.40 per server-hour, 720 hours a month. Database 400 GB at $0.95 per GB per month. Inbound traffic 900 GB. Outbound traffic 500 GB at $0.12 per GB. Admin $1,000 a month.</p>
+<p>(a) Find the up-front and monthly cost of each option. (4)<br>(b) Find the breakeven month and interpret it. (2)<br>(c) Find the 3-year TCO of each and the savings. (3)<br>(d) Recommend. (1)</p>
+</div>
+<div class="ansr">
+<p><strong>(a) Up-front and monthly costs</strong></p>
+<div class="calc">
+<p><strong>On-premises</strong><br>Up-front = 18,000 + 22,000 + 8,000 = <strong>$48,000</strong> <span class="mk">[½]</span><br>Monthly = 900 + 400 + 200 + 2,100 = <strong>$3,600</strong> <span class="mk">[½]</span></p>
+</div>
+<div class="calc">
+<p><strong>Cloud</strong><br>Up-front = <strong>$6,000</strong> <span class="mk">[½]</span><br>Servers = 2.5 × 1.40 × 720 = $2,520 <span class="mk">[1]</span><br>Database = 400 × 0.95 = $380 <span class="mk">[½]</span><br>Network = 500 × 0.12 = $60 (inbound is normally free) <span class="mk">[½]</span><br>Admin = $1,000<br>Monthly = 2,520 + 380 + 60 + 1,000 = <strong>$3,960</strong> <span class="mk">[½]</span></p>
+</div>
+<p><strong>(b) Breakeven</strong></p>
+<div class="calc">
+<p>6,000 + 3,960m = 48,000 + 3,600m<br>360m = 42,000<br><strong>m ≈ 116.67 months</strong>, about 9.7 years <span class="mk">[1]</span></p>
+</div>
+<p>A breakeven exists, but it is far beyond the 36-month horizon. Cloud costs $360 more every month. But it starts $42,000 lower, so it stays cheaper until about month 117. <span class="mk">[1]</span></p>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 210" role="img" aria-label="Total cost over 36 months for cloud and on-premises"><path d="M44 8V186H352" fill="none" stroke="#000" stroke-width="2"/><path d="M44 180.8L339.2 57.5" fill="none" stroke="#000" stroke-width="3"/><path d="M44 144.5L339.2 32.4" fill="none" stroke="#000" stroke-width="2.6" stroke-dasharray="7 5"/><text x="40" y="183.8" font-size="12" text-anchor="end" fill="#000">$6k</text><text x="40" y="148.5" font-size="12" text-anchor="end" fill="#000">$48k</text><text x="317.2" y="26.4" font-size="13" text-anchor="end" fill="#000" font-weight="700">On-prem $177,600</text><text x="339.2" y="122.8" font-size="13" text-anchor="end" fill="#000" font-weight="700">Cloud $148,560</text><text x="44" y="202" font-size="12" text-anchor="middle" fill="#000">0</text><text x="339.2" y="202" font-size="12" text-anchor="middle" fill="#000">36</text><text x="200" y="206" font-size="13" text-anchor="middle" fill="#000">Months</text></svg><figcaption>FreshKart, drawn to scale. Solid = cloud, dashed = on-prem. The gap narrows but the lines do not meet within 36 months.</figcaption></figure>
+<p><strong>(c) 3-year TCO</strong></p>
+<div class="calc">
+<p>Cloud = 6,000 + (3,960 × 36) = 6,000 + 142,560 = <strong>$148,560</strong> <span class="mk">[1]</span><br>On-prem = 48,000 + (3,600 × 36) = 48,000 + 129,600 = <strong>$177,600</strong> <span class="mk">[1]</span><br>Savings = 177,600 − 148,560 = <strong>$29,040</strong> <span class="mk">[1]</span></p>
+</div>
+<p><strong>(d) Recommendation</strong></p>
+<p>FreshKart should choose cloud. It saves $29,040 over 3 years and needs $42,000 less at the start. Auto-scaling also means paying for 2.5 servers on average, not 6. If the application will run for close to 10 years, the decision should be reviewed. <span class="mk">[1]</span></p>
+</div>
+<div class="ask">
+<p><span class="m">10</span> <strong>C2.</strong> Arogya runs 12 hospitals across India. By law, its patient records must stay in India, under its own control. Its public website gets sudden spikes. Staff email runs on an old server. Its developers want to build a new app without managing servers. One lab system needs a specific operating system that the IT team must control.</p>
+<p>(a) Recommend a deployment model, with reasons. (4)<br>(b) Recommend a delivery model for the email, the new app and the lab system. (3)<br>(c) Explain how it should choose a region and survive an AZ failure. (3)</p>
+</div>
+<div class="ansr">
+<p><strong>(a) Hybrid cloud</strong></p>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 188" role="img" aria-label="Hybrid cloud"><rect x="4" y="4" width="352" height="180" fill="#fff" stroke="#000" stroke-width="2.4"/><text x="180" y="24" font-size="14" text-anchor="middle" fill="#000" font-weight="700">HYBRID CLOUD</text><rect x="14" y="36" width="144" height="136" fill="#e4e4e4" stroke="#000" stroke-width="1.6"/><text x="86" y="56" font-size="13.5" text-anchor="middle" fill="#000" font-weight="700">PRIVATE</text><text x="86" y="76" font-size="13" text-anchor="middle" fill="#000">One organisation</text><text x="86" y="93" font-size="13" text-anchor="middle" fill="#000">Full control</text><rect x="24" y="106" width="124" height="54" fill="#000" stroke="#000" stroke-width="1.6"/><text x="86.0" y="121.9" font-size="12.5" text-anchor="middle" fill="#fff">Sensitive data:</text><text x="86.0" y="137.5" font-size="12.5" text-anchor="middle" fill="#fff">patient records,</text><text x="86.0" y="153.1" font-size="12.5" text-anchor="middle" fill="#fff">accounts</text><rect x="202" y="36" width="144" height="136" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="274" y="56" font-size="13.5" text-anchor="middle" fill="#000" font-weight="700">PUBLIC</text><text x="274" y="76" font-size="13" text-anchor="middle" fill="#000">Many organisations</text><text x="274" y="93" font-size="13" text-anchor="middle" fill="#000">Easy to scale</text><rect x="212" y="106" width="124" height="54" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="274.0" y="121.9" font-size="12.5" text-anchor="middle" fill="#000">Less sensitive:</text><text x="274.0" y="137.5" font-size="12.5" text-anchor="middle" fill="#000">website,</text><text x="274.0" y="153.1" font-size="12.5" text-anchor="middle" fill="#000">bookings</text><path d="M162 104L198 104" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="198,104 191.7,107.0 191.7,101.0" fill="#000"/><path d="M198 112L162 112" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="162,112 168.3,109.0 168.3,115.0" fill="#000"/></svg><figcaption>Slides 84 to 88. Shade the private side.</figcaption></figure>
+<ol>
+<li>Hybrid combines private and public cloud. It is the most common choice for enterprises. <span class="mk">[1]</span></li>
+<li><strong>Patient records: private cloud.</strong> It is single-tenant, with full control over hardware and security. This meets the control rule in the law. <span class="mk">[1]</span></li>
+<li><strong>Public website: public cloud.</strong> It scales easily for spikes and needs no initial investment. <span class="mk">[1]</span></li>
+<li><strong>Trade-off.</strong> Hybrid is complex to manage, because responsibilities differ on the two sides. But only public would break the control rule, and only private would need new hardware for every spike. <span class="mk">[1]</span></li>
+</ol>
+<p><strong>(b) Delivery models</strong></p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>Model</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Staff email <span class="mk">[1]</span></td>
+<td>SaaS, such as Microsoft 365</td>
+<td>The provider manages everything. Staff just log in.</td>
+</tr>
+<tr>
+<td>New app <span class="mk">[1]</span></td>
+<td>PaaS, such as Google App Engine</td>
+<td>Developers only deploy code. The provider manages servers, OS and runtime.</td>
+</tr>
+<tr>
+<td>Lab system <span class="mk">[1]</span></td>
+<td>IaaS, such as AWS EC2</td>
+<td>The IT team chooses and controls the OS</td>
+</tr>
+</tbody>
+</table>
+<p>If the lab system holds patient records, it should run on the private side.</p>
+<p><strong>(c) Region and resilience</strong></p>
+<ol>
+<li><strong>Compliance first,</strong> because it is not negotiable. So only regions in India, such as AWS Mumbai or Hyderabad. <span class="mk">[1]</span></li>
+<li>Then compare <strong>proximity, cost and service availability</strong> between them. <span class="mk">[1]</span></li>
+<li>Run app servers in different AZs. Keep the primary database in one AZ and the replica in another. Then a single AZ failure does not stop the service. <span class="mk">[1]</span></li>
+</ol>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 222" role="img" aria-label="Region with three availability zones"><rect x="4" y="4" width="352" height="214" fill="#fff" stroke="#000" stroke-width="3"/><text x="180" y="24" font-size="14" text-anchor="middle" fill="#000" font-weight="700">REGION (for example, Mumbai)</text><rect x="14" y="34" width="106" height="130" fill="#e4e4e4" stroke="#000" stroke-width="1.6"/><text x="67" y="51" font-size="13.5" text-anchor="middle" fill="#000" font-weight="700">AZ-A</text><text x="67" y="67" font-size="12" text-anchor="middle" fill="#000">Data centres</text><rect x="22" y="76" width="90" height="36" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="67.0" y="98.7" font-size="13" text-anchor="middle" fill="#000">App server</text><rect x="22" y="118" width="90" height="38" fill="#000" stroke="#000" stroke-width="1.6"/><text x="67.0" y="133.7" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">Primary</text><text x="67.0" y="149.3" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">database</text><rect x="127" y="34" width="106" height="130" fill="#e4e4e4" stroke="#000" stroke-width="1.6"/><text x="180" y="51" font-size="13.5" text-anchor="middle" fill="#000" font-weight="700">AZ-B</text><text x="180" y="67" font-size="12" text-anchor="middle" fill="#000">Data centres</text><rect x="135" y="76" width="90" height="36" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="180.0" y="98.7" font-size="13" text-anchor="middle" fill="#000">App server</text><rect x="135" y="118" width="90" height="38" fill="#000" stroke="#000" stroke-width="1.6"/><text x="180.0" y="133.7" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">Replica</text><text x="180.0" y="149.3" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">database</text><rect x="240" y="34" width="106" height="130" fill="#e4e4e4" stroke="#000" stroke-width="1.6"/><text x="293" y="51" font-size="13.5" text-anchor="middle" fill="#000" font-weight="700">AZ-C</text><text x="293" y="67" font-size="12" text-anchor="middle" fill="#000">Data centres</text><rect x="248" y="76" width="90" height="36" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="293.0" y="98.7" font-size="13" text-anchor="middle" fill="#000">App server</text><rect x="14" y="174" width="332" height="32" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="180.0" y="194.7" font-size="13" text-anchor="middle" fill="#000" font-weight="700">Low latency, high bandwidth network</text></svg><figcaption>Slides 55, 56, 59. Each AZ has its own power grid and network providers, so one outage should hit only one AZ. AZs are up to 100 km apart.</figcaption></figure>
+</div>
+<p><strong>OR</strong></p>
+<div class="ask">
+<p><span class="m">10</span> <strong>C3.</strong> Nirmal Textiles rents a data centre. The lease ends in 5 months. It has these six systems:</p>
+<ol>
+<li>An order server that works well and needs no change</li>
+<li>A customer database that its team is tired of managing</li>
+<li>An old HR package that does what any standard HR tool does</li>
+<li>A reporting tool that nobody has opened for two years</li>
+<li>A billing system at the factory, tightly tangled with other local applications</li>
+<li>An online store that needs a complete redesign to grow</li>
+</ol>
+<p>(a) Choose one R for each system, with a reason. (6)<br>(b) Suppose the lease ends in a few weeks instead. Which R suits the leased data centre? (2)<br>(c) The CFO sees costs rising during the move. Explain why. (2)</p>
+</div>
+<div class="ansr">
+<p><strong>(a) One R for each system.</strong> One mark each: half for the R, half for the reason. <span class="mk">[6]</span></p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>R</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Order server</td>
+<td>Rehost</td>
+<td>It works well. Lift and shift to EC2 needs no significant change.</td>
+</tr>
+<tr>
+<td>2. Customer database</td>
+<td>Replatform</td>
+<td>Move to a managed service such as Amazon RDS. The core architecture stays.</td>
+</tr>
+<tr>
+<td>3. HR package</td>
+<td>Repurchase</td>
+<td>A standard need. Replace it with a SaaS product such as Workday.</td>
+</tr>
+<tr>
+<td>4. Reporting tool</td>
+<td>Retire</td>
+<td>Not in use. Check upstream and downstream dependencies first.</td>
+</tr>
+<tr>
+<td>5. Billing system</td>
+<td>Retain</td>
+<td>Complex legacy dependencies. It is at the factory, so the lease does not affect it.</td>
+</tr>
+<tr>
+<td>6. Online store</td>
+<td>Refactor</td>
+<td>Needs a complete redesign. It is the slowest R, so rehost it first if 5 months is too short.</td>
+</tr>
+</tbody>
+</table>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 378" role="img" aria-label="Choosing one of the 7 Rs"><rect x="4" y="4" width="226" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="117.0" y="28.5" font-size="12.5" text-anchor="middle" fill="#000">Nobody needs it any more?</text><path d="M230 24L264 24" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="264,24 257.7,27.0 257.7,21.0" fill="#000"/><text x="247" y="18" font-size="11.5" text-anchor="middle" fill="#000">Yes</text><rect x="264" y="4" width="92" height="40" fill="#000" stroke="#000" stroke-width="1.6"/><text x="310.0" y="28.5" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">Retire</text><path d="M117 44L117 60" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="117,60 114.0,53.7 120.0,53.7" fill="#000"/><text x="124" y="56" font-size="11.5" text-anchor="start" fill="#000">No</text><rect x="4" y="60" width="226" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="117.0" y="76.7" font-size="12.5" text-anchor="middle" fill="#000">Law, new hardware or tangled</text><text x="117.0" y="92.3" font-size="12.5" text-anchor="middle" fill="#000">links say "not now"?</text><path d="M230 80L264 80" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="264,80 257.7,83.0 257.7,77.0" fill="#000"/><text x="247" y="74" font-size="11.5" text-anchor="middle" fill="#000">Yes</text><rect x="264" y="60" width="92" height="40" fill="#000" stroke="#000" stroke-width="1.6"/><text x="310.0" y="84.5" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">Retain</text><path d="M117 100L117 116" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="117,116 114.0,109.7 120.0,109.7" fill="#000"/><text x="124" y="112" font-size="11.5" text-anchor="start" fill="#000">No</text><rect x="4" y="116" width="226" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="117.0" y="132.7" font-size="12.5" text-anchor="middle" fill="#000">Whole data centre must</text><text x="117.0" y="148.3" font-size="12.5" text-anchor="middle" fill="#000">move at once, fast?</text><path d="M230 136L264 136" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="264,136 257.7,139.0 257.7,133.0" fill="#000"/><text x="247" y="130" font-size="11.5" text-anchor="middle" fill="#000">Yes</text><rect x="264" y="116" width="92" height="40" fill="#000" stroke="#000" stroke-width="1.6"/><text x="310.0" y="140.5" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">Relocate</text><path d="M117 156L117 172" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="117,172 114.0,165.7 120.0,165.7" fill="#000"/><text x="124" y="168" font-size="11.5" text-anchor="start" fill="#000">No</text><rect x="4" y="172" width="226" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="117.0" y="188.7" font-size="12.5" text-anchor="middle" fill="#000">Can a ready SaaS product</text><text x="117.0" y="204.3" font-size="12.5" text-anchor="middle" fill="#000">replace it?</text><path d="M230 192L264 192" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="264,192 257.7,195.0 257.7,189.0" fill="#000"/><text x="247" y="186" font-size="11.5" text-anchor="middle" fill="#000">Yes</text><rect x="264" y="172" width="92" height="40" fill="#000" stroke="#000" stroke-width="1.6"/><text x="310.0" y="196.5" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">Repurchase</text><path d="M117 212L117 228" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="117,228 114.0,221.7 120.0,221.7" fill="#000"/><text x="124" y="224" font-size="11.5" text-anchor="start" fill="#000">No</text><rect x="4" y="228" width="226" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="117.0" y="252.5" font-size="12.5" text-anchor="middle" fill="#000">Works fine as it is?</text><path d="M230 248L264 248" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="264,248 257.7,251.0 257.7,245.0" fill="#000"/><text x="247" y="242" font-size="11.5" text-anchor="middle" fill="#000">Yes</text><rect x="264" y="228" width="92" height="40" fill="#000" stroke="#000" stroke-width="1.6"/><text x="310.0" y="252.5" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">Rehost</text><path d="M117 268L117 284" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="117,284 114.0,277.7 120.0,277.7" fill="#000"/><text x="124" y="280" font-size="11.5" text-anchor="start" fill="#000">No</text><rect x="4" y="284" width="226" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="117.0" y="300.7" font-size="12.5" text-anchor="middle" fill="#000">Small changes would make it</text><text x="117.0" y="316.3" font-size="12.5" text-anchor="middle" fill="#000">run better in cloud?</text><path d="M230 304L264 304" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="264,304 257.7,307.0 257.7,301.0" fill="#000"/><text x="247" y="298" font-size="11.5" text-anchor="middle" fill="#000">Yes</text><rect x="264" y="284" width="92" height="40" fill="#000" stroke="#000" stroke-width="1.6"/><text x="310.0" y="308.5" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">Replatform</text><path d="M117 324L117 340" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="117,340 114.0,333.7 120.0,333.7" fill="#000"/><text x="124" y="336" font-size="11.5" text-anchor="start" fill="#000">No</text><rect x="4" y="340" width="226" height="34" fill="#000" stroke="#000" stroke-width="1.6"/><text x="117.0" y="361.7" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">Refactor: full redesign</text></svg><figcaption><span class="add">Added</span> The order of questions is mine. Each rule comes from slides 167 to 173.</figcaption></figure>
+<p><strong>(b) Relocate.</strong> <span class="mk">[1]</span> It moves the entire IT setup together, not one application at a time. It is the quickest way to shut down a physical data centre. <span class="mk">[1]</span></p>
+<p><strong>(c) The migration bubble</strong></p>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 222" role="img" aria-label="Migration bubble"><path d="M38 8V200H352" fill="none" stroke="#000" stroke-width="2"/><text x="300" y="218" font-size="13" text-anchor="middle" fill="#000">Time</text><text x="22" y="106.0" font-size="13" text-anchor="middle" fill="#000" transform="rotate(-90 22 106.0)">Cost</text><path d="M39 118C80 118 88 112 104 84S140 30 172 30S222 62 234 112S262 166 300 166H350" fill="none" stroke="#000" stroke-width="3"/><path d="M96 24V200M240 24V200" fill="none" stroke="#000" stroke-width="1.4" stroke-dasharray="4 5"/><text x="168" y="20" font-size="13" text-anchor="middle" fill="#000" font-weight="700">MIGRATION BUBBLE</text><text x="66" y="140" font-size="12" text-anchor="middle" fill="#000">Current</text><text x="66" y="155" font-size="12" text-anchor="middle" fill="#000">cost</text><text x="298" y="152" font-size="12" text-anchor="middle" fill="#000">Target cost</text><text x="168" y="98" font-size="11.5" text-anchor="middle" fill="#000">Planning, consulting,</text><text x="168" y="114" font-size="11.5" text-anchor="middle" fill="#000">staff training, tooling,</text><text x="168" y="130" font-size="11.5" text-anchor="middle" fill="#000">duplicate environments,</text><text x="168" y="146" font-size="11.5" text-anchor="middle" fill="#000">lease penalties</text></svg><figcaption>Slide 177. Write the one-time costs inside the bubble. That is where the marks are.</figcaption></figure>
+<p>During the move, the company pays one-time costs: planning and assessment, consulting, staff training, tooling, duplicate environments and lease penalties. <span class="mk">[1]</span> The rise is temporary. After migration, cost falls to a target below the current operating cost. <span class="mk">[1]</span></p>
+</div>
+<h2>How did you do?</h2>
+<table>
+<thead>
+<tr>
+<th>Marks</th>
+<th>What to do next</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>40 to 50</td>
+<td>Revise only the drawings and memory hooks</td>
+</tr>
+<tr>
+<td>28 to 39</td>
+<td>Go back to the topics where you lost marks. Redo C1 without looking.</td>
+</tr>
+<tr>
+<td>Below 28</td>
+<td>Go to "Too much? Do only this" in the Top Questions file. Do those seven, then try this paper again.</td>
+</tr>
+</tbody>
+</table></main><script>{const D=[...document.querySelectorAll('details')],b=document.querySelector('.bar button');
+const go=()=>{let h=location.hash.slice(1),e=h&&document.getElementById(h);if(!e)return;for(let p=e;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;e.scrollIntoView()};addEventListener('hashchange',go);go();
+if(b.id==='oa')b.onclick=()=>{const o=D.some(d=>!d.open);D.forEach(d=>d.open=o);b.textContent=o?'Close all':'Open all'};
+else b.onclick=()=>{b.textContent=document.body.classList.toggle('hide')?'Show answers':'Hide answers'};
+addEventListener('beforeprint',()=>D.forEach(d=>d.open=true))}</script></body></html>

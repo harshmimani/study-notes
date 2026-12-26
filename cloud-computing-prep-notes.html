@@ -1,0 +1,1244 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Preparation notes, ADS 6602</title><style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#000;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:auto;padding:22px max(16px,4vw) 70px}
+h1,h2,h3,.n{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Serif",serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(32px,8vw,46px);margin:0 0 8px}h2{font-size:clamp(25px,6.4vw,32px);margin:46px 0 10px;padding-top:14px;border-top:3px solid #000}h3{font-size:20px;margin:26px 0 6px}h4{font-size:17px;margin:20px 0 4px}
+p{margin:0 0 12px}ul,ol{margin:0 0 14px;padding-left:1.35em}li{margin-bottom:6px}li>p{margin:0}a{color:#000;text-underline-offset:3px}
+.bar{position:sticky;top:0;background:#fff;border-bottom:1px solid #000;z-index:5}.bar div{max-width:760px;margin:auto;padding:6px max(16px,4vw);display:flex;gap:8px;justify-content:space-between}
+.bar a,.bar button{font-family:inherit;font-size:15px;font-weight:600;line-height:1;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1.5px solid #000;background:#fff;color:#000;text-decoration:none;cursor:pointer}.bar button{background:#000;color:#fff}
+:focus-visible{outline:3px solid #000;outline-offset:3px}
+details.q{border-top:1.5px solid #000}
+details.q>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:42px minmax(0,1fr) 22px;gap:4px 8px;padding:16px 0}summary::-webkit-details-marker{display:none}
+summary .n{font-size:30px;font-weight:700;line-height:1}summary b{font-size:17.5px;line-height:1.35;display:block}summary small{display:block;font-size:14.5px;color:#444;margin-top:4px}
+details.q>summary::after{content:"+";font-size:28px;line-height:1;text-align:right}details.q[open]>summary::after{content:"\2212"}
+.in{padding:0 0 26px}
+.quick{background:#eee;padding:13px 15px;margin:0 0 18px}.quick>:last-child,.hook>:last-child,.trap>:last-child,.addb>:last-child{margin-bottom:0}
+.hook{background:#000;color:#fff;padding:12px 15px;margin:16px 0}.trap{border:2px solid #000;padding:12px 15px;margin:16px 0}.addb{border:1.5px dashed #000;padding:12px 15px;margin:16px 0}
+.add{display:inline-block;border:1.2px dashed currentColor;font-size:13px;font-weight:700;line-height:1.4;padding:0 5px}
+.calc{border-left:0;background:#f3f3f3;padding:12px 15px;margin:0 0 14px;font-variant-numeric:tabular-nums;line-height:1.8}
+figure{margin:18px 0 20px;break-inside:avoid;border:1px solid #bbb;padding:12px}svg{width:100%;max-width:520px;height:auto;display:block;margin:auto;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}figcaption{font-size:14.5px;line-height:1.5;margin-top:8px;color:#222}.dt{font-size:14px;font-weight:700;margin-bottom:8px}.dt::before{content:"\270E\FE0E  "}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45;margin:0 0 16px}th,td{border:1px solid #888;padding:7px 8px;text-align:left;vertical-align:top}th{background:#e8e8e8}td:first-child{font-weight:600}
+.ask{border:2px solid #000;padding:14px 15px;margin:22px 0 0;break-inside:avoid-page}.ask p:last-child,.ask ul:last-child{margin-bottom:0}.ask .m{float:right;font-weight:700;margin-left:12px}
+.ansr{border:2px solid #000;border-top:0;padding:14px 15px;margin:0 0 26px;background:#fff}.ansr::before{content:"Answer";display:inline-block;background:#000;color:#fff;font-weight:700;font-size:14px;padding:2px 9px;margin-bottom:10px}.hide .ansr{display:none}.hide .ask{margin-bottom:26px}
+.ansr>:last-child{margin-bottom:0}.mk{font-weight:700;white-space:nowrap}
+.tree,.tree ul{list-style:none;margin:0;padding:0}.tree ul{margin-left:13px;padding-left:20px;border-left:1.6px solid #000}.tree ul li{position:relative;margin:0;padding:6px 0}.tree ul li::before{content:"";position:absolute;left:-20px;top:19px;width:15px;border-top:1.6px solid #000}.tree ul li:last-child::after{content:"";position:absolute;left:-22px;top:20px;bottom:0;width:4px;background:#fff}
+.tree details{margin:0 0 6px}.tree summary{cursor:pointer;border:1.6px solid #000;padding:10px 12px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}.tree summary::after{content:"+"}.tree details[open]>summary{background:#000;color:#fff}.tree details[open]>summary::after{content:"\2212"}.tree small{font-size:14.5px;font-weight:400}
+@media(max-width:480px){figure{margin-inline:-10px;padding:10px 6px!important}figcaption,.dt{margin-left:6px;margin-right:6px}}
+@media(max-width:400px){table{font-size:14px}th,td{padding:6px;hyphens:auto;overflow-wrap:break-word}}
+@media(max-width:620px){table.w4 thead th:first-child{display:none}table.w4 tr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}table.w4 td:first-child{grid-column:1/-1;background:#e8e8e8;border-bottom:0;padding:4px 8px}table.w4 thead th{background:#000;color:#fff}table.w4 td,table.w4 th{font-size:14.5px;overflow-wrap:break-word;hyphens:auto;border-width:0 1px 1px 0;border-color:#888}table.w4{border:1px solid #888;display:block}table.w4 thead,table.w4 tbody{display:block}}
+@media print{.bar{display:none}body{font-size:11pt}main{max-width:none;padding:0}h2{break-after:avoid}figure{max-width:420px}.hook,.quick,th,.calc{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+:root{--c:#2346c7;--t:#eaeefd}.g1{--c:#2346c7;--t:#e9edfd}.g2{--c:#00706a;--t:#e0f4f1}.g3{--c:#a63c00;--t:#fdeee3}.g4{--c:#a3124f;--t:#fde8f0}.g5{--c:#5a2ab8;--t:#f0e9fd}
+body{color:#15162b;background:#fff}h1,h2,h3,.n{font-family:inherit;font-weight:800;letter-spacing:-.015em}.hero{background:#2346c7;color:#fff;margin:-22px calc(50% - 50vw) 24px;padding:34px max(16px,calc(50vw - 380px + 30px)) 28px}.hero h1{margin:0 0 10px}.hero p{max-width:60ch;margin-bottom:10px}.hero p:last-child{margin:0}.hero a{color:#fff}
+.pg{height:12px;background:#ffffff40;margin:14px 0 6px}.pg i{display:block;height:100%;width:0;background:#ffd23f}.pt{font-weight:600;font-size:15px}
+.bar{border-bottom:0;box-shadow:0 1px 0 #cfd4ea}.bar div{overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.bar a,.bar button{flex:none;border:0;background:#eef0fa;color:#15162b;border-radius:22px}.bar button{background:#15162b;color:#fff;order:9}
+h2{border-top:0;padding-top:0;color:#15162b}h2::after{content:"";display:block;width:64px;height:6px;background:#ffd23f;margin-top:8px}
+details.q{border:0;background:var(--t);border-radius:14px;margin-bottom:10px}details.q>summary{padding:15px;grid-template-columns:46px minmax(0,1fr) 22px}details.q>summary .n{background:var(--c);color:#fff;border-radius:10px;width:44px;height:44px;display:grid;place-items:center;font-size:23px}details.q>summary::after{color:var(--c)}summary small{color:#4a4c66}
+details.q>.in{background:#fff;padding:18px 0 8px}details.q[open]{border-radius:14px 14px 0 0;margin-bottom:34px}details.q.done>summary .n::before{content:"\2713\FE0E"}details.q.done>summary .n{font-size:0}details.q.done>summary .n::before{font-size:23px}
+.quick{background:var(--t);border-radius:12px}.hook{background:var(--c);border-radius:12px}.trap{border-color:#c21f1f;background:#fff4f3;border-radius:12px}.addb{border-color:var(--c);border-radius:12px}.calc{background:#fff9e0;border-radius:12px}.add{border-radius:5px}
+h4{color:var(--c)}figure{border:1.5px solid var(--c);border-radius:14px;padding:14px}.dt{color:#fff;background:var(--c);display:inline-block;padding:4px 12px;border-radius:20px;margin-bottom:12px}
+svg [fill="#000"]:is(rect,polygon,circle){fill:var(--c);stroke:var(--c)}svg rect[fill="#e4e4e4"]{fill:var(--t)}
+th{background:var(--t)}th,td{border-color:#cdd1e2}@media(max-width:620px){table.w4{border-color:#cdd1e2;border-radius:10px;overflow:clip}table.w4 thead th{background:var(--c)}table.w4 td:first-child{background:var(--t);color:var(--c);font-weight:700}table.w4 td,table.w4 th{border-color:#cdd1e2}}
+.tick{display:flex;align-items:center;gap:12px;min-height:50px;font-weight:600;background:var(--t);border-radius:12px;padding:0 15px;margin:18px 0 6px}.tick input{width:22px;height:22px;accent-color:var(--c);flex:none}
+.cards{display:grid;gap:8px}.card{font-family:inherit;font-size:16.5px;font-weight:600;line-height:1.4;text-align:left;border:0;background:#eef0fa;color:#15162b;border-radius:12px;padding:14px 16px;min-height:52px;cursor:pointer}.card span{display:block;font-weight:400;margin-top:8px;padding-top:8px;border-top:1px solid #bfc5e0}.card[aria-expanded=true]{background:#fff4c4}
+.tree summary{border:0;background:var(--t);border-left:8px solid var(--c);border-radius:0 10px 10px 0;padding:12px 14px}.tree details[open]>summary{background:var(--c)}.tree ul,.tree ul li::before{border-color:var(--c)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:0 0 16px}.key span{background:var(--t);border-left:8px solid var(--c);padding:7px 10px;font-size:15px;font-weight:600}
+@media print{.hero{margin:0 0 16px;padding:16px}.tick,.pg,.pt{display:none}}
+</style></head><body><div class="bar"><div><a href="#easy">Essentials</a><a href="#map">Mind map</a><a href="#contents">Topics</a><a href="#sums">Sums</a><a href="#drill">Drill</a><a href="#hall">Exam tips</a><button id="oa">Open all</button></div></div><main><header class="hero"><h1>Preparation notes</h1>
+<p>Cloud Computing for Business, ADS 6602. Prof. Rajarshi Roy Choudhury. Closed book, 120 minutes, 50% of your grade.</p>
+<p>Ten topics in the order of your course outline, built from all 177 slides. Start with the essentials, then the mind map, then open topics one by one.</p>
+<div class="pg"><i></i></div><div class="pt"></div></header><h2 id="easy">Too much? Read only this</h2>
+
+<p>This is the whole course in ten lines. If you know these ten lines and six drawings, you can start an answer on every topic.</p>
+<ol>
+<li><strong>Why cloud.</strong> Companies moved from owning everything, to renting space, to renting everything.</li>
+<li><strong>New thinking.</strong> Treat infrastructure as software. The provider runs the hardware. You run your applications and access.</li>
+<li><strong>What you rent.</strong> IaaS, PaaS, SaaS. You manage 5, 2, 0 layers.</li>
+<li><strong>Where it runs.</strong> Public is shared, private is yours, hybrid is both.</li>
+<li><strong>What makes it possible.</strong> Virtualization: one server becomes many. The hypervisor does it.</li>
+<li><strong>How it adjusts.</strong> Auto-scaling makes capacity follow demand. That is elasticity.</li>
+<li><strong>Where the machines are.</strong> Region, then AZs, then data centres. Use 2 AZs to survive a failure.</li>
+<li><strong>What it costs.</strong> TCO = up-front + monthly × 36. The lower TCO wins.</li>
+<li><strong>What is promised.</strong> The SLA says what service, what quality, and what if it fails.</li>
+<li><strong>How you move.</strong> Plan, Prepare, Perform. Pick one of the 7 Rs for each application.</li>
+</ol>
+<p><strong>Six drawings to practise:</strong> <a href="#u3">layer stack</a>, <a href="#u4">hybrid boxes</a>, <a href="#u6">capacity graph</a>, <a href="#u7">region box</a>, <a href="#u8">TCO tree</a>, <a href="#u10">migration bubble</a>.</p>
+<div class="hook">
+<p><strong>All memory hooks in one place</strong></p>
+<p>Cloud bill: SDNA (Servers, Database, Network, Admin)</p>
+<p>Layers: A Dog Runs Miles On Very Sunny Saturday Nights</p>
+<p>Region: Can Priya Choose Singapore?</p>
+<p>SLA: Scope, Target, Measure, Fix, Recover, Maintain, Pay, Exclude</p>
+<p>Metrics: All PRos Scale Securely, Data Supported</p>
+<p>7 Rs: Stay, Stop, Shift, Shift all, Tweak, Buy, Rebuild</p>
+<p>Benefits: Money, Speed, Focus</p>
+</div>
+<h4>Time plan</h4>
+<table>
+<thead>
+<tr>
+<th>You have</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 days or more</td>
+<td>Day 1: topics 3, 4, 7, 8, 9, 10. Day 2: the other topics, then the sample paper with a timer, then the drill.</td>
+</tr>
+<tr>
+<td>1 day</td>
+<td>This section, the mind map, questions 1 to 7 in the Top Questions file, then Section C of the sample paper</td>
+</tr>
+<tr>
+<td>3 hours</td>
+<td>This section, topic 8 with one sum done by hand, topics 3 and 10, then the drill</td>
+</tr>
+<tr>
+<td>1 hour</td>
+<td>This section, the six drawings, and the ATN sum</td>
+</tr>
+</tbody>
+</table>
+<h2 id="map">Mind map</h2>
+
+<p>The course is ten questions in a row. Each answer leads to the next.</p>
+<figure><svg viewBox="0 0 360 514" role="img" aria-label="Mind map of the course"><rect x="4" y="4" width="352" height="32" fill="#000" stroke="#000" stroke-width="1.6"/><text x="180.0" y="25.0" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">CLOUD COMPUTING FOR BUSINESS</text><path d="M16 36V481" fill="none" stroke="#000" stroke-width="1.6"/><path d="M16 58H36" fill="none" stroke="#000" stroke-width="1.6"/><path d="M16 105H36" fill="none" stroke="#000" stroke-width="1.6"/><path d="M16 152H36" fill="none" stroke="#000" stroke-width="1.6"/><path d="M16 199H36" fill="none" stroke="#000" stroke-width="1.6"/><path d="M16 246H36" fill="none" stroke="#000" stroke-width="1.6"/><path d="M16 293H36" fill="none" stroke="#000" stroke-width="1.6"/><path d="M16 340H36" fill="none" stroke="#000" stroke-width="1.6"/><path d="M16 387H36" fill="none" stroke="#000" stroke-width="1.6"/><path d="M16 434H36" fill="none" stroke="#000" stroke-width="1.6"/><path d="M16 481H36" fill="none" stroke="#000" stroke-width="1.6"/><rect x="36" y="44" width="320" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="46" y="61" font-size="13.5" text-anchor="start" fill="#000" font-weight="700">1  Why cloud?</text><text x="46" y="78" font-size="12.5" text-anchor="start" fill="#000">On-prem, colocation, cloud. Benefits, players</text><rect x="36" y="91" width="320" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="46" y="108" font-size="13.5" text-anchor="start" fill="#000" font-weight="700">2  A new way of thinking</text><text x="46" y="125" font-size="12.5" text-anchor="start" fill="#000">Hardware to software, shared responsibility</text><rect x="36" y="138" width="320" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="46" y="155" font-size="13.5" text-anchor="start" fill="#000" font-weight="700">3  What do I rent?</text><text x="46" y="172" font-size="12.5" text-anchor="start" fill="#000">IaaS, PaaS, SaaS</text><rect x="36" y="185" width="320" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="46" y="202" font-size="13.5" text-anchor="start" fill="#000" font-weight="700">4  Where does it run?</text><text x="46" y="219" font-size="12.5" text-anchor="start" fill="#000">Public, private, hybrid, multi-cloud</text><rect x="36" y="232" width="320" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="46" y="249" font-size="13.5" text-anchor="start" fill="#000" font-weight="700">5  What makes it possible?</text><text x="46" y="266" font-size="12.5" text-anchor="start" fill="#000">Virtualization, hypervisor</text><rect x="36" y="279" width="320" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="46" y="296" font-size="13.5" text-anchor="start" fill="#000" font-weight="700">6  How does it adjust?</text><text x="46" y="313" font-size="12.5" text-anchor="start" fill="#000">Capacity, scaling, elasticity, automation</text><rect x="36" y="326" width="320" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="46" y="343" font-size="13.5" text-anchor="start" fill="#000" font-weight="700">7  Where are the machines?</text><text x="46" y="360" font-size="12.5" text-anchor="start" fill="#000">Region, AZ, data centre, edge, tiers</text><rect x="36" y="373" width="320" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="46" y="390" font-size="13.5" text-anchor="start" fill="#000" font-weight="700">8  What does it cost?</text><text x="46" y="407" font-size="12.5" text-anchor="start" fill="#000">Pricing models, TCO, breakeven</text><rect x="36" y="420" width="320" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="46" y="437" font-size="13.5" text-anchor="start" fill="#000" font-weight="700">9  What is promised?</text><text x="46" y="454" font-size="12.5" text-anchor="start" fill="#000">SLA contents, quality metrics</text><rect x="36" y="467" width="320" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="46" y="484" font-size="13.5" text-anchor="start" fill="#000" font-weight="700">10  How do I move?</text><text x="46" y="501" font-size="12.5" text-anchor="start" fill="#000">Plan, Prepare, Perform. The 7 Rs</text></svg><figcaption>The whole course as ten questions, in your outline order. Migration is last because the outline lists it as an objective, not a session.</figcaption></figure>
+<h4>Open the tree</h4>
+<p>Tap a branch to see what sits inside it. Colour shows the topic group, the same as in the Top Questions file.</p>
+<div class="key"><span class="g1">Why cloud</span><span class="g2">What you rent</span><span class="g3">How it works</span><span class="g4">Cost and promise</span><span class="g5">Moving to cloud</span></div>
+<div class="tree"><details class="g1"><summary><span>1. Why cloud?</span></summary><ul><li><strong>On-premises:</strong> you own servers and building</li><li><strong>Colocation:</strong> you own servers, rent the space</li><li><strong>Cloud:</strong> you rent everything, pay as you go</li><li><strong>Benefits:</strong> Money, Speed, Focus</li><li><strong>Players:</strong> end users, service providers, hardware providers</li><li><a href="#u1">Go to the notes</a></li></ul></details><details class="g1"><summary><span>2. A new way of thinking</span></summary><ul><li><strong>Shift:</strong> infrastructure as hardware, to infrastructure as software</li><li><strong>Shared responsibility:</strong> provider runs hardware, you run applications and access</li><li><strong>Consumption-based model:</strong> pay for storage and VM usage as you go</li><li><a href="#u2">Go to the notes</a></li></ul></details><details class="g2"><summary><span>3. What do I rent?</span></summary><ul><li><strong>IaaS:</strong> machines. For IT teams. EC2, S3</li><li><strong>PaaS:</strong> platform. For developers. App Engine, Heroku</li><li><strong>SaaS:</strong> software. For end users. Gmail, Microsoft 365</li><li><strong>Rule:</strong> product decides the model, not the company</li><li><a href="#u3">Go to the notes</a></li></ul></details><details class="g2"><summary><span>4. Where does it run?</span></summary><ul><li><strong>Public:</strong> shared, easy to scale</li><li><strong>Private:</strong> one organisation, full control</li><li><strong>Hybrid:</strong> both. Most common for enterprises</li><li><strong>Multi-cloud:</strong> public clouds from different providers</li><li><a href="#u4">Go to the notes</a></li></ul></details><details class="g3"><summary><span>5. What makes it possible?</span></summary><ul><li><strong>Virtualization:</strong> one server becomes many VMs</li><li><strong>Hypervisor:</strong> the software that does it</li><li><strong>Type-1:</strong> on hardware, data centres</li><li><strong>Type-2:</strong> on a host OS, personal computers</li><li><a href="#u5">Go to the notes</a></li></ul></details><details class="g3"><summary><span>6. How does it adjust?</span></summary><ul><li><strong>Capacity planning:</strong> avoid idle capacity and shortfall</li><li><strong>Scalability:</strong> out and in, up and down</li><li><strong>Elasticity:</strong> add and release with demand</li><li><strong>Automation:</strong> no human needed</li><li><a href="#u6">Go to the notes</a></li></ul></details><details class="g3"><summary><span>7. Where are the machines?</span></summary><ul><li><strong>Region:</strong> 4 selection criteria, CPCS</li><li><strong>Availability Zone:</strong> at least 2 in a region</li><li><strong>Data centre:</strong> tiers 1 to 4, normal or AI</li><li><strong>Edge location:</strong> caching near users</li><li><strong>Wavelength Zone:</strong> for 5G users</li><li><a href="#u7">Go to the notes</a></li></ul></details><details class="g4"><summary><span>8. What does it cost?</span></summary><ul><li><strong>3 drivers:</strong> compute, storage, data transfer</li><li><strong>4 pricing models:</strong> pay-as-you-go, reserved, spot, freemium</li><li><strong>2 cost types:</strong> up-front (CapEx), ongoing (OpEx)</li><li><strong>TCO:</strong> up-front + monthly × months</li><li><strong>Breakeven:</strong> the month when both totals are equal</li><li><a href="#u8">Go to the notes</a></li></ul></details><details class="g4"><summary><span>9. What is promised?</span></summary><ul><li><strong>SLA:</strong> formal contract</li><li><strong>8 contents:</strong> from scope to exclusions</li><li><strong>7 metrics:</strong> from availability to support</li><li><a href="#u9">Go to the notes</a></li></ul></details><details class="g5"><summary><span>10. How do I move?</span></summary><ul><li><strong>3 phases:</strong> Plan, Prepare, Perform</li><li><strong>7 Rs:</strong> Retain, Retire, Rehost, Relocate, Replatform, Repurchase, Refactor</li><li><strong>Migration bubble:</strong> cost rises before it falls</li><li><strong>6 challenges:</strong> time, scale, small tasks, manual error, tracking, teams</li><li><a href="#u10">Go to the notes</a></li></ul></details></div>
+<h2 id="contents">The ten topics</h2>
+
+<p>Each topic has the slide numbers, so you can check the deck. Anything marked <span class="add">Added</span> is mine, not from your slides. The memory hooks are mine too. The outline has no slide numbers, so matching slides to sessions is also my reading.</p>
+<details class="q g1" id="u1">
+<summary><span class="n">1</span><span><b>Why cloud? From on-premises to colocation to cloud</b><small>Sessions 1 and 2. Slides 3 to 20, 23 to 25, 67</small></span></summary>
+<div class="in">
+<div class="quick">
+<p><strong>In one line.</strong> Companies moved from owning everything, to renting space, to renting everything.</p>
+</div>
+<h4>On-premises</h4>
+<p>All equipment is located inside your building and owned by you. "You" means the enterprise.</p>
+<ul>
+<li><strong>Line of demarcation:</strong> everything inside the building is your responsibility. The connection between buildings belongs to the network service provider, as per your agreement.</li>
+<li>Equipment is capital expenditure.</li>
+<li>Buying it is time-consuming and process-oriented. Deploying it also takes time.</li>
+<li>Old equipment needs periodic replacement and technology refreshes.</li>
+<li>Physical space can be a constraint.</li>
+<li>You must keep servers available all the time.</li>
+</ul>
+<p><strong>6 problems:</strong> (1) huge capital expenditure, a high entry barrier, (2) slow procurement, (3) hard to forecast demand, so money is lost, (4) own IT team, so more manpower and cost, (5) responsibility for things outside your business, (6) less focus on your own clients.</p>
+<h4>Colocation</h4>
+<p>A colocation centre (colo) is a data centre whose owner rents out space to external customers. You put your own servers, storage and networking equipment there. The owner provides power, cooling and physical security, as per the SLA.</p>
+<ul>
+<li>Your desktops stay in your office. Only server infrastructure moves.</li>
+<li>One colo has tie-ups with multiple network providers, such as Verizon and AT&amp;T.</li>
+<li>Your equipment is CapEx. The monthly hosting fee is OpEx.</li>
+<li><strong>Still a problem:</strong> refreshes, slow procurement, and over or under-provisioning of hardware you own.</li>
+<li><strong>Better:</strong> more focus on your own clients.</li>
+</ul>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 134" role="img" aria-label="Who owns what in on-premises, colocation and cloud"><text x="60" y="14" font-size="13.5" text-anchor="middle" fill="#000" font-weight="700">On-premises</text><rect x="4" y="22" width="113" height="52" fill="#000" stroke="#000" stroke-width="1.6"/><text x="60.5" y="36.9" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">Servers, storage,</text><text x="60.5" y="52.5" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">network</text><text x="60.5" y="68.1" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">YOU</text><rect x="4" y="78" width="113" height="52" fill="#000" stroke="#000" stroke-width="1.6"/><text x="60.5" y="92.9" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">Building, power,</text><text x="60.5" y="108.5" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">cooling, security</text><text x="60.5" y="124.1" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">YOU</text><text x="179" y="14" font-size="13.5" text-anchor="middle" fill="#000" font-weight="700">Colocation</text><rect x="123" y="22" width="113" height="52" fill="#000" stroke="#000" stroke-width="1.6"/><text x="179.5" y="36.9" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">Servers, storage,</text><text x="179.5" y="52.5" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">network</text><text x="179.5" y="68.1" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">YOU</text><rect x="123" y="78" width="113" height="52" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="179.5" y="92.9" font-size="12.5" text-anchor="middle" fill="#000">Building, power,</text><text x="179.5" y="108.5" font-size="12.5" text-anchor="middle" fill="#000">cooling, security</text><text x="179.5" y="124.1" font-size="12.5" text-anchor="middle" fill="#000">PROVIDER</text><text x="298" y="14" font-size="13.5" text-anchor="middle" fill="#000" font-weight="700">Cloud</text><rect x="242" y="22" width="113" height="52" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="298.5" y="36.9" font-size="12.5" text-anchor="middle" fill="#000">Servers, storage,</text><text x="298.5" y="52.5" font-size="12.5" text-anchor="middle" fill="#000">network</text><text x="298.5" y="68.1" font-size="12.5" text-anchor="middle" fill="#000">PROVIDER</text><rect x="242" y="78" width="113" height="52" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="298.5" y="92.9" font-size="12.5" text-anchor="middle" fill="#000">Building, power,</text><text x="298.5" y="108.5" font-size="12.5" text-anchor="middle" fill="#000">cooling, security</text><text x="298.5" y="124.1" font-size="12.5" text-anchor="middle" fill="#000">PROVIDER</text></svg><figcaption>Slide 67. Dark = you own it. White = the provider owns it. The dark area shrinks from left to right.</figcaption></figure>
+<h4>Cloud</h4>
+<p><strong>Definition to memorise.</strong> Cloud computing is the on-demand delivery of computing power, database, storage, applications and other IT resources via the internet with pay-as-you-go pricing.</p>
+<p>These resources run on servers in large data centres around the world. This is called global infrastructure. In simple words, it is someone else's computer in their data centre.</p>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 142" role="img" aria-label="Electricity supply compared with cloud delivery"><text x="4" y="18" font-size="13" text-anchor="start" fill="#000" font-weight="700">Electricity</text><rect x="4" y="24" width="100" height="38" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="54.0" y="47.7" font-size="13" text-anchor="middle" fill="#000">Generation</text><path d="M106 43L128 43" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="128,43 121.7,46.0 121.7,40.0" fill="#000"/><rect x="130" y="24" width="100" height="38" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="180.0" y="47.7" font-size="13" text-anchor="middle" fill="#000">Distribution</text><path d="M232 43L254 43" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="254,43 247.7,46.0 247.7,40.0" fill="#000"/><rect x="256" y="24" width="100" height="38" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="306.0" y="47.7" font-size="13" text-anchor="middle" fill="#000">Your home</text><text x="4" y="90" font-size="13" text-anchor="start" fill="#000" font-weight="700">Cloud computing</text><rect x="4" y="96" width="100" height="38" fill="#e4e4e4" stroke="#000" stroke-width="1.6"/><text x="54.0" y="119.7" font-size="13" text-anchor="middle" fill="#000">Cloud</text><path d="M106 115L128 115" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="128,115 121.7,118.0 121.7,112.0" fill="#000"/><rect x="130" y="96" width="100" height="38" fill="#e4e4e4" stroke="#000" stroke-width="1.6"/><text x="180.0" y="119.7" font-size="13" text-anchor="middle" fill="#000">Internet</text><path d="M232 115L254 115" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="254,115 247.7,118.0 247.7,112.0" fill="#000"/><rect x="256" y="96" width="100" height="38" fill="#e4e4e4" stroke="#000" stroke-width="1.6"/><text x="306.0" y="119.7" font-size="13" text-anchor="middle" fill="#000">User</text></svg><figcaption>Slide 18. You use the service. Someone else builds and runs the plant.</figcaption></figure>
+<p><strong>Everyday examples:</strong> Google Drive and Google Photos, Netflix, Gmail, Amazon and Flipkart.</p>
+<h4>9 advantages</h4>
+<table>
+<thead>
+<tr>
+<th>Money</th>
+<th>Speed</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trade capital for variable expenditure</td>
+<td>No need to guess capacity</td>
+<td>More time for customers</td>
+</tr>
+<tr>
+<td>Economies of scale</td>
+<td>More speed and agility</td>
+<td>Better physical security</td>
+</tr>
+<tr>
+<td>No spending on running data centres</td>
+<td>Go global in minutes</td>
+<td>Automatic updates and maintenance</td>
+</tr>
+</tbody>
+</table>
+<h4>Key players</h4>
+<p>End users (enterprises, individuals). Cloud service providers (AWS, Azure, GCP). Infrastructure and hardware providers (Intel, NVIDIA, Cisco).</p>
+<div class="trap">
+<p><strong>Watch out.</strong> Colocation is not cloud. In colocation, the servers are still yours.</p>
+</div>
+<label class="tick"><input type="checkbox" id="t-u1">I have revised this topic</label></div></details>
+<details class="q g1" id="u2">
+<summary><span class="n">2</span><span><b>A new way of thinking: cloud paradigms</b><small>Session 3. Slides 15 to 17, 21, 22, 26</small></span></summary>
+<div class="in">
+<div class="quick">
+<p><strong>In one line.</strong> Stop treating infrastructure as hardware. Use it as software, and share the responsibility.</p>
+</div>
+<h4>Hardware thinking and software thinking</h4>
+<table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Traditional: hardware</th>
+<th>Cloud: software</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Needs</td>
+<td>Space, staff, physical security</td>
+<td>An internet connection and an account <span class="add">Added</span></td>
+</tr>
+<tr>
+<td>Procurement</td>
+<td>Long cycle</td>
+<td>Quick</td>
+</tr>
+<tr>
+<td>When not in use</td>
+<td>Still yours, still costs money</td>
+<td>Terminate it</td>
+</tr>
+<tr>
+<td>Resources are</td>
+<td>Permanent</td>
+<td>Temporary and disposable</td>
+</tr>
+<tr>
+<td>New solution</td>
+<td>Slow and costly to start</td>
+<td>Fast, very low up-front cost</td>
+</tr>
+</tbody>
+</table>
+<h4>Shared responsibility</h4>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 196" role="img" aria-label="Shared responsibility between company and provider"><rect x="30" y="4" width="300" height="94" fill="#e4e4e4" stroke="#000" stroke-width="1.6"/><text x="180" y="24" font-size="14" text-anchor="middle" fill="#000" font-weight="700">YOUR COMPANY</text><text x="180" y="44" font-size="13" text-anchor="middle" fill="#000">Application development</text><text x="180" y="60" font-size="13" text-anchor="middle" fill="#000">Application maintenance</text><text x="180" y="76" font-size="13" text-anchor="middle" fill="#000">Access and identity</text><text x="180" y="92" font-size="13" text-anchor="middle" fill="#000">Bill payment</text><path d="M4 106H356" fill="none" stroke="#000" stroke-width="4"/><rect x="30" y="114" width="300" height="78" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="180" y="134" font-size="14" text-anchor="middle" fill="#000" font-weight="700">CLOUD PROVIDER</text><text x="180" y="154" font-size="13" text-anchor="middle" fill="#000">Hardware: buy, install, set up</text><text x="180" y="170" font-size="13" text-anchor="middle" fill="#000">Network cables and power</text><text x="180" y="186" font-size="13" text-anchor="middle" fill="#000">Physical building</text></svg><figcaption>Slide 22. The thick line is the point to stress: cloud moves the lower half, not the upper half.</figcaption></figure>
+<p><strong>Electricity analogy</strong></p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Solar panel</th>
+<th>Electricity provider</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Installation, maintenance, initial investment</td>
+<td>You</td>
+<td>Provider</td>
+</tr>
+<tr>
+<td>Fix failures outside the home</td>
+<td>You</td>
+<td>Provider</td>
+</tr>
+<tr>
+<td>Bill payments</td>
+<td>None</td>
+<td>You</td>
+</tr>
+<tr>
+<td>Plugs and switches inside the home</td>
+<td>You</td>
+<td>You</td>
+</tr>
+</tbody>
+</table>
+<h4>Consumption-based model</h4>
+<p>Servers, storage, connectivity, OS licensing, and middleware and database licensing move to the provider. What stays with you is <strong>storage usage</strong> and <strong>virtual machine usage</strong>, on a pay-as-you-go basis.</p>
+<div class="trap">
+<p><strong>Watch out.</strong> On-premises has "no bill" on the slide. That means no provider bill. The company still has running costs such as power and salaries (slide 136).</p>
+</div>
+<label class="tick"><input type="checkbox" id="t-u2">I have revised this topic</label></div></details>
+<details class="q g2" id="u3">
+<summary><span class="n">3</span><span><b>What do I rent? IaaS, PaaS, SaaS</b><small>Session 4. Slides 91 to 120</small></span></summary>
+<div class="in">
+<div class="quick">
+<p><strong>In one line.</strong> IaaS gives machines, PaaS gives a platform, SaaS gives finished software.</p>
+</div>
+<h4>Definition</h4>
+<p>A delivery model is a specific, pre-packaged combination of IT resources offered by a cloud provider. It describes what you get and who manages what. The three models are built on top of one another.</p>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 256" role="img" aria-label="Who manages which layer in each model"><text x="128" y="14" font-size="13" text-anchor="middle" fill="#000" font-weight="700">On-prem</text><text x="190" y="14" font-size="13" text-anchor="middle" fill="#000" font-weight="700">IaaS</text><text x="252" y="14" font-size="13" text-anchor="middle" fill="#000" font-weight="700">PaaS</text><text x="314" y="14" font-size="13" text-anchor="middle" fill="#000" font-weight="700">SaaS</text><text x="4" y="37" font-size="13" text-anchor="start" fill="#000">Applications</text><rect x="98" y="22" width="60" height="21" fill="#000" stroke="#000" stroke-width="1.2"/><text x="128.0" y="37.0" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">You</text><rect x="160" y="22" width="60" height="21" fill="#000" stroke="#000" stroke-width="1.2"/><text x="190.0" y="37.0" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">You</text><rect x="222" y="22" width="60" height="21" fill="#000" stroke="#000" stroke-width="1.2"/><text x="252.0" y="37.0" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">You</text><rect x="284" y="22" width="60" height="21" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="314.0" y="37.0" font-size="12.5" text-anchor="middle" fill="#000">Vendor</text><text x="4" y="60" font-size="13" text-anchor="start" fill="#000">Data</text><rect x="98" y="45" width="60" height="21" fill="#000" stroke="#000" stroke-width="1.2"/><text x="128.0" y="60.0" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">You</text><rect x="160" y="45" width="60" height="21" fill="#000" stroke="#000" stroke-width="1.2"/><text x="190.0" y="60.0" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">You</text><rect x="222" y="45" width="60" height="21" fill="#000" stroke="#000" stroke-width="1.2"/><text x="252.0" y="60.0" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">You</text><rect x="284" y="45" width="60" height="21" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="314.0" y="60.0" font-size="12.5" text-anchor="middle" fill="#000">Vendor</text><text x="4" y="83" font-size="13" text-anchor="start" fill="#000">Runtime</text><rect x="98" y="68" width="60" height="21" fill="#000" stroke="#000" stroke-width="1.2"/><text x="128.0" y="83.0" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">You</text><rect x="160" y="68" width="60" height="21" fill="#000" stroke="#000" stroke-width="1.2"/><text x="190.0" y="83.0" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">You</text><rect x="222" y="68" width="60" height="21" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="252.0" y="83.0" font-size="12.5" text-anchor="middle" fill="#000">Vendor</text><rect x="284" y="68" width="60" height="21" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="314.0" y="83.0" font-size="12.5" text-anchor="middle" fill="#000">Vendor</text><text x="4" y="106" font-size="13" text-anchor="start" fill="#000">Middleware</text><rect x="98" y="91" width="60" height="21" fill="#000" stroke="#000" stroke-width="1.2"/><text x="128.0" y="106.0" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">You</text><rect x="160" y="91" width="60" height="21" fill="#000" stroke="#000" stroke-width="1.2"/><text x="190.0" y="106.0" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">You</text><rect x="222" y="91" width="60" height="21" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="252.0" y="106.0" font-size="12.5" text-anchor="middle" fill="#000">Vendor</text><rect x="284" y="91" width="60" height="21" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="314.0" y="106.0" font-size="12.5" text-anchor="middle" fill="#000">Vendor</text><text x="4" y="129" font-size="13" text-anchor="start" fill="#000">OS</text><rect x="98" y="114" width="60" height="21" fill="#000" stroke="#000" stroke-width="1.2"/><text x="128.0" y="129.0" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">You</text><rect x="160" y="114" width="60" height="21" fill="#000" stroke="#000" stroke-width="1.2"/><text x="190.0" y="129.0" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">You</text><rect x="222" y="114" width="60" height="21" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="252.0" y="129.0" font-size="12.5" text-anchor="middle" fill="#000">Vendor</text><rect x="284" y="114" width="60" height="21" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="314.0" y="129.0" font-size="12.5" text-anchor="middle" fill="#000">Vendor</text><text x="4" y="152" font-size="13" text-anchor="start" fill="#000">Virtualization</text><rect x="98" y="137" width="60" height="21" fill="#000" stroke="#000" stroke-width="1.2"/><text x="128.0" y="152.0" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">You</text><rect x="160" y="137" width="60" height="21" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="190.0" y="152.0" font-size="12.5" text-anchor="middle" fill="#000">Vendor</text><rect x="222" y="137" width="60" height="21" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="252.0" y="152.0" font-size="12.5" text-anchor="middle" fill="#000">Vendor</text><rect x="284" y="137" width="60" height="21" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="314.0" y="152.0" font-size="12.5" text-anchor="middle" fill="#000">Vendor</text><text x="4" y="175" font-size="13" text-anchor="start" fill="#000">Servers</text><rect x="98" y="160" width="60" height="21" fill="#000" stroke="#000" stroke-width="1.2"/><text x="128.0" y="175.0" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">You</text><rect x="160" y="160" width="60" height="21" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="190.0" y="175.0" font-size="12.5" text-anchor="middle" fill="#000">Vendor</text><rect x="222" y="160" width="60" height="21" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="252.0" y="175.0" font-size="12.5" text-anchor="middle" fill="#000">Vendor</text><rect x="284" y="160" width="60" height="21" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="314.0" y="175.0" font-size="12.5" text-anchor="middle" fill="#000">Vendor</text><text x="4" y="198" font-size="13" text-anchor="start" fill="#000">Storage</text><rect x="98" y="183" width="60" height="21" fill="#000" stroke="#000" stroke-width="1.2"/><text x="128.0" y="198.0" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">You</text><rect x="160" y="183" width="60" height="21" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="190.0" y="198.0" font-size="12.5" text-anchor="middle" fill="#000">Vendor</text><rect x="222" y="183" width="60" height="21" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="252.0" y="198.0" font-size="12.5" text-anchor="middle" fill="#000">Vendor</text><rect x="284" y="183" width="60" height="21" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="314.0" y="198.0" font-size="12.5" text-anchor="middle" fill="#000">Vendor</text><text x="4" y="221" font-size="13" text-anchor="start" fill="#000">Networking</text><rect x="98" y="206" width="60" height="21" fill="#000" stroke="#000" stroke-width="1.2"/><text x="128.0" y="221.0" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">You</text><rect x="160" y="206" width="60" height="21" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="190.0" y="221.0" font-size="12.5" text-anchor="middle" fill="#000">Vendor</text><rect x="222" y="206" width="60" height="21" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="252.0" y="221.0" font-size="12.5" text-anchor="middle" fill="#000">Vendor</text><rect x="284" y="206" width="60" height="21" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="314.0" y="221.0" font-size="12.5" text-anchor="middle" fill="#000">Vendor</text><text x="4" y="248" font-size="13" text-anchor="start" fill="#000" font-weight="700">You manage</text><text x="128" y="250" font-size="20" text-anchor="middle" fill="#000" font-weight="700">9</text><text x="190" y="250" font-size="20" text-anchor="middle" fill="#000" font-weight="700">5</text><text x="252" y="250" font-size="20" text-anchor="middle" fill="#000" font-weight="700">2</text><text x="314" y="250" font-size="20" text-anchor="middle" fill="#000" font-weight="700">0</text></svg><figcaption>Slide 96. Dark = you manage. White = vendor manages. Remember the counts <strong>9, 5, 2, 0</strong>.</figcaption></figure>
+<h4>IaaS in detail</h4>
+<ul>
+<li>Provides virtual machines, storage and networking on demand.</li>
+<li>User chooses OS, CPU, RAM and storage, and installs and manages software.</li>
+<li>Provider manages physical hardware only.</li>
+<li><strong>Best for:</strong> IT teams, system administrators.</li>
+<li><strong>Business implication:</strong> outsource the infrastructure. Zero CapEx, moderate OpEx.</li>
+<li><strong>Examples:</strong> Amazon EC2, S3, Azure Virtual Machines, Google Compute Engine.</li>
+</ul>
+<h4>PaaS in detail</h4>
+<ul>
+<li>Provides a ready-to-use platform for application development.</li>
+<li>You only deploy the code. You focus on application logic.</li>
+<li>Provider manages infrastructure, OS, runtime and scaling.</li>
+<li>Built-in automatic scaling, load balancing, monitoring and logging.</li>
+<li><strong>Best for:</strong> developers.</li>
+<li><strong>Business implication:</strong> outsource infrastructure and platform. More developer productivity. No dedicated IT infrastructure team.</li>
+<li><strong>Examples:</strong> Google App Engine, Heroku, Azure App Service, AWS Lambda, Salesforce Platform.</li>
+</ul>
+<h4>SaaS in detail</h4>
+<ul>
+<li>Provides complete software over the internet, in the browser.</li>
+<li>Users simply log in. No installation or maintenance.</li>
+<li>Subscription-based access.</li>
+<li>Provider manages everything, including updates, security and backups.</li>
+<li><strong>Best for:</strong> end users and businesses.</li>
+<li><strong>Business implication:</strong> outsource the entire software. Low entry cost. <strong>Trade-off:</strong> lack of customisation.</li>
+<li><strong>Examples:</strong> Gmail, Google Docs, Microsoft 365, Salesforce, Amazon WorkDocs.</li>
+</ul>
+<h4>Pizza as a Service</h4>
+<table>
+<thead>
+<tr>
+<th>You do</th>
+<th>Model</th>
+<th>You manage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Make at home</td>
+<td>On-premises</td>
+<td>All 9 items, from dining table to cheese</td>
+</tr>
+<tr>
+<td>Take and bake</td>
+<td>IaaS</td>
+<td>Table, soda, gas, oven, fire</td>
+</tr>
+<tr>
+<td>Pizza delivery</td>
+<td>PaaS</td>
+<td>Table and soda</td>
+</tr>
+<tr>
+<td>Dine out</td>
+<td>SaaS</td>
+<td>Nothing</td>
+</tr>
+</tbody>
+</table>
+<h4>One company, many models</h4>
+<table class="w4" style="--n:3">
+<thead>
+<tr>
+<th>Company</th>
+<th>SaaS</th>
+<th>PaaS</th>
+<th>IaaS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microsoft</td>
+<td>Microsoft 365</td>
+<td>Azure App Service</td>
+<td>Azure Virtual Machines</td>
+</tr>
+<tr>
+<td>Google</td>
+<td>Gmail, Google Docs</td>
+<td>App Engine</td>
+<td>Compute Engine</td>
+</tr>
+<tr>
+<td>AWS</td>
+<td>WorkDocs</td>
+<td>Lambda</td>
+<td>EC2, S3</td>
+</tr>
+<tr>
+<td>Salesforce</td>
+<td>CRM applications</td>
+<td>Salesforce Platform</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<h4>Matching a business process to a model</h4>
+<table>
+<thead>
+<tr>
+<th>Process</th>
+<th>Choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer management</td>
+<td>SaaS: Salesforce</td>
+</tr>
+<tr>
+<td>Human resources</td>
+<td>SaaS: Workday</td>
+</tr>
+<tr>
+<td>Email, office work</td>
+<td>SaaS: Microsoft 365</td>
+</tr>
+<tr>
+<td>Own new application</td>
+<td>PaaS: App Engine, Heroku</td>
+</tr>
+<tr>
+<td>Needs control of the OS</td>
+<td>IaaS: EC2, Azure VMs</td>
+</tr>
+</tbody>
+</table>
+<div class="trap">
+<p><strong>Watch out.</strong> Salesforce is never IaaS. It does not offer raw VMs, storage or networking.</p>
+</div>
+<label class="tick"><input type="checkbox" id="t-u3">I have revised this topic</label></div></details>
+<details class="q g2" id="u4">
+<summary><span class="n">4</span><span><b>Where does it run? Public, private, hybrid, multi-cloud</b><small>Session 5. Slides 83 to 90</small></span></summary>
+<div class="in">
+<div class="quick">
+<p><strong>In one line.</strong> Public is shared, private is yours alone, hybrid is both.</p>
+</div>
+<h4>Public cloud</h4>
+<ul>
+<li>The most common deployment model.</li>
+<li>Hardware and infrastructure are shared by many organisations (multi-tenancy). Your VMs run on a physical host next to other organisations' VMs.</li>
+<li>Infrastructure is on the provider's premises. Clients have no access to it.</li>
+<li>No initial investment. Pay more as you grow. Easy to scale.</li>
+<li>Accessible through the internet. Run by AWS, Azure, GCP, IBM Cloud.</li>
+</ul>
+<h4>Private cloud</h4>
+<ul>
+<li>Full control over the hardware. Used by a single organisation (single tenancy).</li>
+<li>Dedicated hardware in your premises or a colocation facility.</li>
+<li>Accessible only in the organisation's network. Not exposed to the public.</li>
+<li>You control the security measures and physical security.</li>
+<li>High initial investment. Limited scalability, because scaling means buying hardware.</li>
+<li>Used in healthcare, financial services and government.</li>
+</ul>
+<h4>Hybrid cloud</h4>
+<ul>
+<li>Private and public together. Most common for enterprises.</li>
+<li>Sensitive data in private. Less sensitive data in public.</li>
+<li>Complex to manage, because responsibilities differ on the two sides.</li>
+</ul>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 188" role="img" aria-label="Hybrid cloud"><rect x="4" y="4" width="352" height="180" fill="#fff" stroke="#000" stroke-width="2.4"/><text x="180" y="24" font-size="14" text-anchor="middle" fill="#000" font-weight="700">HYBRID CLOUD</text><rect x="14" y="36" width="144" height="136" fill="#e4e4e4" stroke="#000" stroke-width="1.6"/><text x="86" y="56" font-size="13.5" text-anchor="middle" fill="#000" font-weight="700">PRIVATE</text><text x="86" y="76" font-size="13" text-anchor="middle" fill="#000">One organisation</text><text x="86" y="93" font-size="13" text-anchor="middle" fill="#000">Full control</text><rect x="24" y="106" width="124" height="54" fill="#000" stroke="#000" stroke-width="1.6"/><text x="86.0" y="121.9" font-size="12.5" text-anchor="middle" fill="#fff">Sensitive data:</text><text x="86.0" y="137.5" font-size="12.5" text-anchor="middle" fill="#fff">patient records,</text><text x="86.0" y="153.1" font-size="12.5" text-anchor="middle" fill="#fff">accounts</text><rect x="202" y="36" width="144" height="136" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="274" y="56" font-size="13.5" text-anchor="middle" fill="#000" font-weight="700">PUBLIC</text><text x="274" y="76" font-size="13" text-anchor="middle" fill="#000">Many organisations</text><text x="274" y="93" font-size="13" text-anchor="middle" fill="#000">Easy to scale</text><rect x="212" y="106" width="124" height="54" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="274.0" y="121.9" font-size="12.5" text-anchor="middle" fill="#000">Less sensitive:</text><text x="274.0" y="137.5" font-size="12.5" text-anchor="middle" fill="#000">website,</text><text x="274.0" y="153.1" font-size="12.5" text-anchor="middle" fill="#000">bookings</text><path d="M162 104L198 104" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="198,104 191.7,107.0 191.7,101.0" fill="#000"/><path d="M198 112L162 112" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="162,112 168.3,109.0 168.3,115.0" fill="#000"/></svg><figcaption>Slides 84 to 88. Shade the private side.</figcaption></figure>
+<h4>Multi-cloud</h4>
+<p>Different public clouds from different providers.</p>
+<h4>Which one to recommend</h4>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start-up, small budget, fast growth</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>Everything is sensitive, budget is available</td>
+<td>Private</td>
+</tr>
+<tr>
+<td>Some data sensitive, some demand uncertain</td>
+<td>Hybrid</td>
+</tr>
+<tr>
+<td>Wants services from more than one provider</td>
+<td>Multi-cloud</td>
+</tr>
+</tbody>
+</table>
+<p><span class="add">Added</span> This table is my summary of the slide features.</p>
+<div class="trap">
+<p><strong>Watch out.</strong> Deployment = where it runs. Delivery = what you get. Read the question twice, because these two words look alike.</p>
+</div>
+<label class="tick"><input type="checkbox" id="t-u4">I have revised this topic</label></div></details>
+<details class="q g3" id="u5">
+<summary><span class="n">5</span><span><b>What makes it possible? Virtualization and hypervisors</b><small>Session 6. Slides 27 to 39</small></span></summary>
+<div class="in">
+<div class="quick">
+<p><strong>In one line.</strong> A hypervisor splits one physical server into many virtual machines.</p>
+</div>
+<h4>The story in four steps</h4>
+<ol>
+<li><strong>Before.</strong> Web, database and email servers ran on separate hardware in a rack, with switches, a router or firewall, and a UPS.</li>
+<li><strong>Problem.</strong> Each server was only about 15 to 20% used. Server utilisation means how busy the CPU, RAM and NIC (Network Interface Card) are. The company still paid for power, space and cooling.</li>
+<li><strong>Poor fix.</strong> Run all three on one server. Use improves, but if one has a problem, all three go down.</li>
+<li><strong>Good fix.</strong> Same hardware, different instances. This is server virtualization.</li>
+</ol>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 262" role="img" aria-label="Servers before and after virtualization"><text x="180" y="14" font-size="13.5" text-anchor="middle" fill="#000" font-weight="700">Before: 3 servers, each 15 to 20% used</text><rect x="24" y="22" width="96" height="24" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="72.0" y="38.7" font-size="13" text-anchor="middle" fill="#000">Email</text><rect x="24" y="46" width="96" height="24" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="72.0" y="62.7" font-size="13" text-anchor="middle" fill="#000">OS</text><rect x="24" y="70" width="96" height="26" fill="#e4e4e4" stroke="#000" stroke-width="1.6"/><text x="72.0" y="87.5" font-size="12.5" text-anchor="middle" fill="#000">CPU, RAM, NIC</text><rect x="132" y="22" width="96" height="24" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="180.0" y="38.7" font-size="13" text-anchor="middle" fill="#000">Database</text><rect x="132" y="46" width="96" height="24" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="180.0" y="62.7" font-size="13" text-anchor="middle" fill="#000">OS</text><rect x="132" y="70" width="96" height="26" fill="#e4e4e4" stroke="#000" stroke-width="1.6"/><text x="180.0" y="87.5" font-size="12.5" text-anchor="middle" fill="#000">CPU, RAM, NIC</text><rect x="240" y="22" width="96" height="24" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="288.0" y="38.7" font-size="13" text-anchor="middle" fill="#000">Web</text><rect x="240" y="46" width="96" height="24" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="288.0" y="62.7" font-size="13" text-anchor="middle" fill="#000">OS</text><rect x="240" y="70" width="96" height="26" fill="#e4e4e4" stroke="#000" stroke-width="1.6"/><text x="288.0" y="87.5" font-size="12.5" text-anchor="middle" fill="#000">CPU, RAM, NIC</text><path d="M180 102L180 124" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="180,124 177.0,117.7 183.0,117.7" fill="#000"/><text x="180" y="142" font-size="13.5" text-anchor="middle" fill="#000" font-weight="700">After: 1 server, 3 virtual machines</text><rect x="24" y="150" width="96" height="24" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="72.0" y="166.7" font-size="13" text-anchor="middle" fill="#000">Email</text><rect x="24" y="174" width="96" height="24" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="72.0" y="190.7" font-size="13" text-anchor="middle" fill="#000">Windows</text><rect x="132" y="150" width="96" height="24" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="180.0" y="166.7" font-size="13" text-anchor="middle" fill="#000">Database</text><rect x="132" y="174" width="96" height="24" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="180.0" y="190.7" font-size="13" text-anchor="middle" fill="#000">Windows</text><rect x="240" y="150" width="96" height="24" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="288.0" y="166.7" font-size="13" text-anchor="middle" fill="#000">Web</text><rect x="240" y="174" width="96" height="24" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="288.0" y="190.7" font-size="13" text-anchor="middle" fill="#000">Linux</text><rect x="24" y="202" width="312" height="26" fill="#000" stroke="#000" stroke-width="1.6"/><text x="180.0" y="219.7" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">HYPERVISOR</text><rect x="24" y="232" width="312" height="26" fill="#e4e4e4" stroke="#000" stroke-width="1.6"/><text x="180.0" y="249.7" font-size="13" text-anchor="middle" fill="#000">One set of CPU, RAM, NIC</text></svg><figcaption>Slides 29 and 33. Same work, less hardware, and one failure does not take down the others.</figcaption></figure>
+<h4>Virtual machine</h4>
+<p>A VM acts like a standalone computer. It runs its own operating system and applications, but uses only a small portion of the hardware. VMs do not realise they are virtual.</p>
+<h4>Types of virtualization</h4>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Server</td>
+<td>One server appears as many. Each may run the same or a different OS.</td>
+</tr>
+<tr>
+<td>Desktop</td>
+<td>A user switches between multiple operating systems on one computer</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Access to scalable, redundant physical storage through an abstract disk drive</td>
+</tr>
+</tbody>
+</table>
+<h4>Hypervisor</h4>
+<p>Software that creates and manages VMs. Virtualization is the process. The hypervisor makes it happen.</p>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 210" role="img" aria-label="Type-1 and Type-2 hypervisor stacks"><text x="88" y="14" font-size="14" text-anchor="middle" fill="#000" font-weight="700">Type-1</text><text x="272" y="14" font-size="14" text-anchor="middle" fill="#000" font-weight="700">Type-2</text><rect x="4" y="56" width="168" height="30" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="88.0" y="75.7" font-size="13" text-anchor="middle" fill="#000">Apps</text><rect x="4" y="88" width="168" height="30" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="88.0" y="107.7" font-size="13" text-anchor="middle" fill="#000">Guest OS</text><rect x="4" y="120" width="168" height="30" fill="#000" stroke="#000" stroke-width="1.6"/><text x="88.0" y="139.7" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">HYPERVISOR</text><rect x="4" y="152" width="168" height="30" fill="#e4e4e4" stroke="#000" stroke-width="1.6"/><text x="88.0" y="171.7" font-size="13" text-anchor="middle" fill="#000">CPU, RAM, NIC</text><rect x="188" y="24" width="168" height="30" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="272.0" y="43.7" font-size="13" text-anchor="middle" fill="#000">Apps</text><rect x="188" y="56" width="168" height="30" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="272.0" y="75.7" font-size="13" text-anchor="middle" fill="#000">Guest OS</text><rect x="188" y="88" width="168" height="30" fill="#000" stroke="#000" stroke-width="1.6"/><text x="272.0" y="107.7" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">HYPERVISOR</text><rect x="188" y="120" width="168" height="30" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="272.0" y="139.7" font-size="13" text-anchor="middle" fill="#000">Desktop (host) OS</text><rect x="188" y="152" width="168" height="30" fill="#e4e4e4" stroke="#000" stroke-width="1.6"/><text x="272.0" y="171.7" font-size="13" text-anchor="middle" fill="#000">CPU, RAM, NIC</text><text x="88" y="204" font-size="13" text-anchor="middle" fill="#000">Data centres</text><text x="272" y="204" font-size="13" text-anchor="middle" fill="#000">Personal computers</text></svg><figcaption>Slide 39. Draw both stacks to the same floor. The one extra box in Type-2 is the whole difference.</figcaption></figure>
+<h4>Pros and cons</h4>
+<table>
+<thead>
+<tr>
+<th>Pros</th>
+<th>Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Higher device use, mainly CPU</td>
+<td>Not all applications are suited</td>
+</tr>
+<tr>
+<td>Smaller device footprint</td>
+<td>New staff need training</td>
+</tr>
+<tr>
+<td>Less power consumption</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Analogy.</strong> Building = physical server. Apartments = virtual machines. This is resource pooling, similar to multi-tenancy: a shared pool serves many users, so less capacity is wasted.</p>
+<label class="tick"><input type="checkbox" id="t-u5">I have revised this topic</label></div></details>
+<details class="q g3" id="u6">
+<summary><span class="n">6</span><span><b>How does it adjust? Capacity, scaling, elasticity, automation</b><small>Session 7. Slides 40 to 51</small></span></summary>
+<div class="in">
+<div class="quick">
+<p><strong>In one line.</strong> Demand moves. Auto-scaling makes capacity move with it.</p>
+</div>
+<h4>Capacity planning</h4>
+<p>The process of determining the optimal resources (hardware, software, network) to meet current and future demand while maintaining performance and cost-effectiveness.</p>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 222" role="img" aria-label="On-premises capacity staircase against demand curve"><path d="M38 8V200H352" fill="none" stroke="#000" stroke-width="2"/><text x="300" y="218" font-size="13" text-anchor="middle" fill="#000">Time</text><text x="22" y="106.0" font-size="13" text-anchor="middle" fill="#000" transform="rotate(-90 22 106.0)">Capacity</text><path d="M39 146H95V118H155V90H218V64H288V42H350" fill="none" stroke="#000" stroke-width="3"/><path d="M39 198C62 146 100 144 150 136S205 116 236 66S300 16 350 28" fill="none" stroke="#000" stroke-width="2.6" stroke-dasharray="7 5"/><text x="46" y="76" font-size="13" text-anchor="start" fill="#000" font-weight="700">Capacity bought</text><text x="178" y="164" font-size="13" text-anchor="start" fill="#000" font-weight="700">Actual demand</text><text x="186" y="108" font-size="12" text-anchor="middle" fill="#000" font-weight="700">IDLE</text><text x="172" y="30" font-size="12" text-anchor="start" fill="#000" font-weight="700">SHORTFALL</text><path d="M250 32L268 48" fill="none" stroke="#000" stroke-width="1.6"/></svg><figcaption>Slide 47. Solid staircase = capacity you bought. Dashed curve = demand. Staircase above curve is <strong>over-provisioning</strong> (idle money). Curve above staircase is <strong>under-provisioning</strong> (slow systems, outages).</figcaption></figure>
+<p><strong>How to draw it.</strong> (1) Two axes: capacity and time. (2) A staircase in solid line. (3) A smooth curve that starts below the stairs and ends above them. (4) Write "idle" and "shortfall" in the two gaps.</p>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 182" role="img" aria-label="Cloud capacity following demand"><path d="M38 8V160H352" fill="none" stroke="#000" stroke-width="2"/><text x="300" y="178" font-size="13" text-anchor="middle" fill="#000">Time</text><text x="22" y="86.0" font-size="13" text-anchor="middle" fill="#000" transform="rotate(-90 22 86.0)">Capacity</text><path d="M39 158C90 120 130 112 180 92S270 24 350 34" fill="none" stroke="#000" stroke-width="2.6" stroke-dasharray="7 5"/><path d="M39 146H60V130H84V116H112V104H146V92H176V78H204V58H232V40H262V22H350" fill="none" stroke="#000" stroke-width="2.4"/><text x="56" y="84" font-size="13" text-anchor="start" fill="#000" font-weight="700">Cloud capacity</text><text x="222" y="124" font-size="13" text-anchor="start" fill="#000" font-weight="700">Demand</text></svg><figcaption>Slide 48. With auto-scaling, capacity goes up in small steps and stays just above demand.</figcaption></figure>
+<h4>Scalability</h4>
+<p>An application can adapt to a workload by scaling in size.</p>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 188" role="img" aria-label="Horizontal and vertical scaling"><text x="4" y="14" font-size="13.5" text-anchor="start" fill="#000" font-weight="700">Horizontal: change the NUMBER</text><rect x="20" y="26" width="28" height="46" fill="#fff" stroke="#000" stroke-width="1.6"/><path d="M25 34H43M25 40H43" fill="none" stroke="#000" stroke-width="1.6"/><path d="M56 49L96 49" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="96,49 89.7,52.0 89.7,46.0" fill="#000"/><text x="76" y="42" font-size="12" text-anchor="middle" fill="#000">out</text><rect x="106" y="26" width="28" height="46" fill="#fff" stroke="#000" stroke-width="1.6"/><path d="M111 34H129M111 40H129" fill="none" stroke="#000" stroke-width="1.6"/><rect x="140" y="26" width="28" height="46" fill="#fff" stroke="#000" stroke-width="1.6"/><path d="M145 34H163M145 40H163" fill="none" stroke="#000" stroke-width="1.6"/><rect x="174" y="26" width="28" height="46" fill="#fff" stroke="#000" stroke-width="1.6"/><path d="M179 34H197M179 40H197" fill="none" stroke="#000" stroke-width="1.6"/><path d="M210 49L250 49" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="250,49 243.7,52.0 243.7,46.0" fill="#000"/><text x="230" y="42" font-size="12" text-anchor="middle" fill="#000">in</text><rect x="262" y="26" width="28" height="46" fill="#fff" stroke="#000" stroke-width="1.6"/><path d="M267 34H285M267 40H285" fill="none" stroke="#000" stroke-width="1.6"/><text x="4" y="102" font-size="13.5" text-anchor="start" fill="#000" font-weight="700">Vertical: change the POWER</text><rect x="20" y="148" width="28" height="34" fill="#fff" stroke="#000" stroke-width="1.6"/><path d="M25 156H43M25 162H43" fill="none" stroke="#000" stroke-width="1.6"/><path d="M58 164L110 164" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="110,164 103.7,167.0 103.7,161.0" fill="#000"/><text x="84" y="157" font-size="12" text-anchor="middle" fill="#000">up</text><rect x="124" y="112" width="52" height="70" fill="#fff" stroke="#000" stroke-width="1.6"/><path d="M129 120H171M129 126H171" fill="none" stroke="#000" stroke-width="1.6"/><path d="M190 164L242 164" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="242,164 235.7,167.0 235.7,161.0" fill="#000"/><text x="216" y="157" font-size="12" text-anchor="middle" fill="#000">down</text><rect x="258" y="148" width="28" height="34" fill="#fff" stroke="#000" stroke-width="1.6"/><path d="M263 156H281M263 162H281" fill="none" stroke="#000" stroke-width="1.6"/></svg><figcaption>Slides 44 and 45. Out and in = more or fewer machines. Up and down = a bigger or smaller machine.</figcaption></figure>
+<table class="w4" style="--n:3">
+<thead>
+<tr>
+<th>Type</th>
+<th>What changes</th>
+<th>Add</th>
+<th>Remove</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Horizontal</td>
+<td>Number of same-type resources</td>
+<td>Scale out</td>
+<td>Scale in</td>
+</tr>
+<tr>
+<td>Vertical</td>
+<td>Power of the resource, by replacing it</td>
+<td>Scale up</td>
+<td>Scale down</td>
+</tr>
+</tbody>
+</table>
+<h4>Elasticity</h4>
+<p>Resources are quickly provisioned and decommissioned, based on current demand. It gives cost savings and is often a core justification for adopting cloud.</p>
+<p><strong>Examples:</strong> Big Billion Day and Great Indian Festival. 30 servers for only 2 months. IPL live match and post match. D-Mart opening and closing billing counters.</p>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 152" role="img" aria-label="Servers during a flash sale"><path d="M38 8V130H352" fill="none" stroke="#000" stroke-width="2"/><text x="300" y="148" font-size="13" text-anchor="middle" fill="#000">Time</text><text x="22" y="71.0" font-size="13" text-anchor="middle" fill="#000" transform="rotate(-90 22 71.0)">Servers</text><path d="M39 118H130V24H230V118H350" fill="none" stroke="#000" stroke-width="3"/><text x="84" y="110" font-size="14" text-anchor="middle" fill="#000" font-weight="700">2</text><text x="180" y="18" font-size="14" text-anchor="middle" fill="#000" font-weight="700">20</text><text x="290" y="110" font-size="14" text-anchor="middle" fill="#000" font-weight="700">2</text><text x="180" y="78" font-size="13" text-anchor="middle" fill="#000">Flash sale</text></svg><figcaption>Slide 51 example. Servers rise for the sale and fall after it. That fall is what makes it elasticity.</figcaption></figure>
+<h4>Automation</h4>
+<p>Tracks cloud resources in use and scales them to match demand. Without it, someone must start resources manually every time. Other uses: backing up data, and removing cloud waste (unutilised instances).</p>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 168" role="img" aria-label="How automation, scalability and elasticity connect"><rect x="4" y="54" width="96" height="44" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="52.0" y="72.7" font-size="12.5" text-anchor="middle" fill="#000" font-weight="700">MONITOR</text><text x="52.0" y="88.3" font-size="12.5" text-anchor="middle" fill="#000" font-weight="700">demand</text><path d="M100 76L130 76" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="130,76 123.7,79.0 123.7,73.0" fill="#000"/><rect x="130" y="54" width="100" height="44" fill="#000" stroke="#000" stroke-width="1.6"/><text x="180.0" y="72.7" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">AUTOMATION</text><text x="180.0" y="88.3" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">rules act</text><path d="M230 68L262 34" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="262,34 259.9,40.7 255.5,36.5" fill="#000"/><path d="M230 84L262 118" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="262,118 255.5,115.5 259.9,111.3" fill="#000"/><rect x="262" y="12" width="94" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="309.0" y="28.7" font-size="12.5" text-anchor="middle" fill="#000">Add servers</text><text x="309.0" y="44.3" font-size="12.5" text-anchor="middle" fill="#000">(scale out)</text><rect x="262" y="100" width="94" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="309.0" y="116.7" font-size="12.5" text-anchor="middle" fill="#000">Release them</text><text x="309.0" y="132.3" font-size="12.5" text-anchor="middle" fill="#000">(scale in)</text><text x="180" y="160" font-size="13.5" text-anchor="middle" fill="#000" font-weight="700">Doing both, on time = ELASTICITY</text></svg><figcaption>Slides 49 to 51. Scalability is being able to grow. Automation does it. Elasticity is the result.</figcaption></figure>
+<div class="trap">
+<p><strong>Watch out.</strong> Growing from 2 to 20 servers is scalability. Coming back to 2 is what makes it elasticity.</p>
+</div>
+<label class="tick"><input type="checkbox" id="t-u6">I have revised this topic</label></div></details>
+<details class="q g3" id="u7">
+<summary><span class="n">7</span><span><b>Where are the machines? Regions, AZs, edge, data centres</b><small>Session 9. Slides 52 to 82</small></span></summary>
+<div class="in">
+<div class="quick">
+<p><strong>In one line.</strong> Region contains AZs. An AZ contains data centres. Spread across AZs to survive a failure.</p>
+</div>
+<h4>Building blocks</h4>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Must know</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Region</td>
+<td>Geographic area where providers operate. AWS has 39, with 2 more announced: Saudi Arabia and Chile (October 2026). India has Mumbai and Hyderabad. A few are only for governments.</td>
+</tr>
+<tr>
+<td>Availability Zone</td>
+<td>At least 2 in a region. Different power grid and network providers from other AZs. Not far apart, so data can be replicated in real time.</td>
+</tr>
+<tr>
+<td>Data centre</td>
+<td>Multiple in each AZ. The number is not disclosed.</td>
+</tr>
+<tr>
+<td>Edge location</td>
+<td>Small data centre near users, in popular and dense cities. Also called Point of Presence. Mainly caching. AWS has 100+.</td>
+</tr>
+<tr>
+<td>Wavelength Zone</td>
+<td>AWS inside a telecom partner's network. Less delay for 5G users: mobile gaming, connected vehicles. 31 cities.</td>
+</tr>
+<tr>
+<td>AWS Global Network</td>
+<td>Connects all regions and AZs. Uses submarine cables. Low latency means better speed. AWS offers single-digit millisecond latency.</td>
+</tr>
+</tbody>
+</table>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 222" role="img" aria-label="Region with three availability zones"><rect x="4" y="4" width="352" height="214" fill="#fff" stroke="#000" stroke-width="3"/><text x="180" y="24" font-size="14" text-anchor="middle" fill="#000" font-weight="700">REGION (for example, Mumbai)</text><rect x="14" y="34" width="106" height="130" fill="#e4e4e4" stroke="#000" stroke-width="1.6"/><text x="67" y="51" font-size="13.5" text-anchor="middle" fill="#000" font-weight="700">AZ-A</text><text x="67" y="67" font-size="12" text-anchor="middle" fill="#000">Data centres</text><rect x="22" y="76" width="90" height="36" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="67.0" y="98.7" font-size="13" text-anchor="middle" fill="#000">App server</text><rect x="22" y="118" width="90" height="38" fill="#000" stroke="#000" stroke-width="1.6"/><text x="67.0" y="133.7" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">Primary</text><text x="67.0" y="149.3" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">database</text><rect x="127" y="34" width="106" height="130" fill="#e4e4e4" stroke="#000" stroke-width="1.6"/><text x="180" y="51" font-size="13.5" text-anchor="middle" fill="#000" font-weight="700">AZ-B</text><text x="180" y="67" font-size="12" text-anchor="middle" fill="#000">Data centres</text><rect x="135" y="76" width="90" height="36" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="180.0" y="98.7" font-size="13" text-anchor="middle" fill="#000">App server</text><rect x="135" y="118" width="90" height="38" fill="#000" stroke="#000" stroke-width="1.6"/><text x="180.0" y="133.7" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">Replica</text><text x="180.0" y="149.3" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">database</text><rect x="240" y="34" width="106" height="130" fill="#e4e4e4" stroke="#000" stroke-width="1.6"/><text x="293" y="51" font-size="13.5" text-anchor="middle" fill="#000" font-weight="700">AZ-C</text><text x="293" y="67" font-size="12" text-anchor="middle" fill="#000">Data centres</text><rect x="248" y="76" width="90" height="36" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="293.0" y="98.7" font-size="13" text-anchor="middle" fill="#000">App server</text><rect x="14" y="174" width="332" height="32" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="180.0" y="194.7" font-size="13" text-anchor="middle" fill="#000" font-weight="700">Low latency, high bandwidth network</text></svg><figcaption>Slides 55, 56, 59. Each AZ has its own power grid and network providers, so one outage should hit only one AZ. AZs are up to 100 km apart.</figcaption></figure>
+<p><strong>How to draw it.</strong> (1) One big box: Region. (2) Three boxes inside: AZ-A, AZ-B, AZ-C. (3) An app server in each. (4) Primary database in A, replica in B. (5) One line under all three: low latency network.</p>
+<h4>Choosing a region</h4>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 262" role="img" aria-label="Region selection funnel"><rect x="4.0" y="4" width="352" height="32" fill="#000" stroke="#000" stroke-width="1.6"/><text x="180.0" y="24.7" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">All regions</text><path d="M180 36L180 48" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="180,48 177.0,41.7 183.0,41.7" fill="#000"/><rect x="25.0" y="48" width="310" height="32" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="180.0" y="68.7" font-size="13" text-anchor="middle" fill="#000">1. Compliance: is it legal?</text><path d="M180 80L180 92" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="180,92 177.0,85.7 183.0,85.7" fill="#000"/><rect x="46.0" y="92" width="268" height="32" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="180.0" y="112.7" font-size="13" text-anchor="middle" fill="#000">2. Proximity: is it near users?</text><path d="M180 124L180 136" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="180,136 177.0,129.7 183.0,129.7" fill="#000"/><rect x="67.0" y="136" width="226" height="32" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="180.0" y="156.7" font-size="13" text-anchor="middle" fill="#000">3. Cost: is it cheaper?</text><path d="M180 168L180 180" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="180,180 177.0,173.7 183.0,173.7" fill="#000"/><rect x="71.0" y="180" width="218" height="32" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="180.0" y="200.7" font-size="13" text-anchor="middle" fill="#000">4. Service: is it offered there?</text><path d="M180 212L180 224" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="180,224 177.0,217.7 183.0,217.7" fill="#000"/><rect x="115.0" y="224" width="130" height="32" fill="#000" stroke="#000" stroke-width="1.6"/><text x="180.0" y="244.7" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">Your region</text></svg><figcaption>Slides 75 and 76. Compliance is the only "not negotiable" one, so it goes first.</figcaption></figure>
+<ul>
+<li><strong>Compliance:</strong> legal rules on where data can be stored. Not negotiable.</li>
+<li><strong>Proximity:</strong> low latency for customers. The slide suggests checking Cloudping.info.</li>
+<li><strong>Cost:</strong> real estate, electricity, manpower and taxation differ.</li>
+<li><strong>Service availability:</strong> not all services are in all regions.</li>
+<li><strong>Saving idea:</strong> production near the customer, dev and QA where it is cheaper.</li>
+</ul>
+<h4>Northern Virginia</h4>
+<p>It has 6 AZs, the highest in AWS. It is a junction point to Europe. It is cheaper on taxation, real estate and manpower. Most new AWS services start there.</p>
+<h4>Data centres</h4>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 154" role="img" aria-label="Inside a data centre"><rect x="4" y="4" width="352" height="32" fill="#000" stroke="#000" stroke-width="1.6"/><text x="180.0" y="25.0" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">DATA CENTRE</text><path d="M16 36V105" fill="none" stroke="#000" stroke-width="1.6"/><path d="M16 58H36" fill="none" stroke="#000" stroke-width="1.6"/><path d="M16 105H36" fill="none" stroke="#000" stroke-width="1.6"/><rect x="36" y="44" width="320" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="46" y="61" font-size="13.5" text-anchor="start" fill="#000" font-weight="700">IT infrastructure</text><text x="46" y="78" font-size="12.5" text-anchor="start" fill="#000">Servers, storage, network</text><rect x="36" y="91" width="320" height="56" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="46" y="108" font-size="13.5" text-anchor="start" fill="#000" font-weight="700">Support infrastructure</text><text x="46" y="125" font-size="12.5" text-anchor="start" fill="#000">Power supply, back-up generators, UPS</text><text x="46" y="141" font-size="12.5" text-anchor="start" fill="#000">Ventilation and cooling, building security</text></svg><figcaption>Slide 66.</figcaption></figure>
+<ul>
+<li>A typical one has about 50,000 to 80,000 servers. Size can be a building, a floor or a shelf.</li>
+<li>AWS does not disclose locations, and there is no marking on the buildings.</li>
+<li>Underwater data centres have been introduced recently.</li>
+<li><strong>Parts named in the layout picture (slide 68):</strong> concrete and steel construction, heat exchangers, server rooms, air conditioning, back-up generators, UPS units, network racks, 24/7 cooling, security, and the Network Operations Centre (NOC), where staff monitor it all day.</li>
+<li><strong>Indian example (slides 11, 69):</strong> CtrlS, with data centres in cities such as Mumbai, Chennai and Hyderabad. It offers colocation as rack space, caged rack, server hall or a full building.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Who owns what</th>
+<th>IT infrastructure</th>
+<th>Support infrastructure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>On-premises</td>
+<td>Enterprise</td>
+<td>Enterprise</td>
+</tr>
+<tr>
+<td>Colocation</td>
+<td>Enterprise</td>
+<td>Colo provider</td>
+</tr>
+<tr>
+<td>Cloud</td>
+<td>Cloud provider</td>
+<td>Cloud provider</td>
+</tr>
+</tbody>
+</table>
+<h4>Tiers</h4>
+<table class="w4" style="--n:3">
+<thead>
+<tr>
+<th>Tier</th>
+<th>Availability</th>
+<th>Downtime</th>
+<th>Remember</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tier 1</td>
+<td>99.671%</td>
+<td>28.8 hours</td>
+<td>Cheapest, small businesses</td>
+</tr>
+<tr>
+<td>Tier 2</td>
+<td>99.749%</td>
+<td>22.0 hours</td>
+<td>Some redundancy in power</td>
+</tr>
+<tr>
+<td>Tier 3</td>
+<td>99.982%</td>
+<td>1.6 hours</td>
+<td>72-hour outage protection. Common for enterprise.</td>
+</tr>
+<tr>
+<td>Tier 4</td>
+<td>99.995%</td>
+<td>26 minutes</td>
+<td>Most complex, costliest</td>
+</tr>
+</tbody>
+</table>
+<figure><svg viewBox="0 0 360 134" role="img" aria-label="Downtime by tier"><text x="4" y="22" font-size="13.5" text-anchor="start" fill="#000" font-weight="700">Tier 1</text><rect x="54" y="6" width="200.0" height="22" fill="#000" stroke="#000" stroke-width="1.6"/><text x="262.0" y="22" font-size="13" text-anchor="start" fill="#000">28.8 hours</text><text x="4" y="54" font-size="13.5" text-anchor="start" fill="#000" font-weight="700">Tier 2</text><rect x="54" y="38" width="152.77777777777777" height="22" fill="#000" stroke="#000" stroke-width="1.6"/><text x="214.77777777777777" y="54" font-size="13" text-anchor="start" fill="#000">22.0 hours</text><text x="4" y="86" font-size="13.5" text-anchor="start" fill="#000" font-weight="700">Tier 3</text><rect x="54" y="70" width="11.111111111111112" height="22" fill="#000" stroke="#000" stroke-width="1.6"/><text x="73.11111111111111" y="86" font-size="13" text-anchor="start" fill="#000">1.6 hours</text><text x="4" y="118" font-size="13.5" text-anchor="start" fill="#000" font-weight="700">Tier 4</text><rect x="54" y="102" width="3.0416666666666665" height="22" fill="#000" stroke="#000" stroke-width="1.6"/><text x="65.04166666666666" y="118" font-size="13" text-anchor="start" fill="#000">26 minutes</text></svg><figcaption>Slides 70 and 71. Annual downtime, drawn to scale. The big jump is from Tier 2 to Tier 3.</figcaption></figure>
+<h4>AI data centre</h4>
+<p>A specialised facility for AI training and inference, such as ChatGPT and image generation. It needs more GPUs, more electricity and better cooling. Normal data centres use mostly CPUs and handle many different tasks.</p>
+<div class="trap">
+<p><strong>Watch out.</strong> Edge is not a small region. Think of Smart Bazaar (full region) and Smart Point (edge, limited items).</p>
+</div>
+<label class="tick"><input type="checkbox" id="t-u7">I have revised this topic</label></div></details>
+<details class="q g4" id="u8">
+<summary><span class="n">8</span><span><b>What does it cost? Pricing models, TCO, breakeven</b><small>Session 11. Slides 121 to 152</small></span></summary>
+<div class="in">
+<div class="quick">
+<p><strong>In one line.</strong> Add everything you pay over 36 months. The lower total wins.</p>
+</div>
+<h4>Cost model</h4>
+<p>A rule on how you are charged: what is measured, and how the price is applied.</p>
+<p><strong>3 drivers:</strong> compute (per hour or second), storage (per GB), data transfer (inbound normally free, outbound charged).</p>
+<p><strong>Benefits:</strong> use more and pay less, commit and pay less, and newer, higher-performing resources replace current ones at no extra charge.</p>
+<p><strong>Warning from the slide:</strong> cost models are difficult to understand, and overspending is common.</p>
+<table>
+<thead>
+<tr>
+<th>Delivery model</th>
+<th>Usual cost model</th>
+<th>Measured by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SaaS</td>
+<td>Per user per month</td>
+<td>Number of users</td>
+</tr>
+<tr>
+<td>PaaS</td>
+<td>Resources your app consumes</td>
+<td>Running hours, number of requests</td>
+</tr>
+<tr>
+<td>IaaS</td>
+<td>Pay-as-you-go</td>
+<td>VM hours or seconds, GB per month</td>
+</tr>
+</tbody>
+</table>
+<h4>4 pricing models</h4>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Best for</th>
+<th>Watch for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pay-as-you-go</td>
+<td>Unpredictable workloads, short projects, experiments</td>
+<td>Forgotten resources. Turn off VMs after work.</td>
+</tr>
+<tr>
+<td>Reserved (1 or 3 years)</td>
+<td>Virtual and database instances in steady use</td>
+<td>You pay even if not fully used</td>
+</tr>
+<tr>
+<td>Spot</td>
+<td>Interruptible jobs. Save progress every 5 to 10 minutes.</td>
+<td>Provider can stop it anytime. Never in production.</td>
+</tr>
+<tr>
+<td>Freemium</td>
+<td>Trying a product</td>
+<td>Limits on the free plan</td>
+</tr>
+</tbody>
+</table>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 210" role="img" aria-label="Choosing a pricing model"><rect x="4" y="4" width="226" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="117.0" y="20.7" font-size="12.5" text-anchor="middle" fill="#000">Just trying the product, or</text><text x="117.0" y="36.3" font-size="12.5" text-anchor="middle" fill="#000">staying under the free limit?</text><path d="M230 24L264 24" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="264,24 257.7,27.0 257.7,21.0" fill="#000"/><text x="247" y="18" font-size="11.5" text-anchor="middle" fill="#000">Yes</text><rect x="264" y="4" width="92" height="40" fill="#000" stroke="#000" stroke-width="1.6"/><text x="310.0" y="28.5" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">Freemium</text><path d="M117 44L117 60" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="117,60 114.0,53.7 120.0,53.7" fill="#000"/><text x="124" y="56" font-size="11.5" text-anchor="start" fill="#000">No</text><rect x="4" y="60" width="226" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="117.0" y="76.7" font-size="12.5" text-anchor="middle" fill="#000">Can the job stop and</text><text x="117.0" y="92.3" font-size="12.5" text-anchor="middle" fill="#000">restart safely?</text><path d="M230 80L264 80" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="264,80 257.7,83.0 257.7,77.0" fill="#000"/><text x="247" y="74" font-size="11.5" text-anchor="middle" fill="#000">Yes</text><rect x="264" y="60" width="92" height="40" fill="#000" stroke="#000" stroke-width="1.6"/><text x="310.0" y="84.5" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">Spot</text><path d="M117 100L117 116" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="117,116 114.0,109.7 120.0,109.7" fill="#000"/><text x="124" y="112" font-size="11.5" text-anchor="start" fill="#000">No</text><rect x="4" y="116" width="226" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="117.0" y="132.7" font-size="12.5" text-anchor="middle" fill="#000">Steady need for 1 or</text><text x="117.0" y="148.3" font-size="12.5" text-anchor="middle" fill="#000">3 years?</text><path d="M230 136L264 136" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="264,136 257.7,139.0 257.7,133.0" fill="#000"/><text x="247" y="130" font-size="11.5" text-anchor="middle" fill="#000">Yes</text><rect x="264" y="116" width="92" height="40" fill="#000" stroke="#000" stroke-width="1.6"/><text x="310.0" y="140.5" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">Reserved</text><path d="M117 156L117 172" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="117,172 114.0,165.7 120.0,165.7" fill="#000"/><text x="124" y="168" font-size="11.5" text-anchor="start" fill="#000">No</text><rect x="4" y="172" width="226" height="34" fill="#000" stroke="#000" stroke-width="1.6"/><text x="117.0" y="193.7" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">Pay-as-you-go</text></svg><figcaption><span class="add">Added</span> The order is mine. Each rule comes from slides 131 to 134.</figcaption></figure>
+<h4>2 cost types</h4>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>On-premises examples</th>
+<th>Cloud examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Up-front (CapEx)</td>
+<td>Servers, storage, UPS, building, racks, cooling, OS and database licences</td>
+<td>Training, initial payment to provider</td>
+</tr>
+<tr>
+<td>Ongoing (OpEx)</td>
+<td>Salary of IT admin team, power and cooling, leased line, hardware AMC</td>
+<td>Rent of VMs, databases, other services</td>
+</tr>
+</tbody>
+</table>
+<h4>TCO</h4>
+<p>Total Cost of Ownership is a financial estimate of the direct and indirect costs of a system. It compares cloud, on-premises and colocation. It is also used for budgeting.</p>
+<p><strong>What to count:</strong> server and storage cost (hardware, software, facilities), network cost (hardware, facilities), and IT labour cost.</p>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 202" role="img" aria-label="Structure of total cost of ownership"><rect x="4" y="4" width="352" height="32" fill="#000" stroke="#000" stroke-width="1.6"/><text x="180.0" y="25.0" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">TCO = UP-FRONT + (MONTHLY × 36)</text><path d="M16 36V121" fill="none" stroke="#000" stroke-width="1.6"/><path d="M16 58H36" fill="none" stroke="#000" stroke-width="1.6"/><path d="M16 121H36" fill="none" stroke="#000" stroke-width="1.6"/><rect x="36" y="44" width="320" height="56" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="46" y="61" font-size="13.5" text-anchor="start" fill="#000" font-weight="700">Up-front (CapEx), paid once</text><text x="46" y="78" font-size="12.5" text-anchor="start" fill="#000">Cost to purchase + cost to deploy</text><text x="46" y="94" font-size="12.5" text-anchor="start" fill="#000">Hardware, licences, set-up labour</text><rect x="36" y="107" width="320" height="88" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="46" y="124" font-size="13.5" text-anchor="start" fill="#000" font-weight="700">Monthly (OpEx), paid 36 times: SDNA</text><text x="46" y="141" font-size="12.5" text-anchor="start" fill="#000">S  Servers = average billed × rate × 720</text><text x="46" y="157" font-size="12.5" text-anchor="start" fill="#000">D  Database = GB × rate</text><text x="46" y="173" font-size="12.5" text-anchor="start" fill="#000">N  Network = OUTBOUND GB × rate</text><text x="46" y="189" font-size="12.5" text-anchor="start" fill="#000">A  Admin = labour cost</text></svg><figcaption>Slides 135 to 137 and 148. Write this at the top of your answer before you touch the numbers.</figcaption></figure>
+<h4>ATN, solved</h4>
+<p>On-prem up-front $51,000 = hardware 15,000 + software 30,500 + labour 5,500. On-prem monthly $3,970 = power, cooling and space 750 + licensing 520 + maintenance 100 + admin 2,600.</p>
+<div class="calc">
+<p>Servers 2.3 × 1.25 × 720 = 2,070<br>Database 300 × 1.09 = 327<br>Network 420 × 0.10 = 42<br>Admin 800<br><strong>Cloud monthly = $3,239</strong><br>Breakeven: 5,000 + 3,239m = 51,000 + 3,970m, so m ≈ −62.93<br>Cloud TCO = 5,000 + 116,604 = <strong>$121,604</strong><br>On-prem TCO = 51,000 + 142,920 = <strong>$193,920</strong><br>Savings = <strong>$72,316</strong>. Choose cloud.</p>
+</div>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 210" role="img" aria-label="Total cost over 36 months for cloud and on-premises"><path d="M44 8V186H352" fill="none" stroke="#000" stroke-width="2"/><path d="M44 182.0L339.2 89.7" fill="none" stroke="#000" stroke-width="3"/><path d="M44 145.6L339.2 32.4" fill="none" stroke="#000" stroke-width="2.6" stroke-dasharray="7 5"/><text x="40" y="185.0" font-size="12" text-anchor="end" fill="#000">$5k</text><text x="40" y="149.6" font-size="12" text-anchor="end" fill="#000">$51k</text><text x="317.2" y="26.4" font-size="13" text-anchor="end" fill="#000" font-weight="700">On-prem $193,920</text><text x="339.2" y="142.6" font-size="13" text-anchor="end" fill="#000" font-weight="700">Cloud $121,604</text><text x="44" y="202" font-size="12" text-anchor="middle" fill="#000">0</text><text x="339.2" y="202" font-size="12" text-anchor="middle" fill="#000">36</text><text x="200" y="206" font-size="13" text-anchor="middle" fill="#000">Months</text></svg><figcaption>ATN, drawn to scale. Solid = cloud, dashed = on-prem. The lines never meet after month 0, so there is no breakeven. <span class="add">Added</span></figcaption></figure>
+<div class="addb">
+<p><span class="add">Added</span> <strong>ROI.</strong> CO1 mentions ROI but no slide gives a formula. If asked: ROI = net benefit ÷ cost × 100. For ATN: 72,316 ÷ 121,604 × 100 = about 59.5%. Write your definition first.</p>
+</div>
+<p>Slide 152 also points to the AWS Pricing Calculator, a tool for estimating AWS costs.</p>
+<div class="trap">
+<p><strong>Watch out.</strong> Breakeven alone does not decide. Always finish with TCO and a recommendation.</p>
+</div>
+<label class="tick"><input type="checkbox" id="t-u8">I have revised this topic</label></div></details>
+<details class="q g4" id="u9">
+<summary><span class="n">9</span><span><b>What is promised? SLA and service quality</b><small>Session 13. Slides 153 to 155</small></span></summary>
+<div class="in">
+<div class="quick">
+<p><strong>In one line.</strong> An SLA is a contract that puts numbers and penalties behind a promise.</p>
+</div>
+<p>A formal contract between a cloud service provider and a customer. It defines what service will be delivered, what quality level is guaranteed, and what happens if the provider fails (penalties, service credits).</p>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 217" role="img" aria-label="SLA questions and contents"><rect x="4" y="4" width="352" height="32" fill="#000" stroke="#000" stroke-width="1.6"/><text x="180.0" y="25.0" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">SLA: A FORMAL CONTRACT</text><path d="M16 36V184" fill="none" stroke="#000" stroke-width="1.6"/><path d="M16 58H36" fill="none" stroke="#000" stroke-width="1.6"/><path d="M16 105H36" fill="none" stroke="#000" stroke-width="1.6"/><path d="M16 184H36" fill="none" stroke="#000" stroke-width="1.6"/><rect x="36" y="44" width="320" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="46" y="61" font-size="13.5" text-anchor="start" fill="#000" font-weight="700">What service will be delivered?</text><text x="46" y="78" font-size="12.5" text-anchor="start" fill="#000">1 Service scope</text><rect x="36" y="91" width="320" height="72" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="46" y="108" font-size="13.5" text-anchor="start" fill="#000" font-weight="700">What quality is guaranteed?</text><text x="46" y="125" font-size="12.5" text-anchor="start" fill="#000">2 SLO targets   3 Measurement rules</text><text x="46" y="141" font-size="12.5" text-anchor="start" fill="#000">4 Incident handling   5 RPO/RTO</text><text x="46" y="157" font-size="12.5" text-anchor="start" fill="#000">6 Maintenance</text><rect x="36" y="170" width="320" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="46" y="187" font-size="13.5" text-anchor="start" fill="#000" font-weight="700">What if the provider fails?</text><text x="46" y="204" font-size="12.5" text-anchor="start" fill="#000">7 Remedies   8 Exclusions</text></svg><figcaption>Slides 153 and 154. The 3 questions and the 8 contents are from the slides. Grouping them like this is mine, to help you remember.</figcaption></figure>
+<h4>8 contents</h4>
+<table>
+<thead>
+<tr>
+<th>Content</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Service scope</td>
+<td>Covered services, regions or zones, dependencies</td>
+</tr>
+<tr>
+<td>SLO targets</td>
+<td>Specific thresholds, such as 99.9% uptime, latency</td>
+</tr>
+<tr>
+<td>Measurement rules</td>
+<td>Monitoring method, reporting period</td>
+</tr>
+<tr>
+<td>Incident handling</td>
+<td>Escalation path, RCA timelines</td>
+</tr>
+<tr>
+<td>RPO/RTO</td>
+<td>Recovery point and recovery time objectives</td>
+</tr>
+<tr>
+<td>Maintenance</td>
+<td>Planned downtime notice, change windows</td>
+</tr>
+<tr>
+<td>Remedies</td>
+<td>Service credits or penalties, claim process</td>
+</tr>
+<tr>
+<td>Exclusions</td>
+<td>What voids the SLA: misconfiguration, external networks, abuse</td>
+</tr>
+</tbody>
+</table>
+<h4>7 service quality metrics</h4>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Availability</td>
+<td>Uptime %, allowed downtime window</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Latency, throughput, response time consistency</td>
+</tr>
+<tr>
+<td>Reliability</td>
+<td>Error rates, failover behaviour, stability under load</td>
+</tr>
+<tr>
+<td>Scalability / elasticity</td>
+<td>Scale-up and scale-down speed, capacity limits</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Encryption, access controls, compliance posture</td>
+</tr>
+<tr>
+<td>Data protection</td>
+<td>Backups, retention, integrity checks</td>
+</tr>
+<tr>
+<td>Support</td>
+<td>Incident response times by severity (P1, P2)</td>
+</tr>
+</tbody>
+</table>
+<div class="addb">
+<p><span class="add">Added</span> <strong>Short forms.</strong> SLO = Service Level Objective. RCA = Root Cause Analysis. P1 is the most serious incident. RPO = how much recent data you can afford to lose. RTO = how fast service must be back.</p>
+</div>
+<h4>Uptime in hours <span class="add">Added</span></h4>
+<table>
+<thead>
+<tr>
+<th>Promise</th>
+<th>Downtime a year</th>
+<th>In a 30-day month</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>99%</td>
+<td>87.6 hours</td>
+<td>7.2 hours</td>
+</tr>
+<tr>
+<td>99.9%</td>
+<td>8.76 hours</td>
+<td>43.2 minutes</td>
+</tr>
+<tr>
+<td>99.99%</td>
+<td>52.6 minutes</td>
+<td>4.3 minutes</td>
+</tr>
+</tbody>
+</table>
+<label class="tick"><input type="checkbox" id="t-u9">I have revised this topic</label></div></details>
+<details class="q g5" id="u10">
+<summary><span class="n">10</span><span><b>How do I move? Migration and the 7 Rs</b><small>Course objective 6. Slides 156 to 177</small></span></summary>
+<div class="in">
+<div class="quick">
+<p><strong>In one line.</strong> Plan, Prepare, Perform. Choose one of 7 Rs for each application. Expect cost to rise before it falls.</p>
+</div>
+<h4>What and why</h4>
+<p>Migration is the process of moving apps, servers, databases and workloads from on-premises to cloud, or from one cloud to another.</p>
+<p><strong>Goals:</strong> accelerate business transformation, increase agility and innovate quickly, reduce operating costs, access cloud scale and performance, improve security and compliance.</p>
+<p><strong>Legacy systems on the slide:</strong> Windows, SAP, VMware, databases, mainframe.</p>
+<h4>3 phases</h4>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 108" role="img" aria-label="Three phases of migration"><rect x="4" y="4" width="104" height="34" fill="#000" stroke="#000" stroke-width="1.6"/><text x="56.0" y="25.9" font-size="13.5" text-anchor="middle" fill="#fff" font-weight="700">PLAN</text><rect x="4" y="38" width="104" height="66" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="56.0" y="60.3" font-size="12" text-anchor="middle" fill="#000">Assess</text><text x="56.0" y="75.3" font-size="12" text-anchor="middle" fill="#000">Find the gaps</text><text x="56.0" y="90.3" font-size="12" text-anchor="middle" fill="#000">Business case</text><path d="M110 52L123 52" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="123,52 116.7,55.0 116.7,49.0" fill="#000"/><rect x="125" y="4" width="104" height="34" fill="#000" stroke="#000" stroke-width="1.6"/><text x="177.0" y="25.9" font-size="13.5" text-anchor="middle" fill="#fff" font-weight="700">PREPARE</text><rect x="125" y="38" width="104" height="66" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="177.0" y="60.3" font-size="12" text-anchor="middle" fill="#000">Mobilise</text><text x="177.0" y="75.3" font-size="12" text-anchor="middle" fill="#000">Fix the gaps</text><text x="177.0" y="90.3" font-size="12" text-anchor="middle" fill="#000">Skills, baseline</text><path d="M231 52L244 52" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="244,52 237.7,55.0 237.7,49.0" fill="#000"/><rect x="246" y="4" width="104" height="34" fill="#000" stroke="#000" stroke-width="1.6"/><text x="298.0" y="25.9" font-size="13.5" text-anchor="middle" fill="#fff" font-weight="700">PERFORM</text><rect x="246" y="38" width="104" height="66" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="298.0" y="60.3" font-size="12" text-anchor="middle" fill="#000">Migrate</text><text x="298.0" y="75.3" font-size="12" text-anchor="middle" fill="#000">Use the 7 Rs</text><text x="298.0" y="90.3" font-size="12" text-anchor="middle" fill="#000">Validate, optimise</text></svg><figcaption>Slides 159 and 160.</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Step</th>
+<th>Work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plan</td>
+<td>Assess readiness</td>
+<td>Identify gaps and desired business outcomes. Develop the business case.</td>
+</tr>
+<tr>
+<td>Prepare</td>
+<td>Mobilise resources</td>
+<td>Create the plan, refine the business case, fix gaps, build baseline environment and skills</td>
+</tr>
+<tr>
+<td>Perform</td>
+<td>Migrate and modernise</td>
+<td>Migrate, validate and optimise with the 7 Rs</td>
+</tr>
+</tbody>
+</table>
+<h4>The 7 Rs</h4>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 218" role="img" aria-label="Seven Rs from low to high"><rect x="4" y="4" width="130" height="24" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="12" y="21" font-size="13" text-anchor="start" fill="#000" font-weight="700">Retain: Stay</text><rect x="4" y="32" width="162" height="24" fill="#e4e4e4" stroke="#000" stroke-width="1.6"/><text x="12" y="49" font-size="13" text-anchor="start" fill="#000" font-weight="700">Retire: Stop</text><rect x="4" y="60" width="194" height="24" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="12" y="77" font-size="13" text-anchor="start" fill="#000" font-weight="700">Rehost: Shift</text><rect x="4" y="88" width="226" height="24" fill="#e4e4e4" stroke="#000" stroke-width="1.6"/><text x="12" y="105" font-size="13" text-anchor="start" fill="#000" font-weight="700">Relocate: Shift all</text><rect x="4" y="116" width="258" height="24" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="12" y="133" font-size="13" text-anchor="start" fill="#000" font-weight="700">Replatform: Tweak</text><rect x="4" y="144" width="290" height="24" fill="#e4e4e4" stroke="#000" stroke-width="1.6"/><text x="12" y="161" font-size="13" text-anchor="start" fill="#000" font-weight="700">Repurchase: Buy</text><rect x="4" y="172" width="322" height="24" fill="#000" stroke="#000" stroke-width="1.6"/><text x="12" y="189" font-size="13" text-anchor="start" fill="#fff" font-weight="700">Refactor: Rebuild</text><text x="356" y="18" font-size="12" text-anchor="end" fill="#000" font-weight="700">LOW</text><path d="M346 26L346 166" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="346,166 343.0,159.7 349.0,159.7" fill="#000"/><text x="356" y="212" font-size="12" text-anchor="end" fill="#000" font-weight="700">HIGH</text></svg><figcaption>Slide 174. From top to bottom, complexity, time and cost, and optimisation all rise. Bar lengths show the order only.</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retain</td>
+<td>Intentionally do not move now. Also called Revisit.</td>
+<td>Data sovereignty laws, recent hardware investment, tangled legacy billing</td>
+</tr>
+<tr>
+<td>Retire</td>
+<td>Decommission what is redundant</td>
+<td>Unused service, after checking upstream and downstream dependencies</td>
+</tr>
+<tr>
+<td>Rehost</td>
+<td>Lift and shift, no significant change</td>
+<td>Old server to EC2</td>
+</tr>
+<tr>
+<td>Relocate</td>
+<td>Move the entire IT setup together</td>
+<td>Emergency data centre exit. Quickest way to shut a data centre.</td>
+</tr>
+<tr>
+<td>Replatform</td>
+<td>Lift, modify, shift. Core architecture stays.</td>
+<td>Self-managed database to Amazon RDS</td>
+</tr>
+<tr>
+<td>Repurchase</td>
+<td>Drop and shop. Replace with SaaS.</td>
+<td>HR to Workday, customer data to Salesforce, email to Microsoft 365</td>
+</tr>
+<tr>
+<td>Refactor</td>
+<td>Redesign the entire application</td>
+<td>Needs planning, training, expertise. Most expensive and time-consuming.</td>
+</tr>
+</tbody>
+</table>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 378" role="img" aria-label="Choosing one of the 7 Rs"><rect x="4" y="4" width="226" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="117.0" y="28.5" font-size="12.5" text-anchor="middle" fill="#000">Nobody needs it any more?</text><path d="M230 24L264 24" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="264,24 257.7,27.0 257.7,21.0" fill="#000"/><text x="247" y="18" font-size="11.5" text-anchor="middle" fill="#000">Yes</text><rect x="264" y="4" width="92" height="40" fill="#000" stroke="#000" stroke-width="1.6"/><text x="310.0" y="28.5" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">Retire</text><path d="M117 44L117 60" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="117,60 114.0,53.7 120.0,53.7" fill="#000"/><text x="124" y="56" font-size="11.5" text-anchor="start" fill="#000">No</text><rect x="4" y="60" width="226" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="117.0" y="76.7" font-size="12.5" text-anchor="middle" fill="#000">Law, new hardware or tangled</text><text x="117.0" y="92.3" font-size="12.5" text-anchor="middle" fill="#000">links say "not now"?</text><path d="M230 80L264 80" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="264,80 257.7,83.0 257.7,77.0" fill="#000"/><text x="247" y="74" font-size="11.5" text-anchor="middle" fill="#000">Yes</text><rect x="264" y="60" width="92" height="40" fill="#000" stroke="#000" stroke-width="1.6"/><text x="310.0" y="84.5" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">Retain</text><path d="M117 100L117 116" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="117,116 114.0,109.7 120.0,109.7" fill="#000"/><text x="124" y="112" font-size="11.5" text-anchor="start" fill="#000">No</text><rect x="4" y="116" width="226" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="117.0" y="132.7" font-size="12.5" text-anchor="middle" fill="#000">Whole data centre must</text><text x="117.0" y="148.3" font-size="12.5" text-anchor="middle" fill="#000">move at once, fast?</text><path d="M230 136L264 136" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="264,136 257.7,139.0 257.7,133.0" fill="#000"/><text x="247" y="130" font-size="11.5" text-anchor="middle" fill="#000">Yes</text><rect x="264" y="116" width="92" height="40" fill="#000" stroke="#000" stroke-width="1.6"/><text x="310.0" y="140.5" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">Relocate</text><path d="M117 156L117 172" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="117,172 114.0,165.7 120.0,165.7" fill="#000"/><text x="124" y="168" font-size="11.5" text-anchor="start" fill="#000">No</text><rect x="4" y="172" width="226" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="117.0" y="188.7" font-size="12.5" text-anchor="middle" fill="#000">Can a ready SaaS product</text><text x="117.0" y="204.3" font-size="12.5" text-anchor="middle" fill="#000">replace it?</text><path d="M230 192L264 192" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="264,192 257.7,195.0 257.7,189.0" fill="#000"/><text x="247" y="186" font-size="11.5" text-anchor="middle" fill="#000">Yes</text><rect x="264" y="172" width="92" height="40" fill="#000" stroke="#000" stroke-width="1.6"/><text x="310.0" y="196.5" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">Repurchase</text><path d="M117 212L117 228" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="117,228 114.0,221.7 120.0,221.7" fill="#000"/><text x="124" y="224" font-size="11.5" text-anchor="start" fill="#000">No</text><rect x="4" y="228" width="226" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="117.0" y="252.5" font-size="12.5" text-anchor="middle" fill="#000">Works fine as it is?</text><path d="M230 248L264 248" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="264,248 257.7,251.0 257.7,245.0" fill="#000"/><text x="247" y="242" font-size="11.5" text-anchor="middle" fill="#000">Yes</text><rect x="264" y="228" width="92" height="40" fill="#000" stroke="#000" stroke-width="1.6"/><text x="310.0" y="252.5" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">Rehost</text><path d="M117 268L117 284" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="117,284 114.0,277.7 120.0,277.7" fill="#000"/><text x="124" y="280" font-size="11.5" text-anchor="start" fill="#000">No</text><rect x="4" y="284" width="226" height="40" fill="#fff" stroke="#000" stroke-width="1.6"/><text x="117.0" y="300.7" font-size="12.5" text-anchor="middle" fill="#000">Small changes would make it</text><text x="117.0" y="316.3" font-size="12.5" text-anchor="middle" fill="#000">run better in cloud?</text><path d="M230 304L264 304" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="264,304 257.7,307.0 257.7,301.0" fill="#000"/><text x="247" y="298" font-size="11.5" text-anchor="middle" fill="#000">Yes</text><rect x="264" y="284" width="92" height="40" fill="#000" stroke="#000" stroke-width="1.6"/><text x="310.0" y="308.5" font-size="12.5" text-anchor="middle" fill="#fff" font-weight="700">Replatform</text><path d="M117 324L117 340" fill="none" stroke="#000" stroke-width="1.6"/><polygon points="117,340 114.0,333.7 120.0,333.7" fill="#000"/><text x="124" y="336" font-size="11.5" text-anchor="start" fill="#000">No</text><rect x="4" y="340" width="226" height="34" fill="#000" stroke="#000" stroke-width="1.6"/><text x="117.0" y="361.7" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">Refactor: full redesign</text></svg><figcaption><span class="add">Added</span> The order of questions is mine. Each rule comes from slides 167 to 173.</figcaption></figure>
+<h4>Cost of migration</h4>
+<figure><div class=dt>Draw this in the exam</div><svg viewBox="0 0 360 222" role="img" aria-label="Migration bubble"><path d="M38 8V200H352" fill="none" stroke="#000" stroke-width="2"/><text x="300" y="218" font-size="13" text-anchor="middle" fill="#000">Time</text><text x="22" y="106.0" font-size="13" text-anchor="middle" fill="#000" transform="rotate(-90 22 106.0)">Cost</text><path d="M39 118C80 118 88 112 104 84S140 30 172 30S222 62 234 112S262 166 300 166H350" fill="none" stroke="#000" stroke-width="3"/><path d="M96 24V200M240 24V200" fill="none" stroke="#000" stroke-width="1.4" stroke-dasharray="4 5"/><text x="168" y="20" font-size="13" text-anchor="middle" fill="#000" font-weight="700">MIGRATION BUBBLE</text><text x="66" y="140" font-size="12" text-anchor="middle" fill="#000">Current</text><text x="66" y="155" font-size="12" text-anchor="middle" fill="#000">cost</text><text x="298" y="152" font-size="12" text-anchor="middle" fill="#000">Target cost</text><text x="168" y="98" font-size="11.5" text-anchor="middle" fill="#000">Planning, consulting,</text><text x="168" y="114" font-size="11.5" text-anchor="middle" fill="#000">staff training, tooling,</text><text x="168" y="130" font-size="11.5" text-anchor="middle" fill="#000">duplicate environments,</text><text x="168" y="146" font-size="11.5" text-anchor="middle" fill="#000">lease penalties</text></svg><figcaption>Slide 177. Write the one-time costs inside the bubble. That is where the marks are.</figcaption></figure>
+<h4>6 large-scale challenges</h4>
+<table>
+<thead>
+<tr>
+<th>Challenge</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time constraints</td>
+<td>Tight timeframe or data centre lease date</td>
+</tr>
+<tr>
+<td>Scaling</td>
+<td>Hundreds of applications</td>
+</tr>
+<tr>
+<td>Small repetitive tasks</td>
+<td>Time-consuming when repeated hundreds of times</td>
+</tr>
+<tr>
+<td>Manual error</td>
+<td>High chance at large scale</td>
+</tr>
+<tr>
+<td>Centralised tracking</td>
+<td>Hard to track minute details</td>
+</tr>
+<tr>
+<td>Team coordination</td>
+<td>Multiple teams in different phases</td>
+</tr>
+</tbody>
+</table>
+<div class="trap">
+<p><strong>Watch out.</strong> Rehost = move the application. Relocate = move the entire infrastructure environment.</p>
+</div>
+<label class="tick"><input type="checkbox" id="t-u10">I have revised this topic</label></div></details>
+<h2 id="sums">Formulas and practice sums</h2>
+
+<div class="calc">
+<p>TCO = up-front + (monthly × months)<br>Up-front = cost to purchase + cost to deploy<br>Server cost = average billed servers × rate × hours<br>Storage cost = GB × rate<br>Network cost = outbound GB × rate<br>SaaS cost = users × price per user per month<br>Savings = on-prem TCO − cloud TCO</p>
+</div>
+<div class="addb">
+<p><span class="add">Added</span> <strong>Worked out from the slides</strong></p>
+<p>Breakeven m = (on-prem up-front − cloud up-front) ÷ (cloud monthly − on-prem monthly)</p>
+<p>Downtime = (100% − availability) × 8,760 hours</p>
+</div>
+<p>Try each sum on paper, then tap. The method is from your slides. The numbers are mine.</p>
+<div class="cards"><button class="card" aria-expanded="false">1. A VM costs $0.50 per hour. It runs 6 hours a day for 10 days. Bill?<span hidden>Hours = 6 × 10 = 60. Bill = 60 × 0.50 = $30.</span></button><button class="card" aria-expanded="false">2. 80 employees use a SaaS tool at $9 per user per month. Monthly and yearly cost?<span hidden>Monthly = 80 × 9 = $720. Yearly = 720 × 12 = $8,640. Hours of use do not matter.</span></button><button class="card" aria-expanded="false">3. 1,500 GB comes in and 700 GB goes out. Outbound price is $0.09 per GB. Network cost?<span hidden>Only outbound is charged. 700 × 0.09 = $63.</span></button><button class="card" aria-expanded="false">4. A site needs 2 servers all month (720 hours) and 18 more for a 6-hour sale. $1 per server-hour. Compare with keeping 20 servers all month.<span hidden>Elastic = (2 × 720) + (18 × 6) = 1,440 + 108 = $1,548. Fixed = 20 × 720 = $14,400. Elasticity saves $12,852.</span></button><button class="card" aria-expanded="false">5. On-demand price is $0.20 per hour. A reserved instance works out to $0.12 per hour for all 8,760 hours. When is reserved cheaper?<span hidden>Reserved cost = 0.12 × 8,760 = $1,051.20. Divide by 0.20 = 5,256 hours. Reserved is cheaper above 5,256 hours of use a year, which is 60% of the year.</span></button><button class="card" aria-expanded="false">6. An SLA promises 99.9% uptime. Allowed downtime in a 720-hour month?<span hidden>0.001 × 720 = 0.72 hours = 43.2 minutes.</span></button><button class="card" aria-expanded="false">7. Cloud: $10,000 up-front, $4,500 a month. On-prem: $70,000 up-front, $2,500 a month. Breakeven, 3-year TCOs, advice?<span hidden>2,000m = 60,000, so m = 30 months. Cloud = 10,000 + 162,000 = $172,000. On-prem = 70,000 + 90,000 = $160,000. On-prem is $12,000 cheaper over 3 years.</span></button><button class="card" aria-expanded="false">8. Three options over 36 months. On-prem $60,000 + $3,500 a month. Colocation $40,000 + $3,300 a month. Cloud $7,000 + $3,900 a month. Which is cheapest?<span hidden>On-prem = 60,000 + 126,000 = $186,000. Colocation = 40,000 + 118,800 = $158,800. Cloud = 7,000 + 140,400 = $147,400. Cloud is cheapest, by $11,400 over colocation.</span></button></div>
+<h2 id="drill">Recall drill</h2>
+
+<p>Say the answer aloud, then tap to check.</p>
+<div class="cards"><button class="card" aria-expanded="false">Define cloud computing in one sentence.<span hidden>On-demand delivery of computing power, database, storage, applications and other IT resources via the internet with pay-as-you-go pricing.</span></button><button class="card" aria-expanded="false">In colocation, which cost is OpEx?<span hidden>The monthly hosting fee. The equipment is CapEx.</span></button><button class="card" aria-expanded="false">What stays with you after moving to cloud?<span hidden>Application development, application maintenance, access and identity, and bill payment.</span></button><button class="card" aria-expanded="false">How many of the 9 layers do you manage in IaaS, PaaS and SaaS?<span hidden>5, 2 and 0.</span></button><button class="card" aria-expanded="false">Pizza delivery is which model?<span hidden>PaaS. Take and bake is IaaS. Dine out is SaaS.</span></button><button class="card" aria-expanded="false">What is the trade-off of SaaS?<span hidden>Lack of customisation.</span></button><button class="card" aria-expanded="false">Which model is most common? Which is most common for enterprises?<span hidden>Public. Hybrid.</span></button><button class="card" aria-expanded="false">Is private cloud the same as on-premises?<span hidden>No. Private cloud still fulfils the essential cloud characteristics, for one enterprise.</span></button><button class="card" aria-expanded="false">How much of a server does one application use?<span hidden>Typically about 15 to 20%.</span></button><button class="card" aria-expanded="false">Where are Type-1 and Type-2 hypervisors used?<span hidden>Type-1 in data centres. Type-2 in personal computers.</span></button><button class="card" aria-expanded="false">Replacing a server with a more powerful one is called?<span hidden>Scaling up. It is vertical scaling.</span></button><button class="card" aria-expanded="false">What enables rapid elasticity?<span hidden>Automation.</span></button><button class="card" aria-expanded="false">Name the 4 region criteria. Which is not negotiable?<span hidden>Compliance, proximity, cost, service availability. Compliance.</span></button><button class="card" aria-expanded="false">Can all data centres in one AZ fail together?<span hidden>Yes. They share a power grid or network provider.</span></button><button class="card" aria-expanded="false">Who must design for an AZ failure?<span hidden>The enterprise.</span></button><button class="card" aria-expanded="false">Which tier is the common enterprise choice?<span hidden>Tier 3. 99.982%, 1.6 hours a year.</span></button><button class="card" aria-expanded="false">Name the 3 cost drivers.<span hidden>Compute, storage, data transfer.</span></button><button class="card" aria-expanded="false">4 servers deployed, 2.3 billed on average. Which do you use?<span hidden>2.3.</span></button><button class="card" aria-expanded="false">ATN: both TCOs and the savings?<span hidden>Cloud $121,604. On-prem $193,920. Savings $72,316.</span></button><button class="card" aria-expanded="false">Breakeven is negative. What do you write?<span hidden>No meaningful breakeven. That option is cheaper from month 0.</span></button><button class="card" aria-expanded="false">Why is spot never used for production?<span hidden>The provider can stop it anytime, and customers get downtime.</span></button><button class="card" aria-expanded="false">Name the 8 SLA contents.<span hidden>Service scope, SLO targets, measurement rules, incident handling, RPO/RTO, maintenance, remedies, exclusions.</span></button><button class="card" aria-expanded="false">Name the 7 quality metrics.<span hidden>Availability, performance, reliability, scalability/elasticity, security, data protection, support.</span></button><button class="card" aria-expanded="false">Say the 7 Rs from low to high.<span hidden>Retain, Retire, Rehost, Relocate, Replatform, Repurchase, Refactor.</span></button><button class="card" aria-expanded="false">Self-managed database to Amazon RDS?<span hidden>Replatform.</span></button><button class="card" aria-expanded="false">Old HR server to Workday?<span hidden>Repurchase.</span></button><button class="card" aria-expanded="false">Emergency data centre exit?<span hidden>Relocate.</span></button><button class="card" aria-expanded="false">3 reasons to Retain?<span hidden>Data sovereignty laws, recent hardware investment, complex legacy dependencies.</span></button><button class="card" aria-expanded="false">Name the 6 costs in the migration bubble.<span hidden>Planning and assessment, consulting, staff training, third-party tooling, duplicate environments, lease penalties.</span></button><button class="card" aria-expanded="false">Name the 3 phases of migration.<span hidden>Plan (assess), Prepare (mobilise), Perform (migrate and modernise).</span></button></div>
+<h2 id="hall">Exam tips and slide traps</h2>
+
+<h4>Read the command word</h4>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>What to give</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Define</td>
+<td>One sentence in the slide's words, plus one example</td>
+</tr>
+<tr>
+<td>Explain</td>
+<td>Definition, drawing, numbered points</td>
+</tr>
+<tr>
+<td>Compare, distinguish</td>
+<td>A table first, then one line of conclusion</td>
+</tr>
+<tr>
+<td>Recommend, suggest</td>
+<td>A choice, 3 reasons, 1 trade-off</td>
+</tr>
+<tr>
+<td>Calculate</td>
+<td>Formula, numbers, answer with unit, one line on what it means</td>
+</tr>
+</tbody>
+</table>
+<h4>Shape of a 10-mark answer</h4>
+<ol>
+<li>Definition in one or two lines</li>
+<li>Labelled drawing</li>
+<li>5 or 6 points, or a table</li>
+<li>One example. Big Billion Day, IPL and D-Mart are from the slides.</li>
+<li>One line of conclusion</li>
+</ol>
+<h4>Numbers worth learning</h4>
+<table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global cloud market</td>
+<td>$912.77 billion in 2025, from $156.4 billion in 2020</td>
+</tr>
+<tr>
+<td>Firms with over half their workloads in cloud</td>
+<td>About 60%, from 39% in 2022</td>
+</tr>
+<tr>
+<td>CxOs who say cloud improves security</td>
+<td>6 in 10</td>
+</tr>
+<tr>
+<td>AWS regions</td>
+<td>39, with 2 more announced</td>
+</tr>
+<tr>
+<td>AWS edge locations, Wavelength cities</td>
+<td>100+, 31</td>
+</tr>
+<tr>
+<td>Servers in a typical data centre</td>
+<td>50,000 to 80,000</td>
+</tr>
+<tr>
+<td>Distance between AZs, from the slide picture</td>
+<td>Up to 100 km</td>
+</tr>
+</tbody>
+</table>
+<h4>Where the slide differs from common usage</h4>
+<p>Follow the slide in the exam. The last column is general knowledge, not from your files. <span class="add">Added</span></p>
+<table>
+<thead>
+<tr>
+<th>Slide</th>
+<th>It says</th>
+<th>Common usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>54</td>
+<td>A region has at least 2 AZs</td>
+<td>AWS states a minimum of 3</td>
+</tr>
+<tr>
+<td>27</td>
+<td>VMs are "containers (software)"</td>
+<td>Containers are a different technology. Write "virtual machine".</td>
+</tr>
+<tr>
+<td>119</td>
+<td>Lambda is PaaS</td>
+<td>Often called serverless</td>
+</tr>
+<tr>
+<td>96</td>
+<td>Vendor manages data in SaaS</td>
+<td>Customers still answer for their own data</td>
+</tr>
+<tr>
+<td>70</td>
+<td>Tier 2 is 99.749%</td>
+<td>Often quoted as 99.741%</td>
+</tr>
+<tr>
+<td>73</td>
+<td>AI centres use advanced air cooling</td>
+<td>Liquid cooling is also common</td>
+</tr>
+</tbody>
+</table>
+<h4>Where the slides disagree with themselves</h4>
+<ul>
+<li><strong>Slide 51:</strong> scalability grows from 2 to 10 servers, but elasticity uses 20. Write 2 to 20 and back to 2.</li>
+<li><strong>Slides 164 and 169:</strong> the refactor analogy says "keeping the base infrastructure same", but the definition says completely redesign. Write completely redesign.</li>
+<li><strong>Slide 162:</strong> the picture shows "Repurpose" and leaves out Relocate. The list on slide 161 is correct.</li>
+<li><strong>Slide 159:</strong> "Access" should be Assess. Slide 160 has it right.</li>
+<li><strong>Slides 101 and 144:</strong> IaaS is "zero CapEx", but ATN has $5,000 up-front in cloud. Write "very low up-front cost".</li>
+</ul>
+<h4>What these files do not cover</h4>
+<ul>
+<li><strong>The four class cases.</strong> Left out as you asked. Their texts were not in your files.</li>
+<li><strong>Seven web links in the deck,</strong> mostly videos (slides 53, 57, 65, 78, 82, 152), and the AWS picture linked on slide 175. I did not open them. Slide 78, "How does internet work", has only two video links and no text.</li>
+<li><strong>ERP and data analytics.</strong> The outline's objectives name them, but the slides do not teach them.</li>
+<li><strong>Your actual quiz questions.</strong> They were not in your files.</li>
+</ul>
+<h4>Textbook words he may use <span class="add">Added</span></h4>
+<p>Your outline names "management mechanisms" and "infrastructure mechanisms". The deck teaches them in its own way. These terms are from what I know of Thomas Erl's book. I could not check them against your copy.</p>
+<ul>
+<li><strong>Management mechanisms:</strong> remote administration, resource management, SLA management and billing management systems.</li>
+<li><strong>Infrastructure mechanisms:</strong> virtual server, hypervisor, cloud storage device, usage monitor, resource replication, logical network perimeter, ready-made environment, container.</li>
+<li><strong>Cloud characteristics:</strong> on-demand usage, ubiquitous access, multitenancy, elasticity, measured usage, resiliency. Slide 89 mentions essential characteristics but does not list them.</li>
+</ul></main><script>{const D=[...document.querySelectorAll('details')],b=document.querySelector('.bar button');
+const go=()=>{let h=location.hash.slice(1),e=h&&document.getElementById(h);if(!e)return;for(let p=e;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;e.scrollIntoView()};addEventListener('hashchange',go);go();
+if(b.id==='oa')b.onclick=()=>{const o=D.some(d=>!d.open);D.forEach(d=>d.open=o);b.textContent=o?'Close all':'Open all'};
+else b.onclick=()=>{b.textContent=document.body.classList.toggle('hide')?'Show answers':'Hide answers'};
+addEventListener('beforeprint',()=>D.forEach(d=>d.open=true))}{const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const t=[...document.querySelectorAll('.tick input')],up=()=>{const n=t.filter(x=>x.checked).length;t.forEach(x=>x.closest('details').classList.toggle('done',x.checked));document.querySelector('.pt').textContent=n+' of '+t.length+' done';document.querySelector('.pg i').style.width=100*n/t.length+'%'};
+t.forEach(x=>{x.checked=get('ads-'+x.id)==='1';x.onchange=()=>{set('ads-'+x.id,x.checked?'1':'0');up()}});up();
+document.querySelectorAll('.card').forEach(b=>b.onclick=()=>{const s=b.querySelector('span');s.hidden=!s.hidden;b.setAttribute('aria-expanded',!s.hidden)})}</script></body></html>
